@@ -1005,5 +1005,15 @@
   "Same as the video": "Wie das Video",
   "A little different": "Leicht abweichend",
   "More different": "Stärker abweichend",
-  "The keys will drift around the colour of the video by this much.": "Die Tasten weichen um diesen Betrag von der Farbe des Videos ab."
+  "The keys will drift around the colour of the video by this much.": "Die Tasten weichen um diesen Betrag von der Farbe des Videos ab.",
+  "Start with Windows: on": "Mit Windows starten: an",
+  "Start with Windows: off": "Mit Windows starten: aus",
+  "galleond will start when you sign in.": "galleond startet, wenn Sie sich anmelden.",
+  "galleond will not start when you sign in.": "galleond startet nicht, wenn Sie sich anmelden.",
+  "Windows did not answer about the startup task.": "Windows hat zur Startaufgabe nicht geantwortet.",
+  "You turned it off in Windows Settings, Apps, Startup: turn it on there.": "Sie haben es in den Windows-Einstellungen unter Apps, Autostart ausgeschaltet: schalten Sie es dort wieder ein.",
+  "An administrator policy forbids it.": "Eine Administratorrichtlinie verbietet es.",
+  "An administrator policy turns it on.": "Eine Administratorrichtlinie schaltet es ein.",
+  "This is not available on this system.": "Das ist auf diesem System nicht verfügbar.",
+  "Windows did not change the startup task.": "Windows hat die Startaufgabe nicht geändert."
 }

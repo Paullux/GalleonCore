@@ -1005,5 +1005,15 @@
   "Same as the video": "Same as the video",
   "A little different": "A little different",
   "More different": "More different",
-  "The keys will drift around the colour of the video by this much.": "The keys will drift around the colour of the video by this much."
+  "The keys will drift around the colour of the video by this much.": "The keys will drift around the colour of the video by this much.",
+  "Start with Windows: on": "Start with Windows: on",
+  "Start with Windows: off": "Start with Windows: off",
+  "galleond will start when you sign in.": "galleond will start when you sign in.",
+  "galleond will not start when you sign in.": "galleond will not start when you sign in.",
+  "Windows did not answer about the startup task.": "Windows did not answer about the startup task.",
+  "You turned it off in Windows Settings, Apps, Startup: turn it on there.": "You turned it off in Windows Settings, Apps, Startup: turn it on there.",
+  "An administrator policy forbids it.": "An administrator policy forbids it.",
+  "An administrator policy turns it on.": "An administrator policy turns it on.",
+  "This is not available on this system.": "This is not available on this system.",
+  "Windows did not change the startup task.": "Windows did not change the startup task."
 }
