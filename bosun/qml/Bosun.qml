@@ -29,6 +29,7 @@ Window {
     property var themeOffer: null // a theme that arrives as a file and waits for the answer (ThemeOffer); null in a test without it
     property var keysFx: null // the keyboard effects (KeysFxStore); null in a test without it
     property var keysFxPreviewer: null // the read-only preview of an effect, for the drawing of a game (KeysFxPreviewer); null in a test without it
+    property var keysFxActivePreviewer: null // a second, read-only preview kept for the effect in force, so the game tab's one is never disturbed (KeysFxPreviewer); null in a test without it
     property var keysFxEditor: null // the editor of one keyboard effect (KeysFxEditor); null in a test without it
     property var screensaverFollow: null // the choice "the keyboard follows the screensaver" (ScreensaverFollowStore); null in a test without it
     property var startup: null // "Start with Windows" of the MSIX package (StartupStore); null in a test without it
@@ -165,7 +166,7 @@ Window {
     // the step of the effects; the sky alone follows the hour, once a minute. Only while the drawing is on screen and shows what the keys show.
     readonly property bool previewMoves: win.appearance !== null
         && ((win.appearance.baseType === "rainbow" && win.appearance.rainbowSpeed > 0) || (win.appearance.baseType === "sky" && win.appearance.skyAnimated))
-    readonly property bool previewRuns: win.appearance !== null && (win.previewMoves || win.appearance.baseType === "sky") && win.visible && win.visibility !== Window.Minimized
+    readonly property bool previewRuns: (win.effectDrawn || (win.appearance !== null && (win.previewMoves || win.appearance.baseType === "sky"))) && win.visible && win.visibility !== Window.Minimized
         && win.tab.kind === "keyboard" && (win.keyboardView === "lighting" || win.keyboardView === "effects") && win.keysShowTheDrawing
 
     // What the live lighting half says about the keyboard's own brightness: it is not touched while the lighting is on (galleond does not write it
@@ -176,7 +177,41 @@ Window {
         return qsTr("The keyboard's own brightness is %1 %. It stays as it is while the live lighting is on; to change it, switch the live lighting off and use the “brightness” half. The level of the colours below is a separate setting.").arg(Math.round(value / 10))
     }
 
+    // The effect in force (the library's active one), drawn from its file by the read-only previewer: only its background, the reactions answer key
+    // presses which a preview never observes. Nothing is sent, played or written.
+    readonly property string activeEffectFile: {
+        for (const effect of (keysFx ? keysFx.effects : [])) {
+            if (effect.active && effect.usable)
+                return effect.file
+        }
+        return ""
+    }
+        readonly property string effectToShow: win.shown.source === "effect" ? win.activeEffectFile : ""
+    onEffectToShowChanged: win.showActiveEffect()
+    property double effectStartedAt: 0
+    function showActiveEffect() {
+        if (win.keysFxActivePreviewer === null)
+            return
+        win.effectStartedAt = Date.now()
+        // Only an effect that the keys really play is loaded; otherwise nothing is held.
+        if (win.effectToShow !== "")
+            win.keysFxActivePreviewer.show(win.effectToShow)
+        else
+            win.keysFxActivePreviewer.clear()
+        win.refreshPreview()
+    }
+    readonly property bool effectDrawn: win.keysFxActivePreviewer !== null && win.keysFxActivePreviewer.loaded && win.shown.source === "effect"
+    function previewOfEffect() {
+        const seconds = (Date.now() - win.effectStartedAt) / 1000
+        const previewer = win.keysFxActivePreviewer
+        return previewer.usesTextures ? keyboardMap.paintLeds(previewer.ledColoursAt(seconds)) : keyboardMap.paint(previewer.colourAt(seconds))
+    }
+
     function refreshPreview() {
+        if (win.effectDrawn) {
+            win.lampColors = win.previewOfEffect()
+            return
+        }
         win.lampColors = win.previewOfAppearance()
         win.sunSource = win.appearance !== null ? win.appearance.sunSource() : "off"
     }
@@ -1177,7 +1212,7 @@ Window {
                     }
                     Timer { // the drawing moves as the keys do (eight images a second), or follows the hour of the sky (once a minute)
                         objectName: "previewClock"
-                        interval: win.previewMoves ? 125 : 60000
+                        interval: win.previewMoves || win.effectDrawn ? 125 : 60000
                         repeat: true
                         triggeredOnStart: true
                         running: win.previewRuns
