@@ -109,7 +109,7 @@ int ScreensaverController::idleLeftMs(qint64 sessionIdleMs, int delayMs)
 
 bool ScreensaverController::mayStartNow() const
 {
-    return !(m_inhibited || m_active || m_process || !m_splitter || m_giveUp || !m_deck->isOpen());
+    return m_splitter && !m_inhibited && !m_active && !m_process && !m_giveUp && m_deck->isOpen();
 }
 
 void ScreensaverController::setInhibited(bool inhibited)
@@ -156,10 +156,11 @@ void ScreensaverController::onIdle()
 void ScreensaverController::askSessionIdle()
 {
     const int check = ++m_idleCheck;
-    const QPointer<ScreensaverController> self(this);
-    m_sessionIdle([self, check](std::optional<qint64> idle) {
-        if (!self || check != self->m_idleCheck)
-            return; // the idle time was restarted since, or this is gone
+    const std::weak_ptr<int> alive = m_alive;
+    m_sessionIdle([this, alive, check](std::optional<qint64> idle) {
+        if (alive.expired() || check != m_idleCheck)
+            return; // this is gone, or the idle time was restarted since
+        ScreensaverController *const self = this;
         const int left = idle ? idleLeftMs(*idle, self->idleDelayMs()) : 0; // the system says nothing: as before
         if (left > 0) {
             self->m_idle.start(left);

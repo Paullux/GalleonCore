@@ -618,7 +618,7 @@ private Q_SLOTS:
         f.configure(f.config);
         qint64 sessionIdle = 0; // somebody is typing
         bool considers = true;
-        f.controller->setSessionIdle([&](std::function<void(std::optional<qint64>)> done) { done(sessionIdle); }, [&] { return considers; });
+        f.controller->setSessionIdle([&](const std::function<void(std::optional<qint64>)> &done) { done(sessionIdle); }, [&] { return considers; });
         f.controller->setIdleTimeoutMs(300);
         QTest::qWait(700); // the delay has passed twice, but the session is in use
         QVERIFY(!f.controller->isActive());
@@ -634,7 +634,7 @@ private Q_SLOTS:
         f.controller->notifyActivity();
         QTRY_VERIFY_WITH_TIMEOUT(!f.controller->isActive(), 1000);
         considers = true;
-        f.controller->setSessionIdle([](std::function<void(std::optional<qint64>)> done) { done(std::nullopt); }, [&] { return considers; });
+        f.controller->setSessionIdle([](const std::function<void(std::optional<qint64>)> &done) { done(std::nullopt); }, [&] { return considers; });
         QTRY_VERIFY_WITH_TIMEOUT(f.controller->isActive(), 3000);
     }
 

@@ -11,7 +11,6 @@
 #include <QByteArray>
 #include <QElapsedTimer>
 #include <QObject>
-#include <QPointer>
 #include <QProcess>
 #include <QString>
 #include <QTimer>
@@ -141,6 +140,7 @@ private:
     int m_idleOverrideMs = 0;
     IdleReader m_sessionIdle;
     std::function<bool()> m_considersSession;
+    std::shared_ptr<int> m_alive = std::make_shared<int>(0); // an answer of the system that comes after this object is gone is dropped
     int m_idleCheck = 0; // an answer that comes after the idle time was restarted is not for it
     QProcess *m_process = nullptr;
     QByteArray m_buffer;
