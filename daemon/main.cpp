@@ -950,6 +950,12 @@ int main(int argc, char *argv[])
         // covers the screen. Stop the video so the selected picture can appear.
         QObject::connect(&controller, &galleond::ScreenController::wallpaperChanged,
                          screensaver.get(), &galleond::ScreensaverController::notifyActivity);
+#ifdef Q_OS_WIN
+        // Why the screensaver ended, in the diagnostic record: the kind of reason only, never a key or a button.
+        QObject::connect(screensaver.get(), &galleond::ScreensaverController::ended, &app, [&recordHid](const QString &reason) {
+            recordHid(QStringLiteral("screensaver ended: %1").arg(reason));
+        });
+#endif
         const auto applySaver = [&screensaver, &pages, pagesFolder] {
             screensaver->setConfig(pages->screensaverConfig(), pagesFolder);
         };

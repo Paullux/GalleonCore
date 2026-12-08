@@ -45,7 +45,8 @@ void connectScreensaverToKeyboard(ScreensaverController &screensaver, Screensave
     // In this order: the follower reads the choice at the start, then the wake looks whether it follows (connections of one signal are called in the order they were made).
     QObject::connect(&screensaver, &ScreensaverController::activeChanged, &follower, &ScreensaverFollower::setScreensaverActive);
     QObject::connect(&screensaver, &ScreensaverController::activeChanged, &wake, &ScreensaverActivityWake::setScreensaverActive);
-    QObject::connect(&wake, &ScreensaverActivityWake::wakeRequested, &screensaver, &ScreensaverController::notifyActivity);
+    ScreensaverController *saver = &screensaver;
+    QObject::connect(&wake, &ScreensaverActivityWake::wakeRequested, &screensaver, [saver] { saver->notifyActivityFrom(QStringLiteral("session activity")); });
 }
 
 void connectPagesToScreen(PagesController &pages, ScreenController &screen)

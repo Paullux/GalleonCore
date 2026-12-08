@@ -75,6 +75,8 @@ public:
     // Something was used (a key, a dial): restarts the idle time; wakes the
     // module if the screensaver runs.
     void notifyActivity();
+    // The same, naming where the action came from ("session activity" for the keyboard and the mouse that the system reports): only the reason given to `ended`.
+    void notifyActivityFrom(const QString &source);
     // A live game keeps the module awake; releasing restarts the full idle delay.
     void setInhibited(bool inhibited);
     [[nodiscard]] bool isInhibited() const { return m_inhibited; }
@@ -88,6 +90,9 @@ Q_SIGNALS:
     // True when the screensaver starts, false when it ends: the other
     // controllers stop drawing and draw again.
     void activeChanged(bool active);
+    // Why the screensaver ended, in a few words for a diagnostic record ("module or Bosun action", "session activity", "a track started", "the module takes no pictures",
+    // "the decoder stopped"...). Never says which key or button: only the kind of reason.
+    void ended(const QString &reason);
     // The picture that was just shown on the module (RGB888 of the whole canvas), for whoever follows it: the keyboard (Wiring.cpp). The bytes are shared, not copied.
     void frameShown(const QByteArray &rgb, int width, int height);
 
@@ -107,7 +112,7 @@ private:
     [[nodiscard]] bool announcedActive() const { return m_active || m_restarting; }
     void showFrame(const QByteArray &rgb);
     [[nodiscard]] QString resolveVideo(const QString &configured) const { return resolveVideoPath(configured, m_baseFolder); }
-    void wake();
+    void wake(const QString &reason);
     void endTest();
 
     galleon::StreamDeck *m_deck;

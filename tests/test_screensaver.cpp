@@ -582,6 +582,27 @@ private Q_SLOTS:
         QTRY_VERIFY_WITH_TIMEOUT(f.controller->findChildren<QProcess *>().isEmpty(), 4000);
     }
 
+    void theEndOfTheScreensaverSaysWhyInAFewWordsAndNeverWhichKey()
+    {
+        Fixture f;
+        f.configure(f.config);
+        QSignalSpy const ended(f.controller.get(), &ScreensaverController::ended);
+        f.controller->setIdleTimeoutMs(50);
+        QTRY_VERIFY_WITH_TIMEOUT(f.controller->isActive(), 3000);
+        f.controller->setIdleTimeoutMs(60000);
+        f.controller->notifyActivityFrom(QStringLiteral("session activity"));
+        QTRY_VERIFY_WITH_TIMEOUT(!f.controller->isActive(), 1000);
+        QCOMPARE(ended.size(), 1);
+        QCOMPARE(ended.constFirst().constFirst().toString(), QStringLiteral("session activity"));
+        f.controller->setIdleTimeoutMs(50);
+        QTRY_VERIFY_WITH_TIMEOUT(f.controller->isActive(), 3000);
+        f.controller->setIdleTimeoutMs(60000);
+        f.controller->notifyActivity(); // an action of the module or of Bosun
+        QTRY_VERIFY_WITH_TIMEOUT(!f.controller->isActive(), 1000);
+        QCOMPARE(ended.size(), 2);
+        QCOMPARE(ended.constLast().constFirst().toString(), QStringLiteral("module or Bosun action"));
+    }
+
     void severalVideosTakeTurnsAtEachStart()
     {
         Fixture f;
