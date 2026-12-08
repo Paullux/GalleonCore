@@ -4074,6 +4074,72 @@ QtObject {
         QVERIFY(!clock->property("running").toBool());
     }
 
+    void theDrawingOfTheKeyboardShowsTheBackgroundOfTheEffectInForceAndNothingWhenNoEffectIsPlayed()
+    {
+        const QString connectionName = QStringLiteral("fake-galleond-for-the-effect-drawing");
+        QDBusConnection bus = QDBusConnection::connectToBus(QDBusConnection::SessionBus, connectionName);
+        LightingEndpoint endpoint;
+        QVERIFY(bus.registerObject("/org/galleoncore/Lighting", &endpoint, QDBusConnection::ExportAllSlots | QDBusConnection::ExportAllSignals));
+        QVERIFY(bus.registerService(bosun::DaemonStatus::BusName));
+        const auto cleanUp = qScopeGuard([&] {
+            bus.unregisterObject("/org/galleoncore/Lighting");
+            bus.unregisterService(bosun::DaemonStatus::BusName);
+            QDBusConnection::disconnectFromBus(connectionName);
+        });
+        const QTemporaryDir dir;
+        const QString file = dir.filePath("pages.json");
+        QVERIFY(writeFile(file, twoThemes()));
+        const bosun::BosunBackend backend(file);
+        QQmlApplicationEngine engine;
+        engine.addImageProvider(QStringLiteral("tiles"), new bosun::TileProvider(&backend));
+        const bosun::DaemonStatus daemon("/nonexistent/systemctl");
+        const bosun::WallpaperLibrary library({.roots = {}, .userRoot = dir.filePath("own"), .settingsFile = dir.filePath("galleond.conf")});
+        engine.addImageProvider(QStringLiteral("wallpapers"), new bosun::WallpaperThumbnails(&library));
+        engine.addImageProvider(QStringLiteral("wallpaperpreview"), new bosun::WallpaperPreview(&library));
+        engine.addImageProvider(QStringLiteral("themeicon"), new galleond::ThemeIconProvider);
+        bosun::AppearanceStore appearance(dir.filePath("lighting-appearance.json"));
+        QVERIFY(appearance.setUniform(200, 0, 0).isEmpty());
+        const QString folder = dir.filePath("keys-fx");
+        galleon::keyboard::KeysFx effect;
+        effect.name = "Ocean";
+        effect.duration = 10.0;
+        effect.keyframes = {{0.0, {0, 0, 100}, galleon::keyboard::KeysFxBlend::Step}};
+        QString effectFile;
+        QVERIFY(galleond::saveKeysFx(folder, effect, &effectFile).isEmpty());
+        bosun::KeysFxStore effects(folder); // NOLINT(misc-const-correctness): the QML calls its non-const methods
+        bosun::KeysFxPreviewer previewer(folder); // NOLINT(misc-const-correctness): the QML calls its non-const methods
+        engine.setInitialProperties({{QStringLiteral("backend"), QVariant::fromValue(&backend)}, {QStringLiteral("daemon"), QVariant::fromValue(&daemon)},
+                                     {QStringLiteral("library"), QVariant::fromValue(&library)}, {QStringLiteral("appearance"), QVariant::fromValue(&appearance)},
+                                     {QStringLiteral("keysFx"), QVariant::fromValue(&effects)}, {QStringLiteral("keysFxActivePreviewer"), QVariant::fromValue(&previewer)}});
+        engine.load(QUrl(QStringLiteral("qrc:/bosun/qml/Bosun.qml")));
+        QVERIFY(!engine.rootObjects().isEmpty());
+        QObject *root = engine.rootObjects().constFirst();
+        QTRY_VERIFY_WITH_TIMEOUT(daemon.lightingState() == QStringLiteral("holding"), 3000);
+        QVERIFY(root->setProperty("currentTab", 3));
+        QVERIFY(root->setProperty("keyboardView", QStringLiteral("lighting")));
+        auto *clock = root->findChild<QObject *>(QStringLiteral("previewClock"));
+        QVERIFY(clock);
+
+        // No effect in force: the appearance (red) is what the drawing shows, nothing of the effect is loaded.
+        QVERIFY(!previewer.loaded());
+        QVERIFY(!root->property("lampColors").toMap().isEmpty());
+        for (const QVariant &colour : root->property("lampColors").toMap())
+            QCOMPARE(colour.toString(), QStringLiteral("#c80000"));
+
+        // The effect is put in force: the drawing shows its (blue) background, on a clock, and the previewer holds that file only.
+        QVERIFY(effects.use(effectFile).isEmpty());
+        QTRY_VERIFY_WITH_TIMEOUT(previewer.loaded(), 3000);
+        QCOMPARE(previewer.file(), effectFile);
+        QTRY_VERIFY_WITH_TIMEOUT(clock->property("running").toBool(), 3000);
+        QCOMPARE(clock->property("interval").toInt(), 125);
+        QTRY_VERIFY_WITH_TIMEOUT(!root->property("lampColors").toMap().isEmpty() && root->property("lampColors").toMap().constBegin().value().toString() != QStringLiteral("#c80000"), 3000);
+
+        // The effect is stopped: the previewer lets go of it and the appearance is drawn again.
+        QVERIFY(effects.stop().isEmpty());
+        QTRY_VERIFY_WITH_TIMEOUT(!previewer.loaded(), 3000);
+        QTRY_VERIFY_WITH_TIMEOUT(root->property("lampColors").toMap().constBegin().value().toString() == QStringLiteral("#c80000"), 3000);
+    }
+
     void theDialsTabPutsTheRingsOutOrSetsTheirLevelAndWritesTheFileThatGalleondReads()
     {
         const QTemporaryDir dir;
