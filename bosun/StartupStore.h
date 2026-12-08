@@ -41,6 +41,7 @@ Q_SIGNALS:
     void changed();
 
 private:
+    [[nodiscard]] QString unanswered() const;
     std::unique_ptr<StartupBackend> m_backend;
     std::optional<StartupTaskState> m_state;
 };

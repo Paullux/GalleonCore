@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include "InputActivity.h"
 #include "MediaController.h"
 #include "PagesConfig.h"
 #include "ScreensaverSplitter.h"
@@ -14,6 +15,7 @@
 #include <QString>
 #include <QTimer>
 
+#include <functional>
 #include <memory>
 
 namespace galleon {
@@ -75,6 +77,14 @@ public:
     // Something was used (a key, a dial): restarts the idle time; wakes the
     // module if the screensaver runs.
     void notifyActivity();
+    // The same, naming where the action came from ("session activity" for the keyboard and the mouse that the system reports): only the reason given to `ended`.
+    void notifyActivityFrom(const QString &source);
+    // The activity of the session (the keyboard, the mouse), only when `considers()` says so (the choice "the keyboard follows the screensaver", Bosun): then the screensaver does not
+    // start while the idle time of the session is shorter than the delay, and waits for the rest of it. `reader` is the system's own idle time (the one that the green rain uses);
+    // when it says nothing, the screensaver starts as it always did. Only a duration is read: never which key or button.
+    void setSessionIdle(IdleReader reader, std::function<bool()> considers);
+    // How long the screensaver still waits when the session was idle for `sessionIdleMs` and the delay is `delayMs`: 0 when the delay has passed (never less than a quarter of a second otherwise).
+    [[nodiscard]] static int idleLeftMs(qint64 sessionIdleMs, int delayMs);
     // A live game keeps the module awake; releasing restarts the full idle delay.
     void setInhibited(bool inhibited);
     [[nodiscard]] bool isInhibited() const { return m_inhibited; }
@@ -88,11 +98,17 @@ Q_SIGNALS:
     // True when the screensaver starts, false when it ends: the other
     // controllers stop drawing and draw again.
     void activeChanged(bool active);
+    // Why the screensaver ended, in a few words for a diagnostic record ("module or Bosun action", "session activity", "a track started", "the module takes no pictures",
+    // "the decoder stopped"...). Never says which key or button: only the kind of reason.
+    void ended(const QString &reason);
     // The picture that was just shown on the module (RGB888 of the whole canvas), for whoever follows it: the keyboard (Wiring.cpp). The bytes are shared, not copied.
     void frameShown(const QByteArray &rgb, int width, int height);
 
 private:
     void onIdle();
+    void askSessionIdle();
+    [[nodiscard]] int idleDelayMs() const { return m_idleOverrideMs > 0 ? m_idleOverrideMs : m_config.idleMinutes * 60 * 1000; }
+    [[nodiscard]] bool mayStartNow() const;
     // True when a decoder was launched (it may already be running, or still starting).
     bool start(const QString &forcedVideo = {});
     void stop(bool wait = true);
@@ -107,7 +123,7 @@ private:
     [[nodiscard]] bool announcedActive() const { return m_active || m_restarting; }
     void showFrame(const QByteArray &rgb);
     [[nodiscard]] QString resolveVideo(const QString &configured) const { return resolveVideoPath(configured, m_baseFolder); }
-    void wake();
+    void wake(const QString &reason);
     void endTest();
 
     galleon::StreamDeck *m_deck;
@@ -122,6 +138,10 @@ private:
     // waits for it: the device loop also runs the host keep-alive.
     QTimer m_startTimeout;
     int m_idleOverrideMs = 0;
+    IdleReader m_sessionIdle;
+    std::function<bool()> m_considersSession;
+    std::shared_ptr<int> m_alive = std::make_shared<int>(0); // an answer of the system that comes after this object is gone is dropped
+    int m_idleCheck = 0; // an answer that comes after the idle time was restarted is not for it
     QProcess *m_process = nullptr;
     QByteArray m_buffer;
     qint64 m_frameBytes = 0;

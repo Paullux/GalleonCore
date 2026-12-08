@@ -582,6 +582,62 @@ private Q_SLOTS:
         QTRY_VERIFY_WITH_TIMEOUT(f.controller->findChildren<QProcess *>().isEmpty(), 4000);
     }
 
+    void theEndOfTheScreensaverSaysWhyInAFewWordsAndNeverWhichKey()
+    {
+        Fixture f;
+        f.configure(f.config);
+        QSignalSpy const ended(f.controller.get(), &ScreensaverController::ended);
+        f.controller->setIdleTimeoutMs(50);
+        QTRY_VERIFY_WITH_TIMEOUT(f.controller->isActive(), 3000);
+        f.controller->setIdleTimeoutMs(60000);
+        f.controller->notifyActivityFrom(QStringLiteral("session activity"));
+        QTRY_VERIFY_WITH_TIMEOUT(!f.controller->isActive(), 1000);
+        QCOMPARE(ended.size(), 1);
+        QCOMPARE(ended.constFirst().constFirst().toString(), QStringLiteral("session activity"));
+        f.controller->setIdleTimeoutMs(50);
+        QTRY_VERIFY_WITH_TIMEOUT(f.controller->isActive(), 3000);
+        f.controller->setIdleTimeoutMs(60000);
+        f.controller->notifyActivity(); // an action of the module or of Bosun
+        QTRY_VERIFY_WITH_TIMEOUT(!f.controller->isActive(), 1000);
+        QCOMPARE(ended.size(), 2);
+        QCOMPARE(ended.constLast().constFirst().toString(), QStringLiteral("module or Bosun action"));
+    }
+
+    void theWaitIsOnlyWhatIsLeftOfTheDelayAfterTheLastActionOfTheSession()
+    {
+        QCOMPARE(ScreensaverController::idleLeftMs(0, 60000), 60000);
+        QCOMPARE(ScreensaverController::idleLeftMs(20000, 60000), 40000);
+        QCOMPARE(ScreensaverController::idleLeftMs(60000, 60000), 0);
+        QCOMPARE(ScreensaverController::idleLeftMs(90000, 60000), 0);
+        QCOMPARE(ScreensaverController::idleLeftMs(59950, 60000), 250); // never a loop of tiny waits
+    }
+
+    void theKeyboardAndTheMouseKeepTheScreensaverAwayOnlyWhileTheKeyboardFollowsIt()
+    {
+        Fixture f;
+        f.configure(f.config);
+        qint64 sessionIdle = 0; // somebody is typing
+        bool considers = true;
+        f.controller->setSessionIdle([&](const std::function<void(std::optional<qint64>)> &done) { done(sessionIdle); }, [&] { return considers; });
+        f.controller->setIdleTimeoutMs(300);
+        QTest::qWait(700); // the delay has passed twice, but the session is in use
+        QVERIFY(!f.controller->isActive());
+        sessionIdle = 1000000; // the person has left
+        QTRY_VERIFY_WITH_TIMEOUT(f.controller->isActive(), 3000);
+        // Module only: the activity of the session is not looked at.
+        f.controller->notifyActivity();
+        QTRY_VERIFY_WITH_TIMEOUT(!f.controller->isActive(), 1000);
+        considers = false;
+        sessionIdle = 0;
+        QTRY_VERIFY_WITH_TIMEOUT(f.controller->isActive(), 3000);
+        // The system says nothing of the session: the screensaver starts as it always did.
+        f.controller->notifyActivity();
+        QTRY_VERIFY_WITH_TIMEOUT(!f.controller->isActive(), 1000);
+        considers = true;
+        f.controller->setSessionIdle([](const std::function<void(std::optional<qint64>)> &done) { done(std::nullopt); }, [&] { return considers; });
+        QTRY_VERIFY_WITH_TIMEOUT(f.controller->isActive(), 3000);
+    }
+
     void severalVideosTakeTurnsAtEachStart()
     {
         Fixture f;

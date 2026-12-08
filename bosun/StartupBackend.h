@@ -5,6 +5,8 @@
 
 #include "StartupTask.h"
 
+#include <QString>
+
 #include <memory>
 #include <optional>
 
@@ -23,6 +25,8 @@ public:
     [[nodiscard]] virtual std::optional<StartupTaskState> read() = 0;
     // Turns the task on (enable) or off, and returns the state that Windows reports afterwards.
     [[nodiscard]] virtual std::optional<StartupTaskState> request(bool enable) = 0;
+    // Why the last call got no answer, for the person and for a bug report: the code Windows gave and its words ("" when it did not fail). Nothing personal is in it.
+    [[nodiscard]] virtual QString failure() const { return {}; }
 };
 
 // The backend of this system, or nullptr where there is none: only a Windows process that runs from the MSIX package has a startup task (the classic Setup writes its own entries

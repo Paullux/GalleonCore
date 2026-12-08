@@ -13,6 +13,8 @@
 #include <QFileInfo>
 #include <QStandardPaths>
 
+#include <algorithm>
+
 namespace galleond {
 
 namespace {
@@ -39,7 +41,7 @@ ScreensaverController::ScreensaverController(galleon::StreamDeck *deck, MediaCon
 
     m_testTimer.setSingleShot(true);
     m_testTimer.setInterval(TestDurationMs);
-    connect(&m_testTimer, &QTimer::timeout, this, [this] { wake(); }); // starting: the start timeout ends it
+    connect(&m_testTimer, &QTimer::timeout, this, [this] { wake(QStringLiteral("the test is over")); }); // starting: the start timeout ends it
     connect(m_deck, &galleon::StreamDeck::keyPressed, this, [this] { notifyActivity(); });
     connect(m_deck, &galleon::StreamDeck::keyReleased, this, [this] { notifyActivity(); });
     connect(m_deck, &galleon::StreamDeck::dialPressed, this, [this] { notifyActivity(); });
@@ -49,7 +51,7 @@ ScreensaverController::ScreensaverController(galleon::StreamDeck *deck, MediaCon
         // A track starting is a reason to leave the screensaver, unless it is allowed over one.
         connect(m_media, &MediaController::stateChanged, this, [this] {
             if (m_active && !m_testing && !m_config.whilePlaying && m_media->state() == MediaController::State::Playing)
-                wake();
+                wake(QStringLiteral("a track started"));
         });
     }
 }
@@ -86,27 +88,51 @@ void ScreensaverController::setConfig(const ScreensaverConfig &config, const QSt
 void ScreensaverController::restartIdleTimer()
 {
     m_idle.stop();
+    ++m_idleCheck;
     if (!m_splitter || m_inhibited)
         return;
-    m_idle.start(m_idleOverrideMs > 0 ? m_idleOverrideMs : m_config.idleMinutes * 60 * 1000);
+    m_idle.start(idleDelayMs());
+}
+
+void ScreensaverController::setSessionIdle(IdleReader reader, std::function<bool()> considers)
+{
+    m_sessionIdle = std::move(reader);
+    m_considersSession = std::move(considers);
+}
+
+int ScreensaverController::idleLeftMs(qint64 sessionIdleMs, int delayMs)
+{
+    if (sessionIdleMs >= delayMs)
+        return 0;
+    return static_cast<int>(std::max<qint64>(delayMs - std::max<qint64>(sessionIdleMs, 0), 250));
+}
+
+bool ScreensaverController::mayStartNow() const
+{
+    return m_splitter && !m_inhibited && !m_active && !m_process && !m_giveUp && m_deck->isOpen();
 }
 
 void ScreensaverController::setInhibited(bool inhibited)
 {
     if (m_inhibited == inhibited) return;
     m_inhibited = inhibited;
-    if (inhibited) wake();
+    if (inhibited) wake(QStringLiteral("a game or a tool took the module"));
     restartIdleTimer();
 }
 
 void ScreensaverController::notifyActivity()
+{
+    notifyActivityFrom(QStringLiteral("module or Bosun action"));
+}
+
+void ScreensaverController::notifyActivityFrom(const QString &source)
 {
     m_giveUp = false;
     if (m_active || isStarting()) {
         // Deferred, so that the other handlers of this same input (which run
         // after this one) still see the screensaver and ignore it: the press
         // that wakes the module does not also act.
-        QMetaObject::invokeMethod(this, [this] { wake(); }, Qt::QueuedConnection);
+        QMetaObject::invokeMethod(this, [this, source] { wake(source); }, Qt::QueuedConnection);
         return;
     }
     restartIdleTimer();
@@ -120,7 +146,29 @@ void ScreensaverController::onIdle()
         restartIdleTimer(); // look again later
         return;
     }
+    if (m_sessionIdle && m_considersSession && m_considersSession()) {
+        askSessionIdle(); // the keyboard follows: someone at the keyboard or the mouse keeps it awake too
+        return;
+    }
     start();
+}
+
+void ScreensaverController::askSessionIdle()
+{
+    const int check = ++m_idleCheck;
+    const std::weak_ptr<int> alive = m_alive;
+    m_sessionIdle([this, alive, check](std::optional<qint64> idle) {
+        if (alive.expired() || check != m_idleCheck)
+            return; // this is gone, or the idle time was restarted since
+        ScreensaverController *const self = this;
+        const int left = idle ? idleLeftMs(*idle, self->idleDelayMs()) : 0; // the system says nothing: as before
+        if (left > 0) {
+            self->m_idle.start(left);
+            return;
+        }
+        if (self->mayStartNow())
+            self->start();
+    });
 }
 
 namespace {
@@ -315,14 +363,16 @@ void ScreensaverController::stop(bool wait)
     m_buffer.clear();
 }
 
-void ScreensaverController::wake()
+void ScreensaverController::wake(const QString &reason)
 {
     if (isStarting()) { // an input before the decoder is up: no screensaver this time
+        Q_EMIT ended(reason + QStringLiteral(" (before it was up)"));
         abandonStart(m_giveUp);
         return;
     }
     if (!m_active)
         return;
+    Q_EMIT ended(reason);
     endTest();
     m_active = false;
     stop(false);
@@ -429,7 +479,7 @@ void ScreensaverController::showFrame(const QByteArray &rgb)
     } else if (++m_sendFailures >= MaxSendFailures) {
         qWarning() << "galleond: the module does not take the screensaver pictures: back to the normal screen";
         m_giveUp = true;
-        wake();
+        wake(QStringLiteral("the module takes no pictures"));
     }
 }
 
@@ -457,8 +507,10 @@ void ScreensaverController::onFinished(int exitCode, QProcess::ExitStatus status
     m_active = false;
     m_restarting = false;
     m_giveUp = !wasTest;
-    if (wasAnnounced || m_restarts > 0)
+    if (wasAnnounced || m_restarts > 0) {
+        Q_EMIT ended(QStringLiteral("the decoder stopped"));
         Q_EMIT activeChanged(false);
+    }
     restartIdleTimer();
 }
 
