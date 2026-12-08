@@ -8,6 +8,7 @@
 #include "LightingController.h"
 #include "PagesController.h"
 #include "ScreenController.h"
+#include "ScreensaverActivityWake.h"
 #include "ScreensaverController.h"
 #include "ScreensaverFollower.h"
 
@@ -38,10 +39,13 @@ void connectGameToEffect(ScreenController &screen, KeysFxApplier &applier)
     fx->setGameEffect(screen.gameEffectWanted());
 }
 
-void connectScreensaverToKeyboard(ScreensaverController &screensaver, ScreensaverFollower &follower)
+void connectScreensaverToKeyboard(ScreensaverController &screensaver, ScreensaverFollower &follower, ScreensaverActivityWake &wake)
 {
     QObject::connect(&screensaver, &ScreensaverController::frameShown, &follower, &ScreensaverFollower::onFrame);
+    // In this order: the follower reads the choice at the start, then the wake looks whether it follows (connections of one signal are called in the order they were made).
     QObject::connect(&screensaver, &ScreensaverController::activeChanged, &follower, &ScreensaverFollower::setScreensaverActive);
+    QObject::connect(&screensaver, &ScreensaverController::activeChanged, &wake, &ScreensaverActivityWake::setScreensaverActive);
+    QObject::connect(&wake, &ScreensaverActivityWake::wakeRequested, &screensaver, &ScreensaverController::notifyActivity);
 }
 
 void connectPagesToScreen(PagesController &pages, ScreenController &screen)

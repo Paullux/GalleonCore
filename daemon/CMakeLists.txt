@@ -73,6 +73,7 @@ add_library(galleond_core STATIC
     ScreensaverLeds.h ScreensaverLeds.cpp
     ScreensaverFollowAccess.h ScreensaverFollowAccess.cpp
     ScreensaverFollower.h ScreensaverFollower.cpp
+    ScreensaverActivityWake.h ScreensaverActivityWake.cpp
     WeatherPlace.h WeatherPlace.cpp
     SkySun.h SkySun.cpp
     InputActivity.h InputActivity.cpp KeyPressSource.h
