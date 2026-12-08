@@ -22,6 +22,7 @@ public:
     explicit FakeWindows(std::optional<StartupTaskState> state) : m_state(state) {}
 
     std::optional<StartupTaskState> read() override { return m_state; }
+    [[nodiscard]] QString failure() const override { return why; }
     std::optional<StartupTaskState> request(bool enable) override
     {
         ++requests;
@@ -33,6 +34,7 @@ public:
 
     int requests = 0;
     bool obeys = true;
+    QString why;
 
 private:
     std::optional<StartupTaskState> m_state;
@@ -169,6 +171,16 @@ private Q_SLOTS:
         QVERIFY(!store.enabled());
         QVERIFY(store.locked());
         QVERIFY(!store.setEnabled(true).isEmpty());
+    }
+
+    void whenWindowsDoesNotAnswerTheCodeItGaveIsShownSoTheFailureCanBeTold()
+    {
+        auto windows = std::make_unique<FakeWindows>(std::nullopt);
+        windows->why = QStringLiteral("0x80070490 Element not found.");
+        const StartupStore store(std::move(windows));
+        QVERIFY(store.reason().contains(QStringLiteral("0x80070490 Element not found.")));
+        const StartupStore silent(std::make_unique<FakeWindows>(std::nullopt)); // no code to give: the sentence alone
+        QVERIFY(!silent.reason().contains(QLatin1Char('(')));
     }
 };
 

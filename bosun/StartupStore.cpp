@@ -20,10 +20,17 @@ bool StartupStore::locked() const
     return *m_state != StartupTaskState::Disabled && *m_state != StartupTaskState::Enabled;
 }
 
+// The sentence of a call that got no answer, followed by what Windows said (its code and words) so that a failure can be told apart and reported.
+QString StartupStore::unanswered() const
+{
+    const QString why = m_backend ? m_backend->failure() : QString();
+    return why.isEmpty() ? tr("Windows did not answer about the startup task.") : tr("Windows did not answer about the startup task.") + QStringLiteral(" (") + why + QLatin1Char(')');
+}
+
 QString StartupStore::reason() const
 {
     if (!m_state)
-        return tr("Windows did not answer about the startup task.");
+        return unanswered();
     switch (*m_state) {
     case StartupTaskState::DisabledByUser:
         return tr("You turned it off in Windows Settings, Apps, Startup: turn it on there.");
@@ -50,7 +57,7 @@ QString StartupStore::setEnabled(bool enable)
     m_state = after;
     Q_EMIT changed();
     if (!after)
-        return tr("Windows did not answer about the startup task.");
+        return unanswered();
     if (startsAtSignIn(*after) != enable)
         return reason().isEmpty() ? tr("Windows did not change the startup task.") : reason();
     return {};
