@@ -13,6 +13,8 @@
 #include <QFileInfo>
 #include <QStandardPaths>
 
+#include <algorithm>
+
 namespace galleond {
 
 namespace {
@@ -86,9 +88,28 @@ void ScreensaverController::setConfig(const ScreensaverConfig &config, const QSt
 void ScreensaverController::restartIdleTimer()
 {
     m_idle.stop();
+    ++m_idleCheck;
     if (!m_splitter || m_inhibited)
         return;
-    m_idle.start(m_idleOverrideMs > 0 ? m_idleOverrideMs : m_config.idleMinutes * 60 * 1000);
+    m_idle.start(idleDelayMs());
+}
+
+void ScreensaverController::setSessionIdle(IdleReader reader, std::function<bool()> considers)
+{
+    m_sessionIdle = std::move(reader);
+    m_considersSession = std::move(considers);
+}
+
+int ScreensaverController::idleLeftMs(qint64 sessionIdleMs, int delayMs)
+{
+    if (sessionIdleMs >= delayMs)
+        return 0;
+    return static_cast<int>(std::max<qint64>(delayMs - std::max<qint64>(sessionIdleMs, 0), 250));
+}
+
+bool ScreensaverController::mayStartNow() const
+{
+    return !(m_inhibited || m_active || m_process || !m_splitter || m_giveUp || !m_deck->isOpen());
 }
 
 void ScreensaverController::setInhibited(bool inhibited)
@@ -125,7 +146,28 @@ void ScreensaverController::onIdle()
         restartIdleTimer(); // look again later
         return;
     }
+    if (m_sessionIdle && m_considersSession && m_considersSession()) {
+        askSessionIdle(); // the keyboard follows: someone at the keyboard or the mouse keeps it awake too
+        return;
+    }
     start();
+}
+
+void ScreensaverController::askSessionIdle()
+{
+    const int check = ++m_idleCheck;
+    const QPointer<ScreensaverController> self(this);
+    m_sessionIdle([self, check](std::optional<qint64> idle) {
+        if (!self || check != self->m_idleCheck)
+            return; // the idle time was restarted since, or this is gone
+        const int left = idle ? idleLeftMs(*idle, self->idleDelayMs()) : 0; // the system says nothing: as before
+        if (left > 0) {
+            self->m_idle.start(left);
+            return;
+        }
+        if (self->mayStartNow())
+            self->start();
+    });
 }
 
 namespace {

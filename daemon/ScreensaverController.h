@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include "InputActivity.h"
 #include "MediaController.h"
 #include "PagesConfig.h"
 #include "ScreensaverSplitter.h"
@@ -10,10 +11,12 @@
 #include <QByteArray>
 #include <QElapsedTimer>
 #include <QObject>
+#include <QPointer>
 #include <QProcess>
 #include <QString>
 #include <QTimer>
 
+#include <functional>
 #include <memory>
 
 namespace galleon {
@@ -77,6 +80,12 @@ public:
     void notifyActivity();
     // The same, naming where the action came from ("session activity" for the keyboard and the mouse that the system reports): only the reason given to `ended`.
     void notifyActivityFrom(const QString &source);
+    // The activity of the session (the keyboard, the mouse), only when `considers()` says so (the choice "the keyboard follows the screensaver", Bosun): then the screensaver does not
+    // start while the idle time of the session is shorter than the delay, and waits for the rest of it. `reader` is the system's own idle time (the one that the green rain uses);
+    // when it says nothing, the screensaver starts as it always did. Only a duration is read: never which key or button.
+    void setSessionIdle(IdleReader reader, std::function<bool()> considers);
+    // How long the screensaver still waits when the session was idle for `sessionIdleMs` and the delay is `delayMs`: 0 when the delay has passed (never less than a quarter of a second otherwise).
+    [[nodiscard]] static int idleLeftMs(qint64 sessionIdleMs, int delayMs);
     // A live game keeps the module awake; releasing restarts the full idle delay.
     void setInhibited(bool inhibited);
     [[nodiscard]] bool isInhibited() const { return m_inhibited; }
@@ -98,6 +107,9 @@ Q_SIGNALS:
 
 private:
     void onIdle();
+    void askSessionIdle();
+    [[nodiscard]] int idleDelayMs() const { return m_idleOverrideMs > 0 ? m_idleOverrideMs : m_config.idleMinutes * 60 * 1000; }
+    [[nodiscard]] bool mayStartNow() const;
     // True when a decoder was launched (it may already be running, or still starting).
     bool start(const QString &forcedVideo = {});
     void stop(bool wait = true);
@@ -127,6 +139,9 @@ private:
     // waits for it: the device loop also runs the host keep-alive.
     QTimer m_startTimeout;
     int m_idleOverrideMs = 0;
+    IdleReader m_sessionIdle;
+    std::function<bool()> m_considersSession;
+    int m_idleCheck = 0; // an answer that comes after the idle time was restarted is not for it
     QProcess *m_process = nullptr;
     QByteArray m_buffer;
     qint64 m_frameBytes = 0;

@@ -450,3 +450,8 @@ together at its end, so there is no flash of an old state (`LightingController::
 `ScreensaverActivityWake` through `InputActivitySource` (the same source as the green rain: it only knows that "the session was idle, then used again", from the idle time
 the system gives, never which key, which button, where or how many times; nothing is kept or logged), watched **only while the keyboard follows**, and stopped with it.
 No new API. `Wiring.cpp` connects the wake to `ScreensaverController::notifyActivity`.
+The same switch also postpones the start (the owner's observation of 8 December, MSIX): in module + keyboard, someone typing or using the mouse must not see the screensaver start
+on the module because the Stream Deck was not touched. When the delay of the module has passed, `ScreensaverController` asks the system's idle time (the same `IdleReader` as the
+green rain: a duration, nothing else) and, if the session was used more recently than the delay, waits for the rest of it (`idleLeftMs`) instead of starting. Only while the choice
+"the keyboard follows" is on (read again at each check); where the system gives no idle time (the compositor of KDE Plasma on Wayland), it starts as before. Why a screensaver
+ends is recorded as a few words (`ended(reason)`, written to the Windows diagnostic record): the kind of reason, never which key or button.

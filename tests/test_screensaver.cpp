@@ -603,6 +603,41 @@ private Q_SLOTS:
         QCOMPARE(ended.constLast().constFirst().toString(), QStringLiteral("module or Bosun action"));
     }
 
+    void theWaitIsOnlyWhatIsLeftOfTheDelayAfterTheLastActionOfTheSession()
+    {
+        QCOMPARE(ScreensaverController::idleLeftMs(0, 60000), 60000);
+        QCOMPARE(ScreensaverController::idleLeftMs(20000, 60000), 40000);
+        QCOMPARE(ScreensaverController::idleLeftMs(60000, 60000), 0);
+        QCOMPARE(ScreensaverController::idleLeftMs(90000, 60000), 0);
+        QCOMPARE(ScreensaverController::idleLeftMs(59950, 60000), 250); // never a loop of tiny waits
+    }
+
+    void theKeyboardAndTheMouseKeepTheScreensaverAwayOnlyWhileTheKeyboardFollowsIt()
+    {
+        Fixture f;
+        f.configure(f.config);
+        qint64 sessionIdle = 0; // somebody is typing
+        bool considers = true;
+        f.controller->setSessionIdle([&](std::function<void(std::optional<qint64>)> done) { done(sessionIdle); }, [&] { return considers; });
+        f.controller->setIdleTimeoutMs(300);
+        QTest::qWait(700); // the delay has passed twice, but the session is in use
+        QVERIFY(!f.controller->isActive());
+        sessionIdle = 1000000; // the person has left
+        QTRY_VERIFY_WITH_TIMEOUT(f.controller->isActive(), 3000);
+        // Module only: the activity of the session is not looked at.
+        f.controller->notifyActivity();
+        QTRY_VERIFY_WITH_TIMEOUT(!f.controller->isActive(), 1000);
+        considers = false;
+        sessionIdle = 0;
+        QTRY_VERIFY_WITH_TIMEOUT(f.controller->isActive(), 3000);
+        // The system says nothing of the session: the screensaver starts as it always did.
+        f.controller->notifyActivity();
+        QTRY_VERIFY_WITH_TIMEOUT(!f.controller->isActive(), 1000);
+        considers = true;
+        f.controller->setSessionIdle([](std::function<void(std::optional<qint64>)> done) { done(std::nullopt); }, [&] { return considers; });
+        QTRY_VERIFY_WITH_TIMEOUT(f.controller->isActive(), 3000);
+    }
+
     void severalVideosTakeTurnsAtEachStart()
     {
         Fixture f;

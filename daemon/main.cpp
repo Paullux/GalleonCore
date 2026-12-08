@@ -1167,6 +1167,8 @@ int main(int argc, char *argv[])
         screensaverActivity = galleond::makeInputActivitySource();
         screensaverWake = std::make_unique<galleond::ScreensaverActivityWake>(*screensaverActivity, [&follower = *screensaverFollower] { return follower.following(); });
         galleond::connectScreensaverToKeyboard(*screensaver, *screensaverFollower, *screensaverWake);
+        // Module + keyboard: the keyboard and the mouse keep the screensaver away too (the idle time of the session, as the green rain reads it), not only the Stream Deck.
+        screensaver->setSessionIdle(galleond::systemIdleReader(), [] { return galleond::screensaverFollowChoice(galleond::screensaverFollowPath()).allow; });
     }
     // org.galleoncore.Deck on the session bus (the name was claimed at the start):
     // SetWallpaper, ClearWallpaper, Wallpapers.
