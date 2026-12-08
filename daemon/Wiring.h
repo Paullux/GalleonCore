@@ -11,6 +11,7 @@ class LightingController;
 class PagesController;
 class ScreenController;
 class ScreensaverController;
+class ScreensaverActivityWake;
 class ScreensaverFollower;
 
 // Makes the screen follow the pages: the theme's name and colour along the top,
@@ -28,6 +29,7 @@ void connectGameToKeyboard(ScreenController &screen, LightingController &lightin
 void connectGameToEffect(ScreenController &screen, KeysFxApplier &applier);
 // The keyboard follows the screensaver (ScreensaverFollower.h): the pictures shown on the module, and its start and end, go to the keyboard side. The second place, after
 // the game, where the module side meets the keyboard side; neither knows the other. Both objects must outlive the connections.
-void connectScreensaverToKeyboard(ScreensaverController &screensaver, ScreensaverFollower &follower);
+// While the keyboard follows (the "module + keyboard" mode), an action at the computer, seen by `wake`, ends the screensaver on both: nothing is watched in "module only" mode.
+void connectScreensaverToKeyboard(ScreensaverController &screensaver, ScreensaverFollower &follower, ScreensaverActivityWake &wake);
 
 } // namespace galleond

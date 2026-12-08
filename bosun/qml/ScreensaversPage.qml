@@ -94,7 +94,7 @@ Flickable {
                     color: "#9aa0a6"
                     font.pixelSize: 13
                     wrapMode: Text.Wrap
-                    text: qsTr("Off by default. While a screensaver video plays on the module, each key and the light bar of the keyboard take the colour of the part of the picture around them, a little different from one key to the next, so that the loop is never exactly the same. It happens only while the live lighting is on, never during the night, and the keyboard goes back to what it showed when the screensaver stops. It only uses the colours of the video: it reads nothing about the keys you press.")
+                    text: qsTr("Off by default. While a screensaver video plays on the module, each key and the light bar of the keyboard take the colour of the part of the picture around them, a little different from one key to the next, so that the loop is never exactly the same. It happens only while the live lighting is on, never during the night, and the keyboard goes back to what it showed when the screensaver stops. It only uses the colours of the video: it reads nothing about the keys you press. In this mode, any action at the computer (a key, a click or a move of the mouse) ends the screensaver on the module and on the keyboard, and both go back to what they showed. Only the fact that something was done is known, never which key. Switched off, the screensaver stays on the module only, and a key or a dial of the module ends it.")
                 }
                 Pill {
                     objectName: "followToggle"

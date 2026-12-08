@@ -15,6 +15,7 @@
 #include "ScreensaverController.h"
 #include "LedPositions.h"
 #include "ScreensaverFollowAccess.h"
+#include "ScreensaverActivityWake.h"
 #include "ScreensaverFollower.h"
 #include "ScreensaverSplitter.h"
 #include "VideoThumbnails.h"
@@ -1151,10 +1152,15 @@ int main(int argc, char *argv[])
     // The keyboard follows the screensaver's video, only if the person chose it in Bosun (screensaver-follow.json: off until then, read again at each start). The module side
     // (the screensaver) and the keyboard side (this follower, then the lighting) meet only in the wiring.
     std::unique_ptr<galleond::ScreensaverFollower> screensaverFollower;
+    std::unique_ptr<galleond::InputActivitySource> screensaverActivity;
+    std::unique_ptr<galleond::ScreensaverActivityWake> screensaverWake;
     if (screensaver) {
         screensaverFollower = std::make_unique<galleond::ScreensaverFollower>(
             lighting, galleond::builtInLedPositions(), [] { return galleond::screensaverFollowChoice(galleond::screensaverFollowPath()); }, QRandomGenerator::global()->generate());
-        galleond::connectScreensaverToKeyboard(*screensaver, *screensaverFollower);
+        // An action at the computer ends the screensaver on both devices while the keyboard follows (the same activity source as the green rain, a second one).
+        screensaverActivity = galleond::makeInputActivitySource();
+        screensaverWake = std::make_unique<galleond::ScreensaverActivityWake>(*screensaverActivity, [&follower = *screensaverFollower] { return follower.following(); });
+        galleond::connectScreensaverToKeyboard(*screensaver, *screensaverFollower, *screensaverWake);
     }
     // org.galleoncore.Deck on the session bus (the name was claimed at the start):
     // SetWallpaper, ClearWallpaper, Wallpapers.

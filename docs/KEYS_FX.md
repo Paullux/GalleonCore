@@ -442,3 +442,11 @@ Plan in three pieces, one pull request each:
    the amount of variation (none, a little, more: 0, 15 or 35 percent), written at each change to `screensaver-follow.json` by `ScreensaverFollowStore` (the file galleond
    reads). The section is shown only where the live lighting exists. Tests: `test_screensaverfollowstore`, and two in `test_bosun`. The preview in the drawing of the
    keyboard is not done: to see the result, play a screensaver with the live lighting on.
+
+Two modes, one switch (the owner's specification of 8 December): **module only** (the switch off, as before: the keyboard keeps its own effects, and a key or a dial of
+the module ends the screensaver) and **module + keyboard** (the switch on). In the second one, any action at the computer (a key, a click, a move of the mouse) ends the
+screensaver on **both** devices, and both go back to what they showed; what was set meanwhile (a look, the hidden rain) is only kept during the screensaver and shown
+together at its end, so there is no flash of an old state (`LightingController::setAppearance` / `setMatrixRain` while `following()`). The action is seen by
+`ScreensaverActivityWake` through `InputActivitySource` (the same source as the green rain: it only knows that "the session was idle, then used again", from the idle time
+the system gives, never which key, which button, where or how many times; nothing is kept or logged), watched **only while the keyboard follows**, and stopped with it.
+No new API. `Wiring.cpp` connects the wake to `ScreensaverController::notifyActivity`.
