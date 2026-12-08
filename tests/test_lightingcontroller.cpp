@@ -1891,6 +1891,43 @@ private Q_SLOTS:
         QTRY_VERIFY_WITH_TIMEOUT(ledShows(rig, 58, {100, 200, 40}), 3000);
     }
 
+    void anAppearanceSetWhileTheKeyboardFollowsDoesNotInterruptItAndIsShownWhenItStops()
+    {
+        Rig rig;
+        QVERIFY(rig.controller->setAppearance(colourAppearance()));
+        rig.hold();
+        QTRY_VERIFY_WITH_TIMEOUT(ledShows(rig, 58, {100, 200, 40}), 3000);
+        rig.advance(300);
+        QVERIFY(rig.controller->followColours(colourEverywhere({10, 20, 30})));
+        QTRY_VERIFY_WITH_TIMEOUT(ledShows(rig, 58, {10, 20, 30}), 3000);
+        auto other = colourAppearance();
+        other.colour = {0, 0, 255};
+        QVERIFY(rig.controller->setAppearance(other)); // a file read again, a mode of the day: no flash of it in the middle of the screensaver
+        QVERIFY(rig.controller->following());
+        rig.advance(600);
+        QVERIFY(ledShows(rig, 58, {10, 20, 30}));
+        rig.controller->stopFollowing();
+        QTRY_VERIFY_WITH_TIMEOUT(ledShows(rig, 58, {0, 0, 255}), 3000); // what was set meanwhile, shown now
+    }
+
+    void theRainSetWhileTheKeyboardFollowsWaitsForTheEndOfIt()
+    {
+        Rig rig;
+        QVERIFY(rig.controller->setAppearance(colourAppearance()));
+        rig.hold();
+        QTRY_VERIFY_WITH_TIMEOUT(ledShows(rig, 58, {100, 200, 40}), 3000);
+        rig.advance(300);
+        QVERIFY(rig.controller->followColours(colourEverywhere({10, 20, 30})));
+        QTRY_VERIFY_WITH_TIMEOUT(ledShows(rig, 58, {10, 20, 30}), 3000);
+        QVERIFY(rig.controller->setMatrixRain(true));
+        QVERIFY(rig.controller->following());
+        rig.advance(600);
+        QVERIFY(ledShows(rig, 58, {10, 20, 30}));
+        QVERIFY(rig.controller->setMatrixRain(false));
+        rig.controller->stopFollowing();
+        QTRY_VERIFY_WITH_TIMEOUT(ledShows(rig, 58, {100, 200, 40}), 3000);
+    }
+
     void followingNeverSwitchesTheLightingOnAndShowsNothingAtNight()
     {
         Rig rig;

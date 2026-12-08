@@ -190,8 +190,9 @@ void LightingController::stopFollowing()
     if (!m_following)
         return;
     dropTool();
-    if (!m_worker || m_matrix || m_night)
-        return; // nothing is on, or the rain or the night shows its own picture
+    if (!m_worker || m_night)
+        return; // nothing is on, or the night shows black
+    // The appearance and the rain as they are now: what changed while the keyboard followed was only kept, and is shown at once, not one change after the other.
     const galleon::keyboard::Appearance shown = shownAppearance();
     QMetaObject::invokeMethod(m_worker.get(), [worker = m_worker.get(), shown] { worker->setAppearance(shown); }, Qt::QueuedConnection);
     handEffectToWorker(); // after the appearance: the effect is played again over it
@@ -212,8 +213,10 @@ bool LightingController::setAppearance(const galleon::keyboard::Appearance &appe
     if (!galleon::keyboard::isValid(appearance))
         return false;
     m_appearance = appearance; // kept even while off, so the next start shows it
-    dropTool();
     Q_EMIT m_announcer.appearanceSet(appearance);
+    if (m_following)
+        return true; // the screensaver is shown: it is not interrupted for a moment (a flash of the old look), the appearance is shown when the following stops
+    dropTool();
     if (m_worker && !m_matrix) { // while the rain shows, the appearance is kept for when it stops
         const galleon::keyboard::Appearance shown = shownAppearance();
         QMetaObject::invokeMethod(m_worker.get(), [worker = m_worker.get(), shown] { worker->setAppearance(shown); }, Qt::QueuedConnection);
@@ -228,6 +231,8 @@ bool LightingController::setMatrixRain(bool on)
     if (on == m_matrix)
         return true;
     m_matrix = on;
+    if (m_following)
+        return true; // kept for when the following stops, like the appearance
     if (on)
         dropTool(); // the rain is what the keys show: a tool's scene is let go
     if (m_worker) {
