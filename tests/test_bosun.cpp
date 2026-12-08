@@ -10,6 +10,7 @@
 #include "KeyCalibration.h"
 #include "KeyGlowStore.h"
 #include "ScreensaverFollowStore.h"
+#include "StartupStore.h"
 #include "KeysFxEditor.h"
 #include "KeysFxPreviewer.h"
 #include "KeysFxStore.h"
@@ -303,6 +304,23 @@ struct ProfileWindow
 
 QString window_page(const ProfileWindow &w) { return w.window->property("page").toString(); }
 QString window_message(const ProfileWindow &w) { return w.window->property("message").toString(); }
+
+namespace {
+// Windows, for the "Start with Windows" button: a startup task that is off, and does what is asked.
+class FakeStartupBackend final : public bosun::StartupBackend
+{
+public:
+    std::optional<bosun::StartupTaskState> read() override { return m_state; }
+    std::optional<bosun::StartupTaskState> request(bool enable) override
+    {
+        m_state = enable ? bosun::StartupTaskState::Enabled : bosun::StartupTaskState::Disabled;
+        return m_state;
+    }
+
+private:
+    bosun::StartupTaskState m_state = bosun::StartupTaskState::Disabled;
+};
+} // namespace
 
 class TestBosun : public QObject
 {
@@ -1501,6 +1519,65 @@ QtObject {
         QVERIFY(root->setProperty("currentTab", root->property("tabs").toList().size() - 2));
         QTRY_COMPARE_WITH_TIMEOUT(namedItems(root, QStringLiteral("screensaverTest")).size(), 1, 3000);
         const auto found = namedItems(root, QStringLiteral("followSection"));
+        QVERIFY(found.isEmpty() || !found.constFirst()->isVisible());
+    }
+
+    // "Start with Windows" (the MSIX package): only there, off until chosen, and the state shown is the one that Windows reports.
+    void theStartWithWindowsButtonIsOnlyThereWithAStartupTaskAndShowsWhatWindowsReports()
+    {
+        const QTemporaryDir dir;
+        QVERIFY(writeFile(dir.filePath("a.mp4"), "x"));
+        const QString file = dir.filePath("pages.json");
+        QVERIFY(writeFile(file, saverPages(R"("a.mp4")")));
+        const bosun::BosunBackend backend(file, {.ffprobe = "/nonexistent/none", .ffmpeg = "/nonexistent/none", .thumbnailFolder = dir.filePath("thumbs")});
+        QQmlApplicationEngine engine;
+        engine.addImageProvider(QStringLiteral("tiles"), new bosun::TileProvider(&backend));
+        const bosun::DaemonStatus daemon("/nonexistent/systemctl");
+        const bosun::WallpaperLibrary library({.roots = {}, .userRoot = dir.filePath("own"), .settingsFile = dir.filePath("galleond.conf")});
+        engine.addImageProvider(QStringLiteral("wallpapers"), new bosun::WallpaperThumbnails(&library));
+        engine.addImageProvider(QStringLiteral("wallpaperpreview"), new bosun::WallpaperPreview(&library));
+        engine.addImageProvider(QStringLiteral("themeicon"), new galleond::ThemeIconProvider);
+        bosun::StartupStore startup(std::make_unique<FakeStartupBackend>()); // NOLINT(misc-const-correctness): the QML calls its non-const methods
+        engine.setInitialProperties({{QStringLiteral("backend"), QVariant::fromValue(&backend)}, {QStringLiteral("daemon"), QVariant::fromValue(&daemon)},
+                                     {QStringLiteral("library"), QVariant::fromValue(&library)}, {QStringLiteral("padFollowsTabs"), false},
+                                     {QStringLiteral("startup"), QVariant::fromValue(&startup)}});
+        engine.load(QUrl(QStringLiteral("qrc:/bosun/qml/Bosun.qml")));
+        QVERIFY(!engine.rootObjects().isEmpty());
+        QObject *root = engine.rootObjects().constFirst();
+        QTRY_COMPARE_WITH_TIMEOUT(namedItems(root, QStringLiteral("startupToggle")).size(), 1, 3000);
+        QQuickItem *toggle = namedItems(root, QStringLiteral("startupToggle")).constFirst();
+        QVERIFY(toggle->isVisible());
+        QVERIFY(!toggle->property("selected").toBool()); // off by default
+        QVERIFY(QMetaObject::invokeMethod(toggle, "clicked"));
+        QVERIFY(startup.enabled());
+        QTRY_VERIFY_WITH_TIMEOUT(toggle->property("selected").toBool(), 3000);
+        QVERIFY(QMetaObject::invokeMethod(toggle, "clicked"));
+        QVERIFY(!startup.enabled());
+    }
+
+    void theStartWithWindowsButtonIsNotThereWithoutAStartupTask()
+    {
+        const QTemporaryDir dir;
+        QVERIFY(writeFile(dir.filePath("a.mp4"), "x"));
+        const QString file = dir.filePath("pages.json");
+        QVERIFY(writeFile(file, saverPages(R"("a.mp4")")));
+        const bosun::BosunBackend backend(file, {.ffprobe = "/nonexistent/none", .ffmpeg = "/nonexistent/none", .thumbnailFolder = dir.filePath("thumbs")});
+        QQmlApplicationEngine engine;
+        engine.addImageProvider(QStringLiteral("tiles"), new bosun::TileProvider(&backend));
+        const bosun::DaemonStatus daemon("/nonexistent/systemctl");
+        const bosun::WallpaperLibrary library({.roots = {}, .userRoot = dir.filePath("own"), .settingsFile = dir.filePath("galleond.conf")});
+        engine.addImageProvider(QStringLiteral("wallpapers"), new bosun::WallpaperThumbnails(&library));
+        engine.addImageProvider(QStringLiteral("wallpaperpreview"), new bosun::WallpaperPreview(&library));
+        engine.addImageProvider(QStringLiteral("themeicon"), new galleond::ThemeIconProvider);
+        const bosun::StartupStore startup; // no backend: not the MSIX package
+        engine.setInitialProperties({{QStringLiteral("backend"), QVariant::fromValue(&backend)}, {QStringLiteral("daemon"), QVariant::fromValue(&daemon)},
+                                     {QStringLiteral("library"), QVariant::fromValue(&library)}, {QStringLiteral("padFollowsTabs"), false},
+                                     {QStringLiteral("startup"), QVariant::fromValue(&startup)}});
+        engine.load(QUrl(QStringLiteral("qrc:/bosun/qml/Bosun.qml")));
+        QVERIFY(!engine.rootObjects().isEmpty());
+        QObject *root = engine.rootObjects().constFirst();
+        QTRY_VERIFY_WITH_TIMEOUT(!namedItems(root, QStringLiteral("firmwareStatusBar")).isEmpty(), 3000); // the window is up
+        const auto found = namedItems(root, QStringLiteral("startupToggle"));
         QVERIFY(found.isEmpty() || !found.constFirst()->isVisible());
     }
 

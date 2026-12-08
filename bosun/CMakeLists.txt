@@ -19,6 +19,7 @@ add_library(bosun_core STATIC
     KeySignalsStore.h KeySignalsStore.cpp
     KeyGlowStore.h KeyGlowStore.cpp
     ScreensaverFollowStore.h ScreensaverFollowStore.cpp
+    StartupTask.h StartupTask.cpp StartupBackend.h StartupBackend.cpp StartupStore.h StartupStore.cpp
     KeysFxStore.h KeysFxStore.cpp
     FileHandoff.h FileHandoff.cpp
     ThemeOffer.h ThemeOffer.cpp
@@ -44,6 +45,8 @@ target_include_directories(bosun_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(bosun_core PUBLIC galleond_core Qt6::Core Qt6::Gui Qt6::Qml Qt6::Quick PRIVATE galleon_warnings)
 if(WIN32)
     target_sources(bosun_core PRIVATE WindowsDaemonStatus.cpp)
+    # The startup task of the MSIX package (Windows.ApplicationModel.StartupTask), through C++/WinRT.
+    target_link_libraries(bosun_core PRIVATE windowsapp)
 else()
     target_sources(bosun_core PRIVATE DaemonStatus.cpp)
     target_link_libraries(bosun_core PUBLIC Qt6::DBus)

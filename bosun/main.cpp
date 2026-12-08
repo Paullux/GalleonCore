@@ -10,6 +10,8 @@
 #include "KeyCalibration.h"
 #include "KeyGlowStore.h"
 #include "ScreensaverFollowStore.h"
+#include "StartupBackend.h"
+#include "StartupStore.h"
 #include "FileHandoff.h"
 #include "KeysFxEditor.h"
 #include "KeysFxPreviewer.h"
@@ -163,6 +165,8 @@ int main(int argc, char *argv[])
     bosun::KeyGlowStore keyGlow(preview ? QString() : galleond::keyGlowAccessPath()); // NOLINT(misc-const-correctness): the QML calls its non-const methods
     // Whether the keyboard follows the colours of the screensaver video: off unless chosen, state always shown; read from its file at the start, written at each change (nothing in a preview run).
     bosun::ScreensaverFollowStore screensaverFollow(preview ? QString() : galleond::screensaverFollowPath()); // NOLINT(misc-const-correctness): the QML calls its non-const methods
+    // "Start with Windows" of the MSIX package (the startup task of galleond): only there; nothing is offered elsewhere or in a preview run.
+    bosun::StartupStore startup(preview ? nullptr : bosun::startupBackendForThisSystem()); // NOLINT(misc-const-correctness): the QML calls its non-const methods
     // The keyboard effects (`*.keys-fx`): the files of their folder and the one that is played; nothing in a preview run.
     bosun::KeysFxStore keysFx(preview ? QString() : QFileInfo(galleond::activeKeysFxPath()).absolutePath()); // NOLINT(misc-const-correctness): the QML calls its non-const methods
     // A theme that arrives as a file (a double click) waits here for the answer of the person; nothing is installed before it.
@@ -230,6 +234,7 @@ int main(int argc, char *argv[])
                                  {QStringLiteral("keySignals"), QVariant::fromValue(&keySignals)}, // on Windows through the local endpoint, on Linux through D-Bus
                                  {QStringLiteral("keyGlow"), QVariant::fromValue(&keyGlow)}, // read by galleond on Linux only for now
                                  {QStringLiteral("screensaverFollow"), QVariant::fromValue(&screensaverFollow)}, // read by galleond: colours only
+                                 {QStringLiteral("startup"), QVariant::fromValue(&startup)}, // only in the MSIX package
                                  {QStringLiteral("keysFx"), QVariant::fromValue(&keysFx)}, // the effects of the keyboard (files of one folder)
                                  {QStringLiteral("keysFxEditor"), QVariant::fromValue(&keysFxEditor)},
                                  {QStringLiteral("keysFxPreviewer"), QVariant::fromValue(&keysFxPreviewer)},

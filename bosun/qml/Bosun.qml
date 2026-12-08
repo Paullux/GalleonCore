@@ -31,6 +31,7 @@ Window {
     property var keysFxPreviewer: null // the read-only preview of an effect, for the drawing of a game (KeysFxPreviewer); null in a test without it
     property var keysFxEditor: null // the editor of one keyboard effect (KeysFxEditor); null in a test without it
     property var screensaverFollow: null // the choice "the keyboard follows the screensaver" (ScreensaverFollowStore); null in a test without it
+    property var startup: null // "Start with Windows" of the MSIX package (StartupStore); null in a test without it
     property var keyGlow: null // the choice "the keys glow under your fingers" (KeyGlowStore); null in a test without it
     property var keySignals: null // the choice "other programs may light single keys" (KeySignalsStore); null in a test without it
     property var lightingRestore: null // the choice "put the live lighting back when galleond starts" (LightingRestoreStore); null in a test without it
@@ -1643,7 +1644,7 @@ Window {
             }
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                width: Math.max(0, parent.width - 18 - (startDaemon.visible ? startDaemon.width + 8 : 0))
+                width: Math.max(0, parent.width - 18 - (startDaemon.visible ? startDaemon.width + 8 : 0) - (startupToggle.visible ? startupToggle.width + 8 : 0))
                 elide: Text.ElideRight
                 color: "#c9ced6"
                 font.pixelSize: 13
@@ -1656,6 +1657,17 @@ Window {
                 height: 24
                 text: qsTr("Start it")
                 onClicked: win.answered(win.daemon.start(), qsTr("Starting galleond…"))
+            }
+            // Only in the MSIX package: galleond starts when signing in once the person turns it on here (it is off by default). Windows keeps the choice.
+            Pill {
+                id: startupToggle
+                objectName: "startupToggle"
+                visible: win.startup !== null && win.startup.available
+                height: 24
+                selected: win.startup !== null && win.startup.enabled
+                text: win.startup !== null && win.startup.enabled ? qsTr("Start with Windows: on") : qsTr("Start with Windows: off")
+                onClicked: win.answered(win.startup.setEnabled(!win.startup.enabled),
+                                        win.startup.enabled ? qsTr("galleond will start when you sign in.") : qsTr("galleond will not start when you sign in."))
             }
         }
         Text {
