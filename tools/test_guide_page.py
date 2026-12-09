@@ -67,7 +67,8 @@ class GuidePageTests(unittest.TestCase):
         translations = {lang: json.loads((ROOT / 'bosun' / 'translations' / f'{lang}.json').read_text(encoding='utf-8')) for lang in LANGUAGES}
         for name, html in PAGES.items():
             for lang, body in articles(html).items():
-                known = set(translations[lang].values()) | (set(translations['en']) if lang == 'en' else set())
+                # Some texts of Bosun are written in French in the source (the French text is then the key of every translation file).
+                known = set(translations[lang].values()) | (set(translations['en']) | set(translations['fr']) if lang in ('en', 'fr') else set())
                 for quoted in re.findall(QUOTES[lang], re.sub(r'<[^>]+>', '', body)):
                     self.assertTrue(quoted in known or quoted in NOT_LABELS, (name, lang, quoted))
 
@@ -82,8 +83,10 @@ class GuidePageTests(unittest.TestCase):
 
     def test_the_guide_pages_load_nothing_from_another_site(self):
         for name, html in PAGES.items():
-            self.assertEqual(re.findall(r'(?:src|href)="(https?://[^"]+)"', html.replace('rel="canonical" href="https://galleoncore.xyz', '')), [], name)
-
+            self.assertEqual(re.findall(r'src="(https?://[^"]+)"', html), [], name)
+            outside = re.findall(r'href="(https?://[^"]+)"', html.replace('rel="canonical" href="https://galleoncore.xyz', ''))
+            # Only links the reader follows by choice, and only to the project's own repository (reporting a problem).
+            self.assertEqual([u for u in outside if not u.startswith('https://github.com/Paullux/GalleonCore/')], [], name)
 
 if __name__ == '__main__':
     unittest.main()

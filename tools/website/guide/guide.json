@@ -63,7 +63,9 @@
     "es": "Los modos de iluminación del teclado."
    },
    "pages": [
-    "keyboard"
+    "keyboard",
+    "live-lighting",
+    "custom-effects"
    ]
   },
   {
@@ -83,7 +85,9 @@
    },
    "pages": [
     "widgets",
+    "widgets-howto",
     "screensavers",
+    "screensaver-howto",
     "dials"
    ]
   },
@@ -103,7 +107,9 @@
     "es": "Modo juego, grabación y FPS."
    },
    "pages": [
-    "gaming"
+    "gaming",
+    "game-mode",
+    "recording"
    ]
   },
   {
@@ -121,7 +127,10 @@
     "de": "Symptome, Prüfungen und Problemmeldung.",
     "es": "Síntomas, comprobaciones y cómo informar de un problema."
    },
-   "pages": []
+   "pages": [
+    "troubleshooting",
+    "report-problem"
+   ]
   }
  ],
  "pages": {
@@ -251,6 +260,70 @@
     "fr": "Découvrir GalleonCore",
     "de": "Was ist GalleonCore?",
     "es": "¿Qué es GalleonCore?"
+   }
+  },
+  "live-lighting": {
+   "title": {
+    "en": "Turn on the live lighting",
+    "fr": "Activer l’éclairage en direct",
+    "de": "Die Live-Beleuchtung einschalten",
+    "es": "Activar la iluminación en tiempo real"
+   }
+  },
+  "custom-effects": {
+   "title": {
+    "en": "Use and create keyboard effects",
+    "fr": "Utiliser et créer des effets de clavier",
+    "de": "Tastatureffekte nutzen und erstellen",
+    "es": "Usar y crear efectos de teclado"
+   }
+  },
+  "widgets-howto": {
+   "title": {
+    "en": "Arrange the widgets of the screen",
+    "fr": "Organiser les widgets de l’écran",
+    "de": "Die Widgets des Displays anordnen",
+    "es": "Organizar los widgets de la pantalla"
+   }
+  },
+  "screensaver-howto": {
+   "title": {
+    "en": "Set up a screensaver",
+    "fr": "Configurer une veille",
+    "de": "Einen Bildschirmschoner einrichten",
+    "es": "Configurar un protector de pantalla"
+   }
+  },
+  "game-mode": {
+   "title": {
+    "en": "Game mode: artwork and FPS",
+    "fr": "Mode Jeu : illustration et FPS",
+    "de": "Spielmodus: Bild und FPS",
+    "es": "Modo juego: ilustración y FPS"
+   }
+  },
+  "recording": {
+   "title": {
+    "en": "Recording software (OBS, Game Bar)",
+    "fr": "Logiciel d’enregistrement (OBS, Game Bar)",
+    "de": "Aufnahmeprogramm (OBS, Game Bar)",
+    "es": "Programa de grabación (OBS, Game Bar)"
+   }
+  },
+  "troubleshooting": {
+   "title": {
+    "en": "Common problems",
+    "fr": "Problèmes courants",
+    "de": "Häufige Probleme",
+    "es": "Problemas habituales"
+   }
+  },
+  "report-problem": {
+   "title": {
+    "en": "Report a problem on GitHub",
+    "fr": "Signaler un problème sur GitHub",
+    "de": "Ein Problem auf GitHub melden",
+    "es": "Informar de un problema en GitHub"
    }
   }
  }
