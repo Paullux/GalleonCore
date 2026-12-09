@@ -45,6 +45,7 @@
 #include "Profiles.h"
 #include "LightingState.h"
 #include "LightingStatePublisher.h"
+#include "ModuleViewPublisher.h"
 #include "ProcessWatchdog.h"
 #include "TransportTrace.h"
 #ifdef Q_OS_WIN
@@ -1170,6 +1171,20 @@ int main(int argc, char *argv[])
         // Module + keyboard: the keyboard and the mouse keep the screensaver away too (the idle time of the session, as the green rain reads it), not only the Stream Deck.
         screensaver->setSessionIdle(galleond::systemIdleReader(), [] { return galleond::screensaverFollowChoice(galleond::screensaverFollowPath()).allow; });
     }
+    // What the module shows, for the drawing of the settings window (module-view.json, read only by Bosun): the page, its theme and the kind of picture. Which page is shown is
+    // what a person sees on the module; no key, no dial and no count is in it (ModuleViewState.h).
+    galleond::ModuleViewPublisher moduleView(
+        [&pages, &screensaver, &nightMode, &controller] {
+            galleond::ModuleView view;
+            view.page = pages ? pages->currentPage() : QString();
+            const galleond::Theme *theme = pages ? pages->currentTheme() : nullptr;
+            view.theme = theme ? theme->page : QString();
+            const bool saver = screensaver && screensaver->isActive();
+            view.mode = nightMode.isActive() ? QStringLiteral("night") : saver ? QStringLiteral("screensaver") : controller.gameActive() ? QStringLiteral("gaming") : QStringLiteral("pages");
+            return view;
+        },
+        galleond::moduleViewPath(), [] { return QDateTime::currentSecsSinceEpoch(); });
+    moduleView.start();
     // org.galleoncore.Deck on the session bus (the name was claimed at the start):
     // SetWallpaper, ClearWallpaper, Wallpapers.
 #ifdef Q_OS_WIN

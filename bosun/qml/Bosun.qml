@@ -30,6 +30,7 @@ Window {
     property var keysFx: null // the keyboard effects (KeysFxStore); null in a test without it
     property var keysFxPreviewer: null // the read-only preview of an effect, for the drawing of a game (KeysFxPreviewer); null in a test without it
     property var keysFxActivePreviewer: null // a second, read-only preview kept for the effect in force, so the game tab's one is never disturbed (KeysFxPreviewer); null in a test without it
+    property var moduleView: null // what the module shows now, as galleond says it (ModuleViewStore, read only); null in a test without it
     property var keysFxEditor: null // the editor of one keyboard effect (KeysFxEditor); null in a test without it
     property var screensaverFollow: null // the choice "the keyboard follows the screensaver" (ScreensaverFollowStore); null in a test without it
     property var startup: null // "Start with Windows" of the MSIX package (StartupStore); null in a test without it
@@ -71,12 +72,16 @@ Window {
     readonly property var lastThemeEntry: shown.themeIndex >= 0 ? backend.themes[shown.themeIndex] : null
     // What the module shows, for EVERY drawing of the keyboard of the window (the keyboard tab, the Mode Jeu tab, the effect editor): the theme name and colour
     // and the picture of each of its 12 keys, all from the one state above. A drawing never works it out alone, so they cannot disagree.
+    // When galleond says which page the module shows now (module-view.json, current and a page of the file), that page is drawn, with the colour and name of its theme: the
+    // drawing follows the dials and the keys of the module. Otherwise (galleond not running, an old file) it stays on the last theme looked at, as before.
+    readonly property string viewedPage: moduleView !== null && moduleView.known && backend.pageNames.indexOf(moduleView.page) >= 0 ? moduleView.page : ""
+    readonly property var viewedThemeEntry: viewedPage !== "" ? backend.themes.find(t => t.page === moduleView.theme) : undefined
     readonly property var moduleShown: ({
-        name: lastThemeEntry ? lastThemeEntry.name : "",
-        color: lastThemeEntry ? lastThemeEntry.color : "#9aa0a6",
-        tileSource: index => lastThemeEntry
-            ? "image://tiles/" + lastThemeEntry.page + "/" + index + "?r=" + backend.revision + "&theme=" + lastThemeEntry.page
-            : ""
+        name: viewedThemeEntry ? viewedThemeEntry.name : (viewedPage === "" && lastThemeEntry ? lastThemeEntry.name : ""),
+        color: viewedThemeEntry ? viewedThemeEntry.color : (viewedPage === "" && lastThemeEntry ? lastThemeEntry.color : "#9aa0a6"),
+        tileSource: index => viewedPage !== ""
+            ? "image://tiles/" + viewedPage + "/" + index + "?r=" + backend.revision + "&theme=" + (viewedThemeEntry ? viewedThemeEntry.page : "")
+            : (lastThemeEntry ? "image://tiles/" + lastThemeEntry.page + "/" + index + "?r=" + backend.revision + "&theme=" + lastThemeEntry.page : "")
     })
 
     // The module follows the theme tab that is open, while the window is shown, and stays on the last theme looked at: leaving the

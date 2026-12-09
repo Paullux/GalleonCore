@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "BosunBackend.h"
+#include "ModuleViewStore.h"
 #include "BrightnessCurveModel.h"
 #include "LanguageSettings.h"
 #include "DaemonStatus.h"
@@ -1191,6 +1192,43 @@ QtObject {
         stop = true;
         loader.join();
         QVERIFY(drawn > 0);
+    }
+
+    void theDrawingOfTheModuleFollowsThePageThatGalleondSaysIsShownAndFallsBackOnTheLastThemeOtherwise()
+    {
+        const QTemporaryDir dir;
+        const QString file = dir.filePath("pages.json");
+        QVERIFY(writeFile(file, twoThemes()));
+        const bosun::BosunBackend backend(file);
+        QQmlApplicationEngine engine;
+        engine.addImageProvider(QStringLiteral("tiles"), new bosun::TileProvider(&backend));
+        const bosun::DaemonStatus daemon("/nonexistent/systemctl");
+        const bosun::WallpaperLibrary library({.roots = {}, .userRoot = dir.filePath("own"), .settingsFile = dir.filePath("galleond.conf")});
+        engine.addImageProvider(QStringLiteral("wallpapers"), new bosun::WallpaperThumbnails(&library));
+        engine.addImageProvider(QStringLiteral("wallpaperpreview"), new bosun::WallpaperPreview(&library));
+        engine.addImageProvider(QStringLiteral("themeicon"), new galleond::ThemeIconProvider);
+        const QString viewFile = dir.filePath("module-view.json");
+        const bosun::ModuleViewStore moduleView(viewFile); // NOLINT(misc-const-correctness): the QML reads it
+        engine.setInitialProperties({{QStringLiteral("backend"), QVariant::fromValue(&backend)}, {QStringLiteral("daemon"), QVariant::fromValue(&daemon)},
+                                     {QStringLiteral("library"), QVariant::fromValue(&library)}, {QStringLiteral("moduleView"), QVariant::fromValue(&moduleView)}});
+        engine.load(QUrl(QStringLiteral("qrc:/bosun/qml/Bosun.qml")));
+        QVERIFY(!engine.rootObjects().isEmpty());
+        QObject *root = engine.rootObjects().constFirst();
+        const auto shown = [root](const char *field) { return root->property("moduleShown").toMap().value(QString::fromLatin1(field)).toString(); };
+        // Nothing said by galleond: the last theme looked at (the first one).
+        QCOMPARE(shown("name"), QStringLiteral("Control"));
+        // galleond says the module is on the page of the second theme: the drawing takes its name and colour.
+        const qint64 now = QDateTime::currentSecsSinceEpoch();
+        QVERIFY(galleond::writeModuleView(viewFile, {.page = QStringLiteral("music"), .theme = QStringLiteral("music"), .mode = QStringLiteral("pages"), .time = now}));
+        QTRY_COMPARE_WITH_TIMEOUT(shown("name"), QStringLiteral("Music"), 3000);
+        QCOMPARE(shown("color").toLower(), QStringLiteral("#e53935"));
+        // A page that is not in the file is not drawn (the file is never trusted): back on the last theme.
+        QVERIFY(galleond::writeModuleView(viewFile, {.page = QStringLiteral("not-there"), .theme = QStringLiteral("music"), .mode = QStringLiteral("pages"), .time = now}));
+        QTRY_COMPARE_WITH_TIMEOUT(shown("name"), QStringLiteral("Control"), 3000);
+        // A sub-page that belongs to the theme of the first page keeps that theme's name and colour.
+        QVERIFY(galleond::writeModuleView(viewFile, {.page = QStringLiteral("music"), .theme = QStringLiteral("main"), .mode = QStringLiteral("pages"), .time = now}));
+        QTRY_COMPARE_WITH_TIMEOUT(root->property("viewedPage").toString(), QStringLiteral("music"), 3000);
+        QCOMPARE(shown("name"), QStringLiteral("Control"));
     }
 
     void everyKeyHasItsPicture()

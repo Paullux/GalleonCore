@@ -414,6 +414,20 @@ really shows. The plan, in three pieces, with the decision of the owner:
    drawing saves nothing and plays nothing. Only the background is drawn: the reactions (glow, ripple) answer key presses, which a preview never observes.
    The sampling of an effect (`KeysFxSampling`) is shared with the effect editor, so the two drawings agree.
 
+## The module's thumbnail follows the module (9 December 2026)
+
+Until now the drawing of the module in Bosun showed the last theme tab looked at, never what the module really showed (a dial turned to another theme, a sub-page, a game
+pad). galleond now tells Bosun which page the module shows, in `module-view.json` next to `lighting-state.json` (the same way back, on Linux and Windows, no new D-Bus method
+or IPC): `{version, page, theme, mode, time}`. `mode` is `pages`, `gaming`, `screensaver` or `night`. `ModuleViewPublisher` samples the pages controller four times a second,
+writes the file only when something changed, and again every 15 seconds; `ModuleViewState` is the strict reader and writer (exactly five fields, a known mode, plain names of at
+most 64 characters, a whole time) and `ModuleViewStore` (Bosun, read only) keeps the value while it is at most a minute old. `Bosun.qml` draws that page with the name and colour of
+its theme (`moduleShown`), only if the page is one of the pages file (the file is never trusted), and falls back on the last theme looked at when galleond is not running or the
+file is old or invalid. Not covered yet: what the module's screen shows for the media (cover, title), and the real picture of each key beyond the page.
+
+Privacy: it says what is shown, one current value overwritten, never a history; no key, no dial, no count, no sequence is in it, and nothing returns keyboard events to anyone. The page
+on the module is what anyone looking at it sees. The file is in the user's own configuration folder and read only by Bosun. Tests: `test_moduleview` (the format, how strictly it is
+read, when it is written), `test_moduleviewstore` (current, heartbeat, stale, invalid) and one in `test_bosun` (the drawing follows the page, and refuses a page that is not in the file).
+
 Rule for 3: the **preview of a game profile is a separate object from the real state, never written into it**, and nothing of it can reach the keyboard until
 the game really runs: the code of the preview has no path to a D-Bus call or to the local IPC, and a test checks that previewing sends no command.
 

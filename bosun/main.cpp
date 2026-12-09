@@ -19,6 +19,7 @@
 #include "ThemeOffer.h"
 #include "KeySignalsStore.h"
 #include "LightingRestoreStore.h"
+#include "ModuleViewStore.h"
 #include "NightStateStore.h"
 #include <KeyGlowAccess.h>
 #include <ScreensaverFollowAccess.h>
@@ -177,6 +178,8 @@ int main(int argc, char *argv[])
     bosun::KeysFxPreviewer keysFxPreviewer(preview ? QString() : QFileInfo(galleond::activeKeysFxPath()).absolutePath()); // NOLINT(misc-const-correctness): the QML calls its non-const methods
     // A second one for the effect in force, drawn in the Keyboard tab; the game tab keeps its own (nothing in a preview run).
     bosun::KeysFxPreviewer keysFxActivePreviewer(preview ? QString() : QFileInfo(galleond::activeKeysFxPath()).absolutePath()); // NOLINT(misc-const-correctness): the QML calls its non-const methods
+    // What the module shows now, as galleond writes it (read only; nothing in a preview run).
+    bosun::ModuleViewStore moduleView(preview ? QString() : galleond::moduleViewPath());
     // Whether the lights are off until morning, and until when: read from galleond's file (nothing in a preview run).
     const bosun::NightStateStore nightState(preview ? QString() : galleond::nightModePath());
     bosun::KeyCalibration keyCalibration(calibrationLights, galleond::keyMapPath()); // NOLINT(misc-const-correctness): the QML calls its non-const methods
@@ -241,6 +244,7 @@ int main(int argc, char *argv[])
                                  {QStringLiteral("keysFxEditor"), QVariant::fromValue(&keysFxEditor)},
                                  {QStringLiteral("keysFxPreviewer"), QVariant::fromValue(&keysFxPreviewer)},
                                  {QStringLiteral("keysFxActivePreviewer"), QVariant::fromValue(&keysFxActivePreviewer)},
+                                 {QStringLiteral("moduleView"), QVariant::fromValue(&moduleView)}, // read only: the page the module shows
                                  {QStringLiteral("themeOffer"), QVariant::fromValue(&themeOffer)},
                                  {QStringLiteral("nightState"), QVariant::fromValue(&nightState)},
                                  // The calibration is for the maintainer: the tab shows nothing of it unless Bosun was started with --mapkeys.
