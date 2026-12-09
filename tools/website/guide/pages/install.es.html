@@ -1,0 +1,17 @@
+<p>Elija su sistema en <a href="{{root}}index.html#downloads">la sección de descargas del sitio</a>.</p>
+<h2>Linux</h2>
+<p>Hay paquetes para Ubuntu (PPA), Fedora (COPR) y Arch (AUR), y un AppImage. El paquete instala las reglas que dan al usuario con sesión iniciada acceso al teclado y al módulo: no hay que unirse a ningún grupo.</p>
+<ol><li>Instale el paquete de su distribución.</li>
+<li>Si no se detecta el módulo, desconéctelo y vuelva a conectarlo.</li>
+<li>Abra <strong>Galleon Bosun</strong> desde el menú de aplicaciones.</li>
+<li>Mire la barra inferior de la ventana. Si indica que galleond no está en marcha, pulse “Iniciar”.</li>
+<li>Para que galleond arranque en cada inicio de sesión, ejecute una vez este comando en una terminal:<pre><code>systemctl --user enable --now galleond.service</code></pre></li></ol>
+<div class="callout linux"><p class="callout-title">Solo en Linux</p><p>El paquete no activa el servicio por usted, porque un paquete no puede activar un servicio de usuario. Por eso hace falta el comando anterior una vez.</p></div>
+<h2>Windows</h2>
+<p>Elija el Setup (instalador) o el ZIP portátil.</p>
+<ul><li>El <strong>Setup</strong> instala Bosun y galleond para su usuario y, de forma predeterminada, los inicia al abrir sesión (Bosun arranca minimizado, con un icono en el área de notificación).</li>
+<li>El <strong>ZIP</strong>: descomprímalo donde quiera y ejecute Bosun; Bosun inicia el galleond que está a su lado.</li>
+<li>Para importar o recortar vídeos del protector de pantalla hace falta FFmpeg (<code>ffmpeg.exe</code> y <code>ffprobe.exe</code> accesibles desde el PATH).</li></ul>
+<div class="callout important"><p class="callout-title">Importante</p><p>Si Bosun muestra un aviso sobre el firmware del módulo (versión 3.06.005), sígalo: en Windows se recomienda la versión 3.06.006 o posterior.</p></div>
+<h2>Comprobar que funciona</h2>
+<p>Abra Bosun. Abajo, la barra debe indicar que galleond está en marcha: los cambios llegan entonces al módulo al instante. Si no, vea <a href="{{root}}guide/start/window.html">La ventana</a>.</p>

@@ -1,0 +1,17 @@
+<p>Choisissez votre système dans <a href="{{root}}index.html#downloads">la section Téléchargements du site</a>.</p>
+<h2>Linux</h2>
+<p>Des paquets sont proposés pour Ubuntu (PPA), Fedora (COPR) et Arch (AUR), ainsi qu’un AppImage. Le paquet installe les règles qui donnent à l’utilisateur connecté l’accès au clavier et au module : il n’y a pas de groupe à rejoindre.</p>
+<ol><li>Installez le paquet de votre distribution.</li>
+<li>Si le module n’est pas détecté, débranchez-le puis rebranchez-le.</li>
+<li>Ouvrez <strong>Galleon Bosun</strong> depuis le menu des applications.</li>
+<li>Regardez la barre en bas de la fenêtre. Si elle indique que galleond est arrêté, appuyez sur « Démarrer ».</li>
+<li>Pour que galleond démarre à chaque ouverture de session, lancez une fois cette commande dans un terminal :<pre><code>systemctl --user enable --now galleond.service</code></pre></li></ol>
+<div class="callout linux"><p class="callout-title">Spécifique Linux</p><p>Le paquet n’active pas le service à votre place, car un paquet ne peut pas activer un service utilisateur. C’est pourquoi la commande ci-dessus est nécessaire une fois.</p></div>
+<h2>Windows</h2>
+<p>Choisissez le Setup (installateur) ou le ZIP portable.</p>
+<ul><li>Le <strong>Setup</strong> installe Bosun et galleond pour votre utilisateur et, par défaut, les démarre à l’ouverture de session (Bosun démarre réduit, avec une icône dans la zone de notification).</li>
+<li>Le <strong>ZIP</strong> : décompressez-le où vous voulez et lancez Bosun ; Bosun démarre le programme galleond qui se trouve à côté.</li>
+<li>Pour importer ou recadrer des vidéos de veille, FFmpeg doit être installé (<code>ffmpeg.exe</code> et <code>ffprobe.exe</code> accessibles depuis le PATH).</li></ul>
+<div class="callout important"><p class="callout-title">Important</p><p>Si Bosun affiche un avis sur le firmware du module (version 3.06.005), suivez-le : la version 3.06.006 ou ultérieure est recommandée sous Windows.</p></div>
+<h2>Vérifier que tout fonctionne</h2>
+<p>Ouvrez Bosun. En bas, la barre doit indiquer que galleond fonctionne : une modification arrive alors tout de suite sur le module. Sinon, voyez <a href="{{root}}guide/start/window.html">La fenêtre</a>.</p>

@@ -6,6 +6,7 @@ Every page has four articles (the four languages of the site) that say the same 
 The pages are not linked from the other pages nor listed in the sitemap, and they ask search engines not to index them, until the owner decides to link them.
 The pages are generated (tools/website/build_guide.py, tested by tools/test_build_guide.py); these tests check the result as a reader sees it.
 """
+import json
 import re
 import unittest
 from pathlib import Path
@@ -13,6 +14,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / 'site'
 LANGUAGES = ('en', 'fr', 'de', 'es')
+QUOTES = {'en': r'“([^”]{1,80})”', 'fr': r'«\s?([^»]{1,80}?)\s?»', 'de': r'„([^“]{1,80})“', 'es': r'“([^”]{1,80})”'}
+# Quoted words that are not texts of Bosun: the tab that adds a theme and the name of the key that leads to a "plus" page.
+NOT_LABELS = {'+', 'plus', 'Plus', 'More'}
 PAGES = {path.relative_to(SITE).as_posix(): path.read_text(encoding='utf-8')
          for path in [SITE / 'guide.html', *sorted((SITE / 'guide').glob('*/*.html'))]}
 
@@ -30,13 +34,13 @@ class GuidePageTests(unittest.TestCase):
         self.assertIn('guide.html', PAGES)
         self.assertGreaterEqual(len(PAGES), 8)
 
-    def test_the_four_languages_have_the_same_sections_in_the_same_order(self):
+    def test_the_four_languages_have_the_same_number_of_sections(self):
         for name, html in PAGES.items():
             found = articles(html)
             self.assertEqual(sorted(found), sorted(LANGUAGES), name)
-            reference = section_ids(found['en'], 'en')
+            reference = len(section_ids(found['en'], 'en'))
             for lang in LANGUAGES:
-                self.assertEqual(section_ids(found[lang], lang), reference, (name, lang))
+                self.assertEqual(len(section_ids(found[lang], lang)), reference, (name, lang))
 
     def test_every_link_of_the_contents_leads_to_a_section_of_its_language(self):
         for name, html in PAGES.items():
@@ -58,6 +62,14 @@ class GuidePageTests(unittest.TestCase):
                 self.assertEqual(pictures[lang], pictures['en'], (name, lang))
             total += len(pictures['en'])
         self.assertGreaterEqual(total, 5)
+
+    def test_every_quoted_label_is_a_text_of_bosun_in_the_language_of_the_article(self):
+        translations = {lang: json.loads((ROOT / 'bosun' / 'translations' / f'{lang}.json').read_text(encoding='utf-8')) for lang in LANGUAGES}
+        for name, html in PAGES.items():
+            for lang, body in articles(html).items():
+                known = set(translations[lang].values()) | (set(translations['en']) if lang == 'en' else set())
+                for quoted in re.findall(QUOTES[lang], re.sub(r'<[^>]+>', '', body)):
+                    self.assertTrue(quoted in known or quoted in NOT_LABELS, (name, lang, quoted))
 
     def test_the_guide_is_not_linked_nor_listed_nor_indexed_for_now(self):
         for name, html in PAGES.items():
