@@ -3,6 +3,7 @@
 
 // "Start with Windows" of the MSIX package: the decisions on the states of the startup task, and the store that shows what Windows reports and asks it to change. A fake backend stands
 // for Windows.
+#include "StartupActivation.h"
 #include "StartupStore.h"
 
 #include <QSignalSpy>
@@ -86,6 +87,30 @@ private Q_SLOTS:
             QVERIFY(!mayRequest(state, true));
             QVERIFY(!mayRequest(state, false));
         }
+    }
+
+    void bosunsOwnTaskFollowsTheDaemonsOnlyWhenItIsTheApplicationsToChange()
+    {
+        // Turning on: the daemon's task is on, and Bosun's task is off and free: it is turned on too.
+        QVERIFY(shouldFollowWithBosunTask(StartupTaskState::Enabled, StartupTaskState::Disabled, true));
+        // Turning off: the daemon's task is off, and Bosun's task is on: it is turned off too.
+        QVERIFY(shouldFollowWithBosunTask(StartupTaskState::Disabled, StartupTaskState::Enabled, false));
+        // The daemon's task did not reach the state that was asked for: Bosun's is left alone.
+        QVERIFY(!shouldFollowWithBosunTask(StartupTaskState::Disabled, StartupTaskState::Disabled, true));
+        QVERIFY(!shouldFollowWithBosunTask(StartupTaskState::DisabledByUser, StartupTaskState::Disabled, true));
+        QVERIFY(!shouldFollowWithBosunTask(StartupTaskState::Enabled, StartupTaskState::Enabled, false));
+        // What the person or the administrator fixed for Bosun's task in Windows Settings is respected, either way.
+        for (const StartupTaskState state : {StartupTaskState::DisabledByUser, StartupTaskState::DisabledByPolicy, StartupTaskState::EnabledByPolicy}) {
+            QVERIFY(!shouldFollowWithBosunTask(StartupTaskState::Enabled, state, true));
+            QVERIFY(!shouldFollowWithBosunTask(StartupTaskState::Disabled, state, false));
+        }
+        // Already in the wanted state: nothing to ask.
+        QVERIFY(!shouldFollowWithBosunTask(StartupTaskState::Enabled, StartupTaskState::Enabled, true));
+    }
+
+    void bosunIsNotTakenForAStartupTaskActivationOutsideThePackage()
+    {
+        QVERIFY(!launchedByStartupTask());
     }
 
     void withoutABackendNothingIsOffered()

@@ -28,4 +28,8 @@ enum class StartupTaskState : unsigned char {
 // turned off by the person or by the policy, and one that the policy forces on, are for Windows Settings or the administrator.
 [[nodiscard]] bool mayRequest(StartupTaskState state, bool enable);
 
+// "Start with Windows" turns two tasks on together: the daemon's (the one whose state Bosun shows) and Bosun's own (its icon in the notification area). Once the daemon's task
+// has the state that was asked for, the second one is changed too, unless the person or the administrator fixed it in Windows Settings (then it is left as it is).
+[[nodiscard]] bool shouldFollowWithBosunTask(StartupTaskState daemonAfter, StartupTaskState bosunNow, bool enable);
+
 } // namespace bosun

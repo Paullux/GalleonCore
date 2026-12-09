@@ -48,7 +48,7 @@ channel, not a replacement, and its certification must never hold back the relea
 ## Order of work
 
 1. (this change) the test package, its artifact, its tests, this page.
-2. Package identity in the program: no GitHub update offer in a package (done); still to do: startup of Bosun, and the paths and logs seen from the package.
+2. Package identity in the program: no GitHub update offer in a package (done); startup of Bosun (second startup task `GalleonCoreBosun`, turned on and off with the daemon's by the one button; Bosun sees that Windows started it and stays in the notification area: written 9 December 2026, to be seen on the machine); still to do: the paths and logs seen from the package.
 3. The test on the physical keyboard (owner), including uninstall, kept settings and the absence of regression of the classic Setup.
 4. After 1.0.0: reserve the name in Partner Center, put the identity it gives in the manifest, submit; the site and the GitHub release get the links
    (the page of the Store and the link that opens the Microsoft Store application) **only once the application is accepted and available**.

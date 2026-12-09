@@ -22,6 +22,26 @@ namespace {
 
 // The task declared in tools/packaging/windows/msix/AppxManifest.xml.in (windows.startupTask of the application Galleond).
 constexpr wchar_t DaemonTaskId[] = L"GalleonCoreDaemon";
+// The second task of the same manifest (windows.startupTask of the application Bosun): it starts Bosun, which then stays in the notification area.
+constexpr wchar_t BosunTaskId[] = L"GalleonCoreBosun";
+
+// Changes Bosun's own task like the daemon's, when shouldFollowWithBosunTask says so. A refusal of Windows is thrown like any other (and shown with the stage that failed).
+void followWithBosunTask(StartupTaskState daemonAfter, bool enable, const char *&stage)
+{
+    namespace am = winrt::Windows::ApplicationModel;
+    stage = "GetAsync(Bosun)";
+    const am::StartupTask task = am::StartupTask::GetAsync(BosunTaskId).get();
+    const std::optional<StartupTaskState> now = startupTaskStateFromCode(static_cast<int>(task.State()));
+    if (!now || !shouldFollowWithBosunTask(daemonAfter, *now, enable))
+        return; // not known, or fixed by the person or the administrator in Windows Settings: left as it is
+    if (enable) {
+        stage = "RequestEnableAsync(Bosun)";
+        task.RequestEnableAsync().get();
+    } else {
+        stage = "Disable(Bosun)";
+        task.Disable();
+    }
+}
 
 // The calls of Windows wait for an asynchronous answer. They are made on a thread of their own, in a multithreaded apartment, which is joined at once: the window thread
 // (a single-threaded apartment) must not wait on them itself.
@@ -67,14 +87,13 @@ public:
             using namespace winrt::Windows::ApplicationModel;
             stage = "GetAsync";
             const StartupTask task = StartupTask::GetAsync(DaemonTaskId).get();
-            if (enable) {
-                stage = "RequestEnableAsync";
-                return task.RequestEnableAsync().get();
-            }
-            stage = "Disable";
-            task.Disable();
+            stage = enable ? "RequestEnableAsync" : "Disable";
+            const auto after = enable ? task.RequestEnableAsync().get() : (task.Disable(), task.State());
+            const std::optional<bosun::StartupTaskState> known = bosun::startupTaskStateFromCode(static_cast<int>(after));
+            if (known)
+                followWithBosunTask(*known, enable, stage);
             stage = "State";
-            return task.State();
+            return after;
         }, m_failure);
     }
 

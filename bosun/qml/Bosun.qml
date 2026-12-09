@@ -1710,7 +1710,7 @@ Window {
                 selected: win.startup !== null && win.startup.enabled
                 text: win.startup !== null && win.startup.enabled ? qsTr("Start with Windows: on") : qsTr("Start with Windows: off")
                 onClicked: win.answered(win.startup.setEnabled(!win.startup.enabled),
-                                        win.startup.enabled ? qsTr("galleond will start when you sign in.") : qsTr("galleond will not start when you sign in."))
+                                        win.startup.enabled ? qsTr("galleond and Bosun will start when you sign in.") : qsTr("galleond and Bosun will not start when you sign in."))
             }
         }
         Text {
