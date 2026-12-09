@@ -15,8 +15,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / 'site'
 LANGUAGES = ('en', 'fr', 'de', 'es')
 QUOTES = {'en': r'“([^”]{1,80})”', 'fr': r'«\s?([^»]{1,80}?)\s?»', 'de': r'„([^“]{1,80})“', 'es': r'“([^”]{1,80})”'}
-# Quoted words that are not texts of Bosun: the tab that adds a theme and the name of the key that leads to a "plus" page.
-NOT_LABELS = {'+', 'plus', 'Plus', 'More'}
+# Quoted words that are not texts of Bosun: the tab that adds a theme and the word "plus" of the page that Bosun adds (its keys read NEXT > and < BACK).
+NOT_LABELS = {'+', 'plus', 'Plus'}
 PAGES = {path.relative_to(SITE).as_posix(): path.read_text(encoding='utf-8')
          for path in [SITE / 'guide.html', *sorted((SITE / 'guide').glob('*/*.html'))]}
 
