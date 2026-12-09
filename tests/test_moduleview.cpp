@@ -72,7 +72,7 @@ private Q_SLOTS:
 
     void whatIsNotExactlyAViewIsNotOne()
     {
-        QFETCH(QByteArray, bytes);
+        QFETCH(QByteArray, bytes); // NOLINT(misc-const-correctness): QFETCH declares it
         QVERIFY(!parseModuleView(bytes));
     }
 
@@ -92,25 +92,26 @@ private Q_SLOTS:
         qint64 clock = 1000;
         int samples = 0;
         ModuleViewPublisher publisher([&] { ++samples; return now; }, path, [&] { return clock; });
-        const auto written = [&] { return readModuleView(path); };
+        const auto timeWritten = [&] { return readModuleView(path).value_or(ModuleView{}).time; };
+        const auto pageWritten = [&] { return readModuleView(path).value_or(ModuleView{}).page; };
 
         publisher.tick();
-        QVERIFY(written());
-        QCOMPARE(written()->time, 1000);
+        QVERIFY(readModuleView(path));
+        QCOMPARE(timeWritten(), 1000);
 
         clock = 1005; // nothing changed: nothing written
         publisher.tick();
-        QCOMPARE(written()->time, 1000);
+        QCOMPARE(timeWritten(), 1000);
 
         now.page = QStringLiteral("system"); // a page change is written at once
         clock = 1006;
         publisher.tick();
-        QCOMPARE(written()->page, QStringLiteral("system"));
-        QCOMPARE(written()->time, 1006);
+        QCOMPARE(pageWritten(), QStringLiteral("system"));
+        QCOMPARE(timeWritten(), 1006);
 
         clock = 1006 + ModuleViewPublisher::HeartbeatSeconds; // nothing changed, but it is written again before it grows old
         publisher.tick();
-        QCOMPARE(written()->time, clock);
+        QCOMPARE(timeWritten(), clock);
         QCOMPARE(samples, 4);
     }
 

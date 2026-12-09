@@ -32,7 +32,7 @@ private Q_SLOTS:
         const QTemporaryDir dir;
         const QString path = dir.filePath("module-view.json");
         qint64 clock = 1000;
-        ModuleViewStore store(path, [&] { return clock; });
+        const ModuleViewStore store(path, [&] { return clock; });
         QVERIFY(!store.known());
         const QSignalSpy changed(&store, &ModuleViewStore::changed);
         QVERIFY(writeModuleView(path, view(QStringLiteral("system"), 1000)));

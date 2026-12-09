@@ -30,7 +30,7 @@ class ModuleViewStore : public QObject
 
 public:
     using Clock = std::function<qint64()>; // seconds since 1970
-    explicit ModuleViewStore(const QString &path = QString(), Clock clock = {}, QObject *parent = nullptr);
+    explicit ModuleViewStore(QString path = QString(), Clock clock = {}, QObject *parent = nullptr);
 
     [[nodiscard]] bool known() const { return m_current.has_value(); }
     [[nodiscard]] QString page() const { return m_current ? m_current->page : QString(); }

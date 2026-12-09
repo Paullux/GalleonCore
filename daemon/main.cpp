@@ -1179,8 +1179,13 @@ int main(int argc, char *argv[])
             view.page = pages ? pages->currentPage() : QString();
             const galleond::Theme *theme = pages ? pages->currentTheme() : nullptr;
             view.theme = theme ? theme->page : QString();
-            const bool saver = screensaver && screensaver->isActive();
-            view.mode = nightMode.isActive() ? QStringLiteral("night") : saver ? QStringLiteral("screensaver") : controller.gameActive() ? QStringLiteral("gaming") : QStringLiteral("pages");
+            view.mode = QStringLiteral("pages");
+            if (controller.gameActive())
+                view.mode = QStringLiteral("gaming");
+            if (screensaver && screensaver->isActive())
+                view.mode = QStringLiteral("screensaver");
+            if (nightMode.isActive())
+                view.mode = QStringLiteral("night");
             return view;
         },
         galleond::moduleViewPath(), [] { return QDateTime::currentSecsSinceEpoch(); });

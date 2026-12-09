@@ -9,8 +9,8 @@
 
 namespace bosun {
 
-ModuleViewStore::ModuleViewStore(const QString &path, Clock clock, QObject *parent)
-    : QObject(parent), m_path(path), m_clock(clock ? std::move(clock) : Clock([] { return QDateTime::currentSecsSinceEpoch(); }))
+ModuleViewStore::ModuleViewStore(QString path, Clock clock, QObject *parent)
+    : QObject(parent), m_path(std::move(path)), m_clock(clock ? std::move(clock) : Clock([] { return QDateTime::currentSecsSinceEpoch(); }))
 {
     if (m_path.isEmpty())
         return; // a preview run or a test without the file: nothing is known
