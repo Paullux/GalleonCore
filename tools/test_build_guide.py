@@ -95,6 +95,37 @@ class GeneratorTests(unittest.TestCase):
         wrapped = guide.zoomable('<p><img class="guide-shot" src="a.png" width="1" alt="x"></p>')
         self.assertIn('<a class="guide-zoom" href="a.png"><img', wrapped)
 
+    def test_every_article_has_one_h1_and_no_skipped_heading_level(self):
+        for name, content in self.files.items():
+            if not name.endswith('.html'):
+                continue
+            for lang, body in re.findall(r'<article lang="(\w+)">(.*?)</article>', content, flags=re.S):
+                levels = [int(n) for n in re.findall(r'<h([1-6])[ >]', body)]
+                self.assertEqual(levels.count(1), 1, (name, lang))
+                for before, after in zip(levels, levels[1:]):
+                    self.assertLessEqual(after, before + 1, (name, lang, levels))
+
+    def test_ids_are_unique_in_a_page_and_every_label_points_to_an_existing_field(self):
+        for name, content in self.files.items():
+            if not name.endswith('.html'):
+                continue
+            ids = re.findall(r'\bid="([^"]+)"', content)
+            self.assertEqual(sorted(ids), sorted(set(ids)), name)
+            for target in re.findall(r'<label for="([^"]+)"', content):
+                self.assertIn(target, ids, (name, target))
+
+    def test_every_picture_declares_its_size_and_the_dialog_that_enlarges_it_is_labelled_in_every_language(self):
+        for name, content in self.files.items():
+            if not name.endswith('.html'):
+                continue
+            for tag in re.findall(r'<img class="guide-shot"[^>]*>', content):
+                self.assertIn('width="', tag, name)
+                self.assertIn('height="', tag, name)
+            if name.startswith('guide/'):
+                dialog = re.search(r'<dialog[^>]*>', content).group(0)
+                for lang in guide.LANGUAGES:
+                    self.assertIn(f'data-{lang}="', dialog, (name, lang))
+
     def test_a_page_that_is_no_longer_generated_is_reported(self):
         with tempfile.TemporaryDirectory() as tmp:
             site = Path(tmp)

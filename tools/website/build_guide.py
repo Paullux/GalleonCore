@@ -47,6 +47,7 @@ STRINGS = {
     'pages': dict(en='Pages', fr='Pages', de='Seiten', es='Páginas'),
     'soon': dict(en='Coming soon.', fr='Bientôt disponible.', de='Demnächst verfügbar.', es='Próximamente.'),
     'close': dict(en='Close', fr='Fermer', de='Schließen', es='Cerrar'),
+    'screenshot': dict(en='Screenshot, enlarged', fr='Capture d’écran agrandie', de='Vergrößerter Screenshot', es='Captura de pantalla ampliada'),
     'home': dict(en='Home', fr='Accueil', de='Startseite', es='Inicio'),
 }
 FOOTER = '''    <footer class="legal-links">
@@ -179,6 +180,13 @@ def search_box(lang, root):
             f'<ul class="guide-results" aria-live="polite"></ul></form>')
 
 
+def lightbox():
+    """The dialog that shows a screenshot enlarged; its two labels follow the language like the rest of the page."""
+    return ('  <dialog class="guide-lightbox" aria-label="' + esc(s('screenshot', 'en')) + '" data-localized="aria-label" ' + localized(STRINGS['screenshot'])
+            + '><form method="dialog"><button aria-label="' + esc(s('close', 'en')) + '" data-localized="aria-label" ' + localized(STRINGS['close'])
+            + '>×</button></form><img alt=""></dialog>\n')
+
+
 def render_page(config, parcours, page, sources=SOURCES):
     root = '../../'
     order = page_order(config)
@@ -219,7 +227,7 @@ def render_page(config, parcours, page, sources=SOURCES):
         </div>
       </article>
 ''')
-    out.append('    </main>\n' + FOOTER.format(root=root) + '\n  </div>\n  <dialog class="guide-lightbox" aria-label="Screenshot"><form method="dialog"><button aria-label="Close">×</button></form><img alt=""></dialog>\n</body>\n</html>\n')
+    out.append('    </main>\n' + FOOTER.format(root=root) + '\n  </div>\n' + lightbox() + '</body>\n</html>\n')
     return ''.join(out)
 
 
