@@ -13,7 +13,7 @@ Bosun incluye inglés, francés, alemán y español. El menú del globo permite 
 [![Ubuntu PPA](https://img.shields.io/badge/Ubuntu-PPA-E95420?logo=ubuntu&logoColor=white)](https://launchpad.net/~paulwoisard/+archive/ubuntu/galleoncore)
 [![Fedora COPR](https://img.shields.io/badge/Fedora-COPR-51A2DA?logo=fedora&logoColor=white)](https://copr.fedorainfracloud.org/coprs/paullux/GalleonCore/)
 [![Arch AUR](https://img.shields.io/badge/Arch-AUR-1793D1?logo=archlinux&logoColor=white)](https://aur.archlinux.org/packages/galleoncore)
-[![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-8E6BBF?logo=linux&logoColor=white)](https://github.com/Paullux/GalleonCore/releases/download/v0.3.0/GalleonCore-0.3.0-x86_64.AppImage)
+[![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-8E6BBF?logo=linux&logoColor=white)](https://github.com/Paullux/GalleonCore/releases/download/v1.0.0/GalleonCore-1.0.0-x86_64.AppImage)
 [![Licenses](https://img.shields.io/badge/license-GPL%20%2F%20LGPL%20%2F%20CC--BY--SA-blue)](LICENSE.md)
 [![Security policy](https://img.shields.io/badge/security-report%20privately-46505E)](SECURITY.md)
 
@@ -31,7 +31,7 @@ El Galleon 100 SD es un teclado mecánico de tamaño completo cuyo teclado numé
 
 > GalleonCore no está afiliado a Corsair ni a Elgato.
 
-> **0.3.0:** Bosun en inglés, francés, alemán y español, cambio de idioma instantáneo, pestañas adaptables animadas y conservación de los cambios sin guardar en los accesos directos. [Notas de la versión](docs/RELEASE_0.3.0.md).
+> **1.0.0:** iluminación del teclado en directo (color, arcoíris, cielo, apagado hasta la mañana), efectos de teclado y un efecto por juego, teclas que se iluminan bajo los dedos, señales de teclas para otros programas (desactivadas por defecto), perfiles, una guía en línea con un botón de Ayuda en Bosun. [Notas de la versión](docs/RELEASE_1.0.0.md).
 
 ## Objetivos
 

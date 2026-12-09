@@ -1,3 +1,14 @@
+galleoncore (1.0.0-1) unstable; urgency=medium
+
+  * Add live keyboard lighting: one colour, rainbow and sky modes, brightness and 24 h curve, lights off until morning.
+  * Add keyboard effects (*.keys-fx) with an editor, import/export, fades and SVG textures, and an effect per game.
+  * Add the keys glow under the fingers, key signals for other programs (off by default) and coloured dial rings.
+  * Add profiles, more key actions, a Test button for screensavers and a keyboard that follows the screensaver.
+  * Add the online user guide and a Help button in Bosun.
+  * Add Windows startup task support for the MSIX test package and the Windows acceptance recipe.
+
+ -- Paul Woisard <paulwoisard@gmail.com>  Fri, 11 Dec 2026 09:00:00 +0100
+
 galleoncore (0.3.0-1) unstable; urgency=medium
 
   * Add bundled English, French, German and Spanish Bosun interface catalogs.

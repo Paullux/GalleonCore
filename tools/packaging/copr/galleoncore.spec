@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Paul Woisard
 # SPDX-License-Identifier: GPL-3.0-or-later
 Name:           galleoncore
-Version:        0.3.0
+Version:        1.0.0
 Release:        1%{?dist}
 Summary:        Corsair Galleon Stream Deck support and settings
 License:        GPL-3.0-or-later AND LGPL-3.0-or-later AND CC-BY-SA-4.0
@@ -73,6 +73,12 @@ if command -v udevadm >/dev/null 2>&1; then udevadm control --reload-rules || :;
 %{_docdir}/galleoncore/
 
 %changelog
+* Fri Dec 11 2026 Paul Woisard <paulwoisard@gmail.com> - 1.0.0-1
+- Add live keyboard lighting, brightness and 24 h curve, lights off until morning
+- Add keyboard effects (*.keys-fx), an effect per game and the keys glow under the fingers
+- Add key signals for other programs (off by default), coloured dial rings and profiles
+- Add the online user guide and a Help button in Bosun
+
 * Sat Oct 31 2026 Paul Woisard <paulwoisard@gmail.com> - 0.3.0-1
 - Add bundled English, French, German and Spanish Bosun translations
 - Add system language detection and instant persistent UI and tray switching
