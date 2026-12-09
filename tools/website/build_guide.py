@@ -139,7 +139,6 @@ def head(lang_titles, description, canonical, root):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
   <title data-localized="text" {localized(localized_titles)}>{esc(title)}</title>
   <meta name="description" content="{esc(description['en'])}" data-localized="content" {localized(description)}>
   <link rel="canonical" href="{SITE_URL}/{canonical}">
