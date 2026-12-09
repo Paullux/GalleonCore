@@ -67,15 +67,10 @@ Non fait : relecture avec un lecteur d'écran, mesure de contraste automatisée,
 n'ont pas de capture propre : seules les six captures de la première version sont utilisées ; en ajouter se fait avec
 `galleon-bosun --screenshot`, jamais de fausse capture).
 
-## 5. Décision de mise en ligne (propriétaire)
+## 5. Mise en ligne (décidée par le propriétaire le 9 décembre 2026, pour la v1)
 
-Quand tu veux rendre le guide public, il faut, dans une PR dédiée :
-
-1. retirer `<meta name="robots" content="noindex">` dans `build_guide.py` (page `head`) et régénérer ;
-2. ajouter les pages (au moins `guide.html`, de préférence aussi `guide/*/*.html`) à `site/sitemap.xml` ;
-3. ajouter un lien vers `guide.html` depuis l'accueil et le pied de page des autres pages ;
-4. adapter `tools/test_guide_page.py` (le test « non lié, hors sitemap, `noindex` » devient le test inverse) et vérifier
-   `tools/test_site_under_construction.py` ;
-5. fusionner : le workflow Pages publie aussitôt (`site/**`).
-
-Rien de cela n'est fait tant que tu ne l'as pas décidé.
+Faite dans une PR dédiée : `noindex` retiré (`build_guide.py`, pages régénérées), le hub et les 24 pages ajoutés à
+`site/sitemap.xml`, lien « Guide » dans le pied de page de chaque page du site, tests inversés
+(`tools/test_guide_page.py` vérifie maintenant que le guide est public, listé et lié). La fusion publie aussitôt
+(workflow Pages, `site/**`). Les relectures DE/ES des §2 restent à faire : elles se corrigent ensuite en modifiant les
+fragments de `tools/website/guide/pages/` et en régénérant.

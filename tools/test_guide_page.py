@@ -72,14 +72,14 @@ class GuidePageTests(unittest.TestCase):
                 for quoted in re.findall(QUOTES[lang], re.sub(r'<[^>]+>', '', body)):
                     self.assertTrue(quoted in known or quoted in NOT_LABELS, (name, lang, quoted))
 
-    def test_the_guide_is_not_linked_nor_listed_nor_indexed_for_now(self):
+    def test_the_guide_is_public_indexed_listed_and_linked_from_every_other_page(self):
+        sitemap = (SITE / 'sitemap.xml').read_text(encoding='utf-8')
         for name, html in PAGES.items():
-            self.assertIn('<meta name="robots" content="noindex">', html, name)
-        self.assertNotIn('guide', (SITE / 'sitemap.xml').read_text(encoding='utf-8'))
+            self.assertNotIn('noindex', html, name)
+            self.assertIn(f'<loc>https://galleoncore.xyz/{name}</loc>', sitemap, name)
         for other in SITE.glob('*.html'):
             if other.name != 'guide.html':
-                text = other.read_text(encoding='utf-8')
-                self.assertNotIn('href="guide', text, other.name)
+                self.assertIn('href="guide.html"', other.read_text(encoding='utf-8'), other.name)
 
     def test_the_guide_pages_load_nothing_from_another_site(self):
         for name, html in PAGES.items():

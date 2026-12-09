@@ -42,7 +42,7 @@ class GeneratorTests(unittest.TestCase):
             self.assertEqual(re.findall(r'<article lang="(\w+)">', content), list(guide.LANGUAGES), name)
             self.assertEqual(content.count('class="guide-breadcrumb"'), 4, name)
             self.assertEqual(content.count('data-guide-nav'), 4, name)
-            self.assertIn('<meta name="robots" content="noindex">', content, name)
+            self.assertNotIn('noindex', content, name)
             self.assertIn('href="#guide-main"', content, name)
 
     def test_the_previous_and_next_links_walk_through_every_page_in_order(self):
