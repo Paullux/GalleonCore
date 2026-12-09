@@ -174,6 +174,12 @@ bool LightingController::showScene(const galleon::keyboard::LiveScene &scene)
 
 bool LightingController::followColours(const galleon::keyboard::KeysFxLedColours &colours)
 {
+    if (m_appearance.level == 0) {
+        // The keyboard brightness is 0: the keyboard is black, and the screensaver does not light it (docs/RELEASE_1_0.md, seen on the owner's keyboard on 9 December 2026: it lit up
+        // again when the screensaver started). If it was already following when the level went to 0, the keys are given back to the black appearance.
+        stopFollowing();
+        return false;
+    }
     std::vector<galleon::keyboard::LedColor> leds;
     leds.reserve(colours.size());
     for (std::size_t led = 0; led < colours.size(); ++led)

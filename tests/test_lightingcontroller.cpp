@@ -1940,6 +1940,38 @@ private Q_SLOTS:
         QVERIFY(!rig.controller->following());
     }
 
+    void followingShowsNothingWhileTheKeyboardBrightnessIsZero()
+    {
+        Rig rig;
+        auto dark = colourAppearance();
+        dark.level = 0;
+        QVERIFY(rig.controller->setAppearance(dark));
+        rig.hold();
+        QTRY_VERIFY_WITH_TIMEOUT(ledShows(rig, 58, {0, 0, 0}), 3000);
+        rig.advance(300);
+        QVERIFY(!rig.controller->followColours(colourEverywhere({10, 20, 30}))); // the keyboard is black: the screensaver does not light it
+        QVERIFY(!rig.controller->following());
+        rig.advance(600);
+        QVERIFY(ledShows(rig, 58, {0, 0, 0}));
+    }
+
+    void followingStopsWhenTheBrightnessGoesToZeroInTheMiddleOfIt()
+    {
+        Rig rig;
+        QVERIFY(rig.controller->setAppearance(colourAppearance()));
+        rig.hold();
+        QTRY_VERIFY_WITH_TIMEOUT(ledShows(rig, 58, {100, 200, 40}), 3000);
+        rig.advance(300);
+        QVERIFY(rig.controller->followColours(colourEverywhere({10, 20, 30})));
+        QTRY_VERIFY_WITH_TIMEOUT(ledShows(rig, 58, {10, 20, 30}), 3000);
+        auto dark = colourAppearance();
+        dark.level = 0;
+        QVERIFY(rig.controller->setAppearance(dark)); // kept while following, shown when it stops
+        QVERIFY(!rig.controller->followColours(colourEverywhere({10, 20, 30}))); // the next picture finds the keyboard black
+        QVERIFY(!rig.controller->following());
+        QTRY_VERIFY_WITH_TIMEOUT(ledShows(rig, 58, {0, 0, 0}), 3000);
+    }
+
     void stoppingTheFollowingLeavesAToolsSceneAlone()
     {
         Rig rig;
