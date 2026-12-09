@@ -34,6 +34,11 @@ reserves for the application, and Microsoft signs the package.
       <uap:VisualElements DisplayName="Galleon Bosun" Description="Settings for the Corsair Galleon 100 SD keyboard and its Stream Deck module"
                           BackgroundColor="transparent" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" />
       <Extensions>
+        <!-- The startup task is declared here, in the application of the process that asks Windows for it (Bosun calls StartupTask.GetAsync), and it starts galleond.exe:
+             declared under the Galleond application, GetAsync failed with 0x80070057 on the owner's machine. -->
+        <desktop:Extension Category="windows.startupTask" Executable="bin\galleond.exe" EntryPoint="Windows.FullTrustApplication">
+          <desktop:StartupTask TaskId="GalleonCoreDaemon" Enabled="false" DisplayName="GalleonCore daemon (galleond)" />
+        </desktop:Extension>
         <uap3:Extension Category="windows.fileTypeAssociation">
           <uap3:FileTypeAssociation Name="galleoncorekeysfx" Parameters="&quot;%1&quot;">
             <uap:DisplayName>GalleonCore keyboard effect</uap:DisplayName>
@@ -55,15 +60,10 @@ reserves for the application, and Microsoft signs the package.
       </Extensions>
     </Application>
     <!-- The daemon that drives the keyboard and the module: no entry in the Start menu; it starts when signing in only if the person turns it on
-         in Windows Settings, Apps, Startup (a startup task cannot be on by default in a package for the Store). -->
+         in Windows Settings, Apps, Startup (a startup task cannot be on by default in a package for the Store); the task itself is declared under Bosun, above. -->
     <Application Id="Galleond" Executable="bin\galleond.exe" EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements DisplayName="galleond" Description="The GalleonCore daemon: drives the keyboard and the Stream Deck module"
                           BackgroundColor="transparent" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" AppListEntry="none" />
-      <Extensions>
-        <desktop:Extension Category="windows.startupTask" Executable="bin\galleond.exe" EntryPoint="Windows.FullTrustApplication">
-          <desktop:StartupTask TaskId="GalleonCoreDaemon" Enabled="false" DisplayName="GalleonCore daemon (galleond)" />
-        </desktop:Extension>
-      </Extensions>
     </Application>
   </Applications>
   <Capabilities>
