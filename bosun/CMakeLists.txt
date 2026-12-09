@@ -33,6 +33,7 @@ add_library(bosun_core STATIC
     LedValues.h LedValues.cpp
     KeyboardStateWatcher.h KeyboardStateWatcher.cpp
     LightingStateWatcher.h LightingStateWatcher.cpp
+    ModuleViewStore.h ModuleViewStore.cpp
     LightingText.h LightingText.cpp
     BrightnessCurveModel.h BrightnessCurveModel.cpp
     PageName.h PageName.cpp
