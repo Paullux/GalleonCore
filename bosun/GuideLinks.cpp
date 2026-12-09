@@ -26,10 +26,9 @@ bool known(const QString &language)
 }
 } // namespace
 
-const GuideLinks::Topic *GuideLinks::topics(int &count)
+std::span<const GuideLinks::Topic> GuideLinks::topics()
 {
-    count = static_cast<int>(kTopics.size());
-    return kTopics.data();
+    return kTopics;
 }
 
 QUrl GuideLinks::url(const QString &topic, const QString &language)

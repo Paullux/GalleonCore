@@ -1,6 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Paul Woisard
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
+#include <span>
+
 #include <QObject>
 #include <QString>
 #include <QUrl>
@@ -23,7 +25,7 @@ public:
     };
     explicit GuideLinks(QObject *parent = nullptr) : QObject(parent) {}
     [[nodiscard]] static QUrl url(const QString &topic, const QString &language);
-    [[nodiscard]] static const Topic *topics(int &count);
+    [[nodiscard]] static std::span<const Topic> topics();
     // The same URL, opened by the application (main connects openUrlRequested to QDesktopServices;
     // tests never open a browser).
     Q_INVOKABLE void open(const QString &topic, const QString &language);

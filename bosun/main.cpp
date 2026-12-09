@@ -206,7 +206,7 @@ int main(int argc, char *argv[])
     QObject::connect(&updates, &bosun::UpdateChecker::openUrlRequested, &app, [](const QUrl &url) {
         if (!QDesktopServices::openUrl(url)) qWarning() << "Could not open update link in the browser";
     });
-    bosun::GuideLinks guide;
+    const bosun::GuideLinks guide;
     QObject::connect(&guide, &bosun::GuideLinks::openUrlRequested, &app, [](const QUrl &url) {
         if (!QDesktopServices::openUrl(url)) qWarning() << "Could not open the guide in the browser";
     });

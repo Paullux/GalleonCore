@@ -44,14 +44,13 @@ private Q_SLOTS:
             for (const auto &page : p.toObject().value("pages").toArray())
                 pages.insert(p.toObject().value("id").toString() + "/" + (page.isObject() ? page.toObject().value("id").toString() : page.toString()));
         QVERIFY(!pages.isEmpty());
-        int count = 0;
-        const auto *topics = bosun::GuideLinks::topics(count);
-        for (int i = 0; i < count; ++i) {
-            QVERIFY2(pages.contains(QString::fromLatin1(topics[i].page)), topics[i].name);
-            const QString path = QStringLiteral(GALLEON_SOURCE_SITE) + "/guide/" + topics[i].page + ".html";
+        for (const auto &topic : bosun::GuideLinks::topics()) {
+            QVERIFY2(pages.contains(QString::fromLatin1(topic.page)), topic.name);
+            const QString path = QStringLiteral(GALLEON_SOURCE_SITE) + "/guide/" + QString::fromLatin1(topic.page) + ".html";
             QFile file(path);
             QVERIFY2(file.open(QIODevice::ReadOnly), qPrintable(path));
-            if (*topics[i].anchor) QVERIFY2(file.readAll().contains(QByteArray("id=\"") + topics[i].anchor + "\""), topics[i].name);
+            const QByteArray anchor(topic.anchor);
+            if (!anchor.isEmpty()) QVERIFY2(file.readAll().contains("id=\"" + anchor + "\""), topic.name);
         }
     }
 };
