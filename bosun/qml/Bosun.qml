@@ -21,6 +21,7 @@ Window {
     required property var daemon
     required property var library
     property var languages: null
+    property var guide: null // GuideLinks: opens the online guide in the browser
     property var filePicker: null
     property var updates: null
     property var appearance: null // the appearance of the live lighting (AppearanceStore): written to lighting-appearance.json at every change
@@ -123,6 +124,8 @@ Window {
         {title: qsTr("Dials"), kind: "dials", page: "", color: "#ffb74d"}
     ])
     readonly property var tab: tabs[Math.min(currentTab, tabs.length - 1)]
+    // The page of the online guide that explains the tab in view (bosun/GuideLinks.cpp).
+    readonly property string helpTopic: tab.kind
     readonly property string page: tab.kind === "theme" ? (shownPage !== "" && backend.pageNames.indexOf(shownPage) >= 0 ? shownPage : tab.page) : ""
     // The sub-pages that the keys of this tab's page lead to (not the pages of other tabs).
     readonly property var subPages: tab.kind === "theme" ? backend.subPagesOf(tab.page) : []
@@ -1670,7 +1673,7 @@ Window {
         }
         Row {
             x: 20
-            width: Math.max(120, statusBar.width - x - (updateButton.visible ? updateButton.width + 32 : 20)
+            width: Math.max(120, statusBar.width - x - helpButton.width - (updateButton.visible ? updateButton.width + 40 : 28)
                             - (win.message !== "" ? statusBar.width / 2.4 : 0))
             anchors.verticalCenter: parent.verticalCenter
             anchors.verticalCenterOffset: -8
@@ -1712,10 +1715,10 @@ Window {
         }
         Text {
             anchors.right: parent.right
-            anchors.rightMargin: updateButton.visible ? updateButton.width + 28 : 20
+            anchors.rightMargin: helpButton.width + (updateButton.visible ? updateButton.width + 36 : 28)
             anchors.verticalCenter: parent.verticalCenter
             anchors.verticalCenterOffset: -8
-            width: parent.width / 2.4 - (updateButton.visible ? updateButton.width + 8 : 0)
+            width: parent.width / 2.4 - (updateButton.visible ? updateButton.width + 8 : 0) - helpButton.width
             horizontalAlignment: Text.AlignRight
             elide: Text.ElideRight
             color: win.messageIsError ? "#ff8a80" : "#9be7a0"
@@ -1736,6 +1739,20 @@ Window {
                   ? win.backend.homeWidgets.firmwareVersion : qsTr("inconnu"))
                   + (win.backend.homeWidgets.firmwareSimulation ? qsTr(" · SIMULATION") : "")
                   + ((win.daemon.running || win.backend.homeWidgets.firmwareSimulation) && win.backend.homeWidgets.firmwareWarning ? qsTr(" · Mise à jour recommandée (onglet Clavier)") : "")
+        }
+        // Opens, in the browser (never in this window), the page of the online guide for the tab in view.
+        Pill {
+            id: helpButton
+            objectName: "helpButton"
+            visible: win.guide !== null
+            anchors.right: updateButton.visible ? updateButton.left : parent.right
+            anchors.rightMargin: updateButton.visible ? 8 : 12
+            anchors.verticalCenter: parent.verticalCenter
+            anchors.verticalCenterOffset: -8
+            height: 26
+            text: qsTr("Help")
+            Accessible.description: qsTr("Opens the guide for this tab in your browser")
+            onClicked: win.guide.open(win.helpTopic, win.languages !== null ? win.languages.language : "en")
         }
         Pill {
             id: updateButton
