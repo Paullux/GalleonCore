@@ -1,0 +1,170 @@
+[
+ {
+  "parcours": {
+   "de": "Erste Schritte",
+   "en": "Getting started",
+   "es": "Primeros pasos",
+   "fr": "Bien démarrer"
+  },
+  "text": {
+   "de": "Oben stehen die Reiter: zuerst ein Reiter je Thema (die Tastenseiten des Moduls), dann „+“, um ein Thema hinzuzufügen, dann die festen Reiter Tastatur, Hintergrundbilder, Widgets, Spielmodus, Bildschirmschoner und Drehregler. Die Sprachschaltfläche oben rechts schaltet das Fenster zwischen Englisch, Französisch, Deutsch und Spanisch um (oder folgt dem System). Die Leiste unten zeigt, ob galleond läuft, die Firmware des Moduls und die Schaltflächen „Starten“ und „Updates“.",
+   "en": "Across the top are the tabs: first one tab per theme (the pages of keys of the module), then “+” to add a theme, then the fixed tabs Keyboard, Wallpapers, Widgets, Gaming, Screensavers and Dials. The language button at the top right switches the window between English, French, German and Spanish (or follows the system). The bar at the bottom says whether galleond is running, shows the firmware of the module, and has the “Start it” and “Updates” buttons.",
+   "es": "Arriba están las pestañas: primero una por tema (las páginas de teclas del módulo), luego «+» para añadir un tema y después las pestañas fijas Teclado, Fondos de pantalla, Widgets, Modo juego, Protector de pantalla y Diales. El botón de idioma de arriba a la derecha cambia la ventana entre inglés, francés, alemán y español (o sigue al sistema). La barra inferior indica si galleond está en marcha, muestra el firmware del módulo y tiene los botones «Iniciar» y «Actualizaciones».",
+   "fr": "En haut, les onglets : d’abord un onglet par thème (les pages de touches du module), puis « + » pour ajouter un thème, puis les onglets fixes Clavier, Fonds d’écran, Widgets, Mode Jeu, Veille et Molettes. Le bouton de langue en haut à droite fait passer la fenêtre de l’anglais au français, à l’allemand ou à l’espagnol (ou suit le système). La barre du bas indique si galleond fonctionne, affiche le micrologiciel du module et porte les boutons « Démarrer » et « Mises à jour »."
+  },
+  "title": {
+   "de": "Das Fenster",
+   "en": "The window",
+   "es": "La ventana",
+   "fr": "La fenêtre"
+  },
+  "url": "guide/start/window.html"
+ },
+ {
+  "parcours": {
+   "de": "Das Stream-Deck-Modul anpassen",
+   "en": "Customize the Stream Deck module",
+   "es": "Personalizar el módulo Stream Deck",
+   "fr": "Personnaliser le module Stream Deck"
+  },
+  "text": {
+   "de": "Jeder Themenreiter zeigt die 12 Tasten einer Seite, so wie das Modul sie darstellt. Klicken Sie eine Taste an, um zu wählen, was sie tut und zeigt; sie kann eine Anwendung öffnen, einen Medienbefehl senden oder zu einer anderen Seite führen. Rechts legt „Dieser Reiter“ Namen und Farbe des Themas fest, verschiebt oder entfernt den Reiter, fügt eine „Plus“-Seite hinzu (12 weitere Tasten, erreichbar über eine „More“-Taste) und wählt einen Hintergrund für diesen Reiter. „Diesen Tab teilen“ erzeugt eine .gctheme -Datei mit seinen Tasten und Bildern zum Weitergeben.",
+   "en": "Each theme tab shows the 12 keys of one page, as the module shows them. Click a key to choose what it does and shows; a key can open an application, send a media command or lead to another page. On the right, “This tab” sets the name and colour of the theme, moves or removes the tab, adds a “plus” page (12 more keys, reached from a “More” key) and chooses a wallpaper for this tab. “Share this tab” makes a .gctheme file with its keys and pictures to give to someone else.",
+   "es": "Cada pestaña de tema muestra las 12 teclas de una página, tal como las muestra el módulo. Haga clic en una tecla para elegir qué hace y qué muestra; puede abrir una aplicación, enviar una orden multimedia o llevar a otra página. A la derecha, «Esta pestaña» fija el nombre y el color del tema, mueve o elimina la pestaña, añade una página «plus» (12 teclas más, a las que se llega desde una tecla «More») y elige un fondo para esta pestaña. «Compartir esta pestaña» crea un archivo .gctheme con sus teclas e imágenes para dárselo a otra persona.",
+   "fr": "Chaque onglet de thème montre les 12 touches d’une page, telles que le module les affiche. Cliquez sur une touche pour choisir ce qu’elle fait et affiche : elle peut ouvrir une application, envoyer une commande multimédia ou mener à une autre page. À droite, « Cet onglet » règle le nom et la couleur du thème, déplace ou supprime l’onglet, ajoute une page « plus » (12 touches de plus, atteintes depuis une touche « Plus ») et choisit un fond d’écran pour cet onglet. « Partager cet onglet » crée un fichier .gctheme avec ses touches et ses images, à donner à quelqu’un d’autre."
+  },
+  "title": {
+   "de": "Ein Themenreiter: die Tasten des Moduls",
+   "en": "A theme tab: the keys of the module",
+   "es": "Una pestaña de tema: las teclas del módulo",
+   "fr": "Un onglet de thème : les touches du module"
+  },
+  "url": "guide/customize/theme-tabs.html"
+ },
+ {
+  "parcours": {
+   "de": "Das Stream-Deck-Modul anpassen",
+   "en": "Customize the Stream Deck module",
+   "es": "Personalizar el módulo Stream Deck",
+   "fr": "Personnaliser le module Stream Deck"
+  },
+  "text": {
+   "de": "Das Bild auf dem Bildschirm des Moduls, wenn kein Titel läuft. Wählen Sie oben eine Kategorie, um den Katalog zu filtern, und klicken Sie dann ein Bild an: Es wird sofort verwendet, wenn galleond läuft, und beim nächsten Start erneut. Der hier gezeigte Katalog wird mit GalleonCore geliefert; eigene Bilder lassen sich im selben Reiter hinzufügen.",
+   "en": "The picture shown on the module’s screen when no track plays. Pick a category at the top to filter the catalogue, then click a picture: it is used at once when galleond runs, and again at the next start. The catalogue shown here is the one that comes with GalleonCore; your own pictures can be added from the same tab.",
+   "es": "La imagen que se muestra en la pantalla del módulo cuando no suena ninguna pista. Elija una categoría arriba para filtrar el catálogo y haga clic en una imagen: se usa al instante si galleond está en marcha y de nuevo en el próximo inicio. El catálogo mostrado aquí es el que se entrega con GalleonCore; sus propias imágenes se pueden añadir desde la misma pestaña.",
+   "fr": "L’image affichée sur l’écran du module quand aucune piste n’est en lecture. Choisissez une catégorie en haut pour filtrer le catalogue, puis cliquez sur une image : elle est utilisée aussitôt si galleond fonctionne, et de nouveau au prochain démarrage. Le catalogue montré ici est celui livré avec GalleonCore ; vos propres images peuvent être ajoutées depuis le même onglet."
+  },
+  "title": {
+   "de": "Hintergrundbilder",
+   "en": "Wallpapers",
+   "es": "Fondos de pantalla",
+   "fr": "Fonds d’écran"
+  },
+  "url": "guide/customize/wallpapers.html"
+ },
+ {
+  "parcours": {
+   "de": "Die RGB-Beleuchtung anpassen",
+   "en": "Customize the RGB lighting",
+   "es": "Personalizar la iluminación RGB",
+   "fr": "Personnaliser l’éclairage RGB"
+  },
+  "text": {
+   "de": "Die Beleuchtung der Corsair-Tastatur in drei Modi, links aufgelistet. Corsair mode (Legacy) überlässt die Beleuchtung der Tastatur und dem Corsair Web Hub; hier stellen Sie nur die eigene Helligkeit der Tastatur ein, mit einem manuellen Regler in 10-%-Schritten oder mit einer 24-Stunden-Kurve, der galleond folgt. GalleonCore mode ist die Live-Beleuchtung: Farben, ein Leuchten unter den gedrückten Tasten, Wellen und die Schalter, mit denen Programme einzelne Tasten beleuchten dürfen. Custom effects listet die Effekte aus .keys-fx -Dateien und lässt sie abspielen, bearbeiten und exportieren. In der Live-Beleuchtung wird nichts in den Speicher der Tastatur geschrieben.",
+   "en": "The lighting of the Corsair keyboard, in three modes listed on the left. Corsair mode (Legacy) leaves the lighting to the keyboard and the Corsair Web Hub; here you only set the keyboard’s own brightness, either with a manual slider in steps of 10 % or with a curve over 24 hours that galleond follows. GalleonCore mode is the live lighting: colours, a glow under the keys you press, ripples, and the switches that let programs light single keys. Custom effects lists the effects of .keys-fx files, lets you play, edit and export them. In the live lighting, nothing is written to the keyboard’s memory.",
+   "es": "La iluminación del teclado Corsair, en tres modos listados a la izquierda. Corsair mode (Legacy) deja la iluminación al teclado y a Corsair Web Hub; aquí solo ajusta el brillo propio del teclado, con un control manual en pasos del 10 % o con una curva de 24 horas que galleond sigue. GalleonCore mode es la iluminación en directo: colores, un brillo bajo las teclas pulsadas, ondas y los interruptores que permiten a los programas iluminar teclas sueltas. Custom effects lista los efectos de los archivos .keys-fx y permite reproducirlos, editarlos y exportarlos. En la iluminación en directo no se escribe nada en la memoria del teclado.",
+   "fr": "L’éclairage du clavier Corsair, en trois modes listés à gauche. Corsair mode (Legacy) laisse l’éclairage au clavier et au Corsair Web Hub ; vous ne réglez ici que la luminosité propre du clavier, avec un curseur manuel par pas de 10 % ou une courbe sur 24 heures que galleond suit. GalleonCore mode est l’éclairage en direct : couleurs, lueur sous les touches pressées, ondes, et les interrupteurs qui permettent à des programmes d’allumer des touches isolées. Custom effects liste les effets des fichiers .keys-fx et permet de les jouer, de les modifier et de les exporter. Dans l’éclairage en direct, rien n’est écrit dans la mémoire du clavier."
+  },
+  "title": {
+   "de": "Tastatur",
+   "en": "Keyboard",
+   "es": "Teclado",
+   "fr": "Clavier"
+  },
+  "url": "guide/lighting/keyboard.html"
+ },
+ {
+  "parcours": {
+   "de": "Bildschirme und Animationen",
+   "en": "Screens and animations",
+   "es": "Pantallas y animaciones",
+   "fr": "Écrans et animations"
+  },
+  "text": {
+   "de": "Der Layout-Editor für die Anzeigen auf dem Modul (Uhr, Systemwerte und Ähnliches). Ordnen Sie sie im Reiter an; die Werte werden live auf Ihrem Computer erfasst und sind auf manchen Systemen nicht verfügbar.",
+   "en": "The layout editor for the readings shown on the module (clock, system readings and similar). Arrange them in the tab; readings are collected live on your computer and may be unavailable on some systems.",
+   "es": "El editor de la disposición de las lecturas que muestra el módulo (reloj, datos del sistema y similares). Colóquelas en la pestaña; las lecturas se recogen en directo en su equipo y pueden no estar disponibles en algunos sistemas.",
+   "fr": "L’éditeur de la disposition des mesures affichées sur le module (horloge, relevés du système et similaires). Disposez-les dans l’onglet ; les relevés sont collectés en direct sur votre ordinateur et peuvent être indisponibles sur certains systèmes."
+  },
+  "title": {
+   "de": "Widgets",
+   "en": "Widgets",
+   "es": "Widgets",
+   "fr": "Widgets"
+  },
+  "url": "guide/screens/widgets.html"
+ },
+ {
+  "parcours": {
+   "de": "Bildschirme und Animationen",
+   "en": "Screens and animations",
+   "es": "Pantallas y animaciones",
+   "fr": "Écrans et animations"
+  },
+  "text": {
+   "de": "Ein Video über Bildschirm und Tasten des Moduls nach einer Zeit ohne Benutzung. Wählen Sie die Verzögerung („Startet nach“), die Bilder pro Sekunde (das Modul zeigt höchstens etwa 20, Bildschirm und Tasten zusammen) und ob er starten darf, während ein Titel läuft. Zwei Abschnitte oben: The keyboard follows the screensaver (standardmäßig aus) lässt jede Taste und die Lichtleiste der Tastatur die Farbe des Bildteils in ihrer Umgebung annehmen, von Taste zu Taste leicht verschieden; die Abweichung kann keine, gering oder stärker sein, es wirkt nur bei eingeschalteter Live-Beleuchtung, nie in der Nacht, und die Tastatur zeigt wieder, was sie vorher zeigte, wenn der Bildschirmschoner endet. Es werden nur die Farben des Videos verwendet: Über die Tasten, die Sie drücken, wird nichts gelesen. Lights off until morning dunkelt Modul, Drehregler-Ringe und (bei Live-Beleuchtung) die Tastatur bis zur gewählten Uhrzeit ab; galleond stellt alles selbst wieder her.",
+   "en": "A video spread over the module’s screen and keys after a time without use. Choose the delay (“Starts after”), the images per second (the module shows about 20 at most, screen and keys together) and whether it may start while a track plays. Two sections at the top: The keyboard follows the screensaver (off by default) makes each key and the light bar of the keyboard take the colour of the part of the picture around them, a little different from one key to the next; the variation can be none, a little or more, it only works while the live lighting is on, never during the night, and the keyboard goes back to what it showed when the screensaver stops. It only uses the colours of the video and reads nothing about the keys you press. Lights off until morning turns the module, the rings of the dials and (with the live lighting on) the keyboard dark until the time you choose, and galleond brings everything back by itself.",
+   "es": "Un vídeo extendido sobre la pantalla y las teclas del módulo tras un tiempo sin uso. Elija el retraso («Se inicia tras»), las imágenes por segundo (el módulo muestra unas 20 como máximo, pantalla y teclas juntas) y si puede empezar mientras suena una pista. Dos secciones arriba: The keyboard follows the screensaver (desactivado por defecto) hace que cada tecla y la barra de luz del teclado tomen el color de la parte de la imagen que las rodea, algo distinto de una tecla a otra; la variación puede ser ninguna, poca o más, solo actúa con la iluminación en directo activada, nunca durante la noche, y el teclado vuelve a lo que mostraba cuando el protector se detiene. Solo se usan los colores del vídeo: no se lee nada de las teclas que pulsa. Lights off until morning apaga el módulo, los anillos de los diales y (con la iluminación en directo) el teclado hasta la hora elegida, y galleond lo restablece todo por sí mismo.",
+   "fr": "Une vidéo étalée sur l’écran et les touches du module après un temps sans utilisation. Choisissez le délai (« Démarre après »), le nombre d’images par seconde (le module en affiche une vingtaine au plus, écran et touches ensemble) et si elle peut démarrer pendant la lecture d’une piste. Deux sections en haut : The keyboard follows the screensaver (désactivé par défaut) fait prendre à chaque touche et à la barre lumineuse du clavier la couleur de la partie de l’image qui les entoure, un peu différente d’une touche à l’autre ; la variation peut être nulle, faible ou plus forte, cela ne marche que si l’éclairage en direct est activé, jamais pendant la nuit, et le clavier retrouve ce qu’il affichait quand l’économiseur s’arrête. Seules les couleurs de la vidéo sont utilisées : rien n’est lu sur les touches que vous pressez. Lights off until morning éteint le module, les anneaux des molettes et (éclairage en direct activé) le clavier jusqu’à l’heure choisie, et galleond remet tout de lui-même."
+  },
+  "title": {
+   "de": "Bildschirmschoner",
+   "en": "Screensavers",
+   "es": "Protector de pantalla",
+   "fr": "Veille"
+  },
+  "url": "guide/screens/screensavers.html"
+ },
+ {
+  "parcours": {
+   "de": "Bildschirme und Animationen",
+   "en": "Screens and animations",
+   "es": "Pantallas y animaciones",
+   "fr": "Écrans et animations"
+  },
+  "text": {
+   "de": "Die beiden Lichtringe um die Drehregler. Der linke zeigt die Farbe des Themas, der rechte ist weiß für den Player, solange Sie unten keine anderen Farben wählen. „An“ oder „Aus“ schaltet die Ringe, und der Pegelregler bestimmt, wie stark die Farben gezeigt werden. Wählt der rechte Regler den Hintergrund, wird sein Ring magenta, mit dem hier eingestellten Pegel, aber nie unter 30 %. Bei ausgeschalteten Ringen oder bei 0 % leuchtet nichts.",
+   "en": "The two rings of light around the dials. The left one shows the colour of the theme and the right one is white for the player, unless you choose other colours below. “Lit” or “Out” switches the rings, and the level slider sets how strongly the colours are shown. When the right dial chooses the wallpaper its ring turns magenta, at the level set here but never under 30 %. With the rings out or at 0 %, nothing lights them.",
+   "es": "Los dos anillos de luz alrededor de los diales. El izquierdo muestra el color del tema y el derecho es blanco para el reproductor, salvo que elija otros colores más abajo. «Encendidos» u «Apagados» enciende o apaga los anillos, y el control de nivel fija la intensidad de los colores. Cuando el dial derecho elige el fondo, su anillo se vuelve magenta, al nivel fijado aquí pero nunca por debajo del 30 %. Con los anillos apagados o al 0 %, nada los ilumina.",
+   "fr": "Les deux anneaux de lumière autour des molettes. Celui de gauche montre la couleur du thème et celui de droite est blanc pour le lecteur, sauf si vous choisissez d’autres couleurs plus bas. « Allumés » ou « Éteints » allume ou éteint les anneaux, et le curseur de niveau règle l’intensité des couleurs. Quand la molette de droite choisit le fond d’écran, son anneau devient magenta, au niveau réglé ici mais jamais sous 30 %. Anneaux éteints ou à 0 %, rien ne les allume."
+  },
+  "title": {
+   "de": "Drehregler",
+   "en": "Dials",
+   "es": "Diales",
+   "fr": "Molettes"
+  },
+  "url": "guide/screens/dials.html"
+ },
+ {
+  "parcours": {
+   "de": "Spiele und Multimedia",
+   "en": "Gaming and multimedia",
+   "es": "Juegos y multimedia",
+   "fr": "Jeu et multimédia"
+  },
+  "text": {
+   "de": "Zwei Teile. Games and recording wählt die Aufnahmesoftware: Automatic nutzt unter Windows die Game Bar und unter Linux OBS (für OBS aktivieren Sie dessen WebSocket-Server und geben hier Port und Passwort ein; sie bleiben auf diesem Computer). Game mode zeigt auf dem Modul das Artwork des laufenden Spiels, mit FPS- und CPU/GPU-Anzeigen, wenn eine Aufzeichnung vorliegt. Spieltasten erscheinen im Tastenwähler nur, solange ein Spiel erkannt wird. Der Bildschirmschoner des Moduls bleibt während einer Aufzeichnung aus.",
+   "en": "Two parts. Games and recording chooses the recording software: Automatic uses the Game Bar on Windows and OBS on Linux (for OBS, enable its WebSocket server and enter the port and password here; they stay on this computer). Game mode shows the artwork of the game that is running on the module, with FPS and CPU/GPU gauges when a capture is available. Gaming keys appear in the key selector only while a game is detected. The module’s screensaver stays off while a capture is active.",
+   "es": "Dos partes. Games and recording elige el software de grabación: Automatic usa la Game Bar en Windows y OBS en Linux (para OBS, active su servidor WebSocket e indique aquí el puerto y la contraseña; se quedan en este equipo). Game mode muestra en el módulo la ilustración del juego en curso, con indicadores de FPS y CPU/GPU cuando hay una captura. Las teclas de juego solo aparecen en el selector de teclas mientras se detecta un juego. El protector de pantalla del módulo permanece apagado durante una captura.",
+   "fr": "Deux parties. Games and recording choisit le logiciel d’enregistrement : Automatic utilise la Game Bar sous Windows et OBS sous Linux (pour OBS, activez son serveur WebSocket et saisissez ici le port et le mot de passe ; ils restent sur cet ordinateur). Game mode affiche sur le module l’illustration du jeu en cours, avec des jauges FPS et CPU/GPU quand une capture est disponible. Les touches de jeu n’apparaissent dans le sélecteur de touches que lorsqu’un jeu est détecté. L’économiseur d’écran du module reste éteint pendant une capture."
+  },
+  "title": {
+   "de": "Spielmodus",
+   "en": "Gaming",
+   "es": "Modo juego",
+   "fr": "Mode Jeu"
+  },
+  "url": "guide/gaming/gaming.html"
+ }
+]

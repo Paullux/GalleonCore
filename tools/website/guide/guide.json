@@ -1,0 +1,185 @@
+{
+ "parcours": [
+  {
+   "id": "start",
+   "letter": "A",
+   "title": {
+    "en": "Getting started",
+    "fr": "Bien démarrer",
+    "de": "Erste Schritte",
+    "es": "Primeros pasos"
+   },
+   "summary": {
+    "en": "Understand Bosun and its window.",
+    "fr": "Comprendre Bosun et sa fenêtre.",
+    "de": "Bosun und sein Fenster verstehen.",
+    "es": "Entender Bosun y su ventana."
+   },
+   "pages": [
+    "window"
+   ]
+  },
+  {
+   "id": "customize",
+   "letter": "B",
+   "title": {
+    "en": "Customize the Stream Deck module",
+    "fr": "Personnaliser le module Stream Deck",
+    "de": "Das Stream-Deck-Modul anpassen",
+    "es": "Personalizar el módulo Stream Deck"
+   },
+   "summary": {
+    "en": "Themes, keys and wallpapers.",
+    "fr": "Thèmes, touches et fonds d’écran.",
+    "de": "Themen, Tasten und Hintergrundbilder.",
+    "es": "Temas, teclas y fondos de pantalla."
+   },
+   "pages": [
+    "theme-tabs",
+    "wallpapers"
+   ]
+  },
+  {
+   "id": "lighting",
+   "letter": "C",
+   "title": {
+    "en": "Customize the RGB lighting",
+    "fr": "Personnaliser l’éclairage RGB",
+    "de": "Die RGB-Beleuchtung anpassen",
+    "es": "Personalizar la iluminación RGB"
+   },
+   "summary": {
+    "en": "The keyboard lighting modes.",
+    "fr": "Les modes d’éclairage du clavier.",
+    "de": "Die Beleuchtungsmodi der Tastatur.",
+    "es": "Los modos de iluminación del teclado."
+   },
+   "pages": [
+    "keyboard"
+   ]
+  },
+  {
+   "id": "screens",
+   "letter": "D",
+   "title": {
+    "en": "Screens and animations",
+    "fr": "Écrans et animations",
+    "de": "Bildschirme und Animationen",
+    "es": "Pantallas y animaciones"
+   },
+   "summary": {
+    "en": "Widgets, screensavers and dial rings.",
+    "fr": "Widgets, veille et anneaux des molettes.",
+    "de": "Widgets, Bildschirmschoner und Drehreglerringe.",
+    "es": "Widgets, protector de pantalla y anillos de los diales."
+   },
+   "pages": [
+    "widgets",
+    "screensavers",
+    "dials"
+   ]
+  },
+  {
+   "id": "gaming",
+   "letter": "E",
+   "title": {
+    "en": "Gaming and multimedia",
+    "fr": "Jeu et multimédia",
+    "de": "Spiele und Multimedia",
+    "es": "Juegos y multimedia"
+   },
+   "summary": {
+    "en": "Game mode, recording and FPS.",
+    "fr": "Mode Jeu, enregistrement et FPS.",
+    "de": "Spielmodus, Aufnahme und FPS.",
+    "es": "Modo juego, grabación y FPS."
+   },
+   "pages": [
+    "gaming"
+   ]
+  },
+  {
+   "id": "troubleshooting",
+   "letter": "F",
+   "title": {
+    "en": "Troubleshooting",
+    "fr": "Dépannage",
+    "de": "Fehlerbehebung",
+    "es": "Solución de problemas"
+   },
+   "summary": {
+    "en": "Symptoms, checks and how to report a problem.",
+    "fr": "Symptômes, vérifications et signalement d’un problème.",
+    "de": "Symptome, Prüfungen und Problemmeldung.",
+    "es": "Síntomas, comprobaciones y cómo informar de un problema."
+   },
+   "pages": []
+  }
+ ],
+ "pages": {
+  "window": {
+   "title": {
+    "en": "The window",
+    "fr": "La fenêtre",
+    "de": "Das Fenster",
+    "es": "La ventana"
+   }
+  },
+  "theme-tabs": {
+   "title": {
+    "en": "A theme tab: the keys of the module",
+    "fr": "Un onglet de thème : les touches du module",
+    "de": "Ein Themenreiter: die Tasten des Moduls",
+    "es": "Una pestaña de tema: las teclas del módulo"
+   }
+  },
+  "keyboard": {
+   "title": {
+    "en": "Keyboard",
+    "fr": "Clavier",
+    "de": "Tastatur",
+    "es": "Teclado"
+   }
+  },
+  "wallpapers": {
+   "title": {
+    "en": "Wallpapers",
+    "fr": "Fonds d’écran",
+    "de": "Hintergrundbilder",
+    "es": "Fondos de pantalla"
+   }
+  },
+  "widgets": {
+   "title": {
+    "en": "Widgets",
+    "fr": "Widgets",
+    "de": "Widgets",
+    "es": "Widgets"
+   }
+  },
+  "gaming": {
+   "title": {
+    "en": "Gaming",
+    "fr": "Mode Jeu",
+    "de": "Spielmodus",
+    "es": "Modo juego"
+   }
+  },
+  "screensavers": {
+   "title": {
+    "en": "Screensavers",
+    "fr": "Veille",
+    "de": "Bildschirmschoner",
+    "es": "Protector de pantalla"
+   }
+  },
+  "dials": {
+   "title": {
+    "en": "Dials",
+    "fr": "Molettes",
+    "de": "Drehregler",
+    "es": "Diales"
+   }
+  }
+ }
+}
