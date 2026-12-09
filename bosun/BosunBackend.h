@@ -258,6 +258,9 @@ private:
     bool m_appsRead = false;
     int m_revision = 0;
     std::optional<galleond::PagesConfig> m_config;
+    // tile() is also called by the image loader thread (the keyboard preview, see TileProvider) while reload() replaces m_config on the window thread: the replacement and that
+    // reader hold this lock. Readers on the window thread need none (it is the only writer), and nothing is kept that points into m_config once the lock is let go.
+    mutable QMutex m_configMutex;
     galleond::TileRenderer m_tiles;
     QFileSystemWatcher m_watcher;
     QTimer m_reloadSoon; // a save often arrives as several changes

@@ -58,6 +58,9 @@
 #include <QTest>
 #include <galleon/keyboard/SvgTexture.h>
 
+#include <atomic>
+#include <thread>
+
 #include <algorithm>
 
 namespace {
@@ -1164,6 +1167,30 @@ QtObject {
         QVERIFY(backend.autoFill("main").isEmpty());
         QVERIFY(backend.autoFill("music").contains("Steam"));
         QVERIFY(backend.autoFill("no-such-page").isEmpty());
+    }
+
+    void aTileDrawnByTheImageLoaderThreadWhileThePagesFileIsReadAgainReadsNothingThatIsFreed()
+    {
+        // The keyboard preview asks for tiles from Qt Quick's image loader thread while the window thread reads the pages file again (a change of profile, an edit):
+        // under AddressSanitizer this was a use after free of the configuration (heap-use-after-free in BosunBackend::tile).
+        const QTemporaryDir dir;
+        const QString file = dir.filePath("pages.json");
+        QVERIFY(writeFile(file, twoThemes()));
+        bosun::BosunBackend backend(file);
+        std::atomic<bool> stop = false;
+        std::atomic<int> drawn = 0;
+        std::thread loader([&backend, &stop, &drawn] {
+            while (!stop) {
+                const QPixmap tile = backend.tile("main", 0);
+                if (tile.size() == QSize(160, 160))
+                    ++drawn;
+            }
+        });
+        for (int i = 0; i < 300; ++i)
+            backend.reload();
+        stop = true;
+        loader.join();
+        QVERIFY(drawn > 0);
     }
 
     void everyKeyHasItsPicture()
