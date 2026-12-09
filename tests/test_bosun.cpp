@@ -1186,7 +1186,7 @@ QtObject {
                     ++drawn;
             }
         });
-        for (int i = 0; i < 300; ++i)
+        for (int i = 0; i < 2000; ++i)
             backend.reload();
         stop = true;
         loader.join();
