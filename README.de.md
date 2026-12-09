@@ -13,7 +13,7 @@ Bosun enthält Englisch, Französisch, Deutsch und Spanisch. Über das Globus-Me
 [![Ubuntu PPA](https://img.shields.io/badge/Ubuntu-PPA-E95420?logo=ubuntu&logoColor=white)](https://launchpad.net/~paulwoisard/+archive/ubuntu/galleoncore)
 [![Fedora COPR](https://img.shields.io/badge/Fedora-COPR-51A2DA?logo=fedora&logoColor=white)](https://copr.fedorainfracloud.org/coprs/paullux/GalleonCore/)
 [![Arch AUR](https://img.shields.io/badge/Arch-AUR-1793D1?logo=archlinux&logoColor=white)](https://aur.archlinux.org/packages/galleoncore)
-[![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-8E6BBF?logo=linux&logoColor=white)](https://github.com/Paullux/GalleonCore/releases/download/v0.3.0/GalleonCore-0.3.0-x86_64.AppImage)
+[![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-8E6BBF?logo=linux&logoColor=white)](https://github.com/Paullux/GalleonCore/releases/download/v1.0.0/GalleonCore-1.0.0-x86_64.AppImage)
 [![Licenses](https://img.shields.io/badge/license-GPL%20%2F%20LGPL%20%2F%20CC--BY--SA-blue)](LICENSE.md)
 [![Security policy](https://img.shields.io/badge/security-report%20privately-46505E)](SECURITY.md)
 
@@ -31,7 +31,7 @@ Das Galleon 100 SD ist eine mechanische Tastatur in voller Größe, deren Ziffer
 
 > GalleonCore steht in keiner Verbindung zu Corsair oder Elgato.
 
-> **0.3.0:** Bosun auf Englisch, Französisch, Deutsch und Spanisch, sofortiger Sprachwechsel, animierte Tabs mit anpassbarer Breite und erhaltene Bearbeitungsentwürfe für Tastenbelegungen. [Versionshinweise](docs/RELEASE_0.3.0.md).
+> **1.0.0:** Live-Tastaturbeleuchtung (Farbe, Regenbogen, Himmel, aus bis zum Morgen), Tastatureffekte und ein Effekt pro Spiel, Tasten, die unter den Fingern aufleuchten, Tastensignale für andere Programme (standardmäßig aus), Profile, eine Online-Anleitung mit Hilfe-Schaltfläche in Bosun. [Versionshinweise](docs/RELEASE_1.0.0.md).
 
 ## Ziele
 

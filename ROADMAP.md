@@ -970,6 +970,10 @@ Conséquences sur le plan existant :
 
 **Prochain pas proposé** : l'essai de l'onglet « Dials » sur le module par le propriétaire, puis la tranche suivante des anneaux si le résultat est bon.
 
+### Préparation du tag v1.0.0 (9 décembre 2026, PR « bump », avant le tag prévu le vendredi 11 décembre)
+
+Version `1.0.0` dans `CMakeLists.txt`, entrées de `debian/changelog` et du `.spec` COPR (daté du 11 décembre), notes de version `docs/RELEASE_1.0.0.md` (anglais + résumé français), bandeaux des quatre `README`, site (liens de téléchargement `v1.0.0`, section « Nouveau en 1.0.0 », **marques « en construction » retirées**). Le workflow Pages garde l'ancien site tant que les fichiers de la release `v1.0.0` n'existent pas (`release_ready.py`). **À confirmer par le propriétaire avant le tag** : l'état des trois éléments de la section 1 de `docs/RELEASE_1_0.md` (le tableau est antérieur aux fusions récentes), la mention « expérimental » du texte de l'éclairage (laissée telle quelle), la relecture DE/ES, `ENABLE_LINUX_PUBLISH` et les secrets PPA/COPR.
+
 ### Ce que veut dire la v1.0.0 (décision du propriétaire, 14 novembre 2026)
 
 La v1.0.0 sortira quand les deux contrôles seront complets :
