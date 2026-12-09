@@ -33,6 +33,7 @@
 #include <KeyMapFile.h>
 #include "FilePicker.h"
 #include "PackageIdentity.h"
+#include "GuideLinks.h"
 #include "UpdateChecker.h"
 #include "PackageUpdates.h"
 #include <QDesktopServices>
@@ -205,6 +206,10 @@ int main(int argc, char *argv[])
     QObject::connect(&updates, &bosun::UpdateChecker::openUrlRequested, &app, [](const QUrl &url) {
         if (!QDesktopServices::openUrl(url)) qWarning() << "Could not open update link in the browser";
     });
+    bosun::GuideLinks guide;
+    QObject::connect(&guide, &bosun::GuideLinks::openUrlRequested, &app, [](const QUrl &url) {
+        if (!QDesktopServices::openUrl(url)) qWarning() << "Could not open the guide in the browser";
+    });
     bosun::PackageUpdates packageUpdates;
     QObject::connect(&packageUpdates, &bosun::PackageUpdates::detected, &updates, [&updates](bool managed, bool known) {
         updates.setRepositoryManaged(managed, known);
@@ -227,6 +232,7 @@ int main(int argc, char *argv[])
     engine.setInitialProperties({{QStringLiteral("startMinimized"), parser.isSet(minimizedOption) && !parser.isSet(simulateUpdateOption) && !parser.isSet(oldFirmwareOption) && !parser.isSet(shotOption) && bosun::Tray::isAvailable()},
                                  {QStringLiteral("updates"), QVariant::fromValue(&updates)},
                                  {QStringLiteral("languages"), QVariant::fromValue(&languages)},
+                                 {QStringLiteral("guide"), QVariant::fromValue(&guide)},
                                  {QStringLiteral("animateTabs"), !parser.isSet(shotOption)},
                                  {QStringLiteral("padFollowsTabs"), !preview},
                                  {QStringLiteral("updatesOpen"), parser.isSet(simulateUpdateOption)},

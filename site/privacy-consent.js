@@ -56,7 +56,11 @@
     var savedLanguage = null;
     try { savedLanguage = localStorage.getItem("galleoncore-lang"); } catch (error) {}
     var browserLanguage = (navigator.language || "en").toLowerCase().slice(0, 2);
-    var language = languages.indexOf(savedLanguage) >= 0 ? savedLanguage
+    // A link from the Bosun application carries ?lang=xx: it wins for this view only (it is not saved).
+    var requestedLanguage = null;
+    try { requestedLanguage = new URLSearchParams(window.location.search).get("lang"); } catch (error) {}
+    var language = languages.indexOf(requestedLanguage) >= 0 ? requestedLanguage
+      : languages.indexOf(savedLanguage) >= 0 ? savedLanguage
       : (languages.indexOf(browserLanguage) >= 0 ? browserLanguage : "en");
     var select = document.querySelector("[data-legal-lang-select]");
     function setLegalLanguage(value) {

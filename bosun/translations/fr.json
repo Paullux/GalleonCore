@@ -1015,5 +1015,7 @@
   "An administrator policy forbids it.": "Une stratégie d’administrateur l’interdit.",
   "An administrator policy turns it on.": "Une stratégie d’administrateur l’active.",
   "This is not available on this system.": "Cela n’est pas disponible sur ce système.",
-  "Windows did not change the startup task.": "Windows n’a pas modifié la tâche de démarrage."
+  "Windows did not change the startup task.": "Windows n’a pas modifié la tâche de démarrage.",
+  "Help": "Aide",
+  "Opens the guide for this tab in your browser": "Ouvre le guide de cet onglet dans votre navigateur"
 }

@@ -1015,5 +1015,7 @@
   "An administrator policy forbids it.": "Una directiva de administrador lo prohíbe.",
   "An administrator policy turns it on.": "Una directiva de administrador lo activa.",
   "This is not available on this system.": "Esto no está disponible en este sistema.",
-  "Windows did not change the startup task.": "Windows no cambió la tarea de inicio."
+  "Windows did not change the startup task.": "Windows no cambió la tarea de inicio.",
+  "Help": "Ayuda",
+  "Opens the guide for this tab in your browser": "Abre la guía de esta pestaña en su navegador"
 }

@@ -313,6 +313,12 @@ target_link_libraries(test_tabwidths PRIVATE bosun_core)
 galleon_add_test(test_tileprovider)
 target_link_libraries(test_tileprovider PRIVATE bosun_core)
 
+galleon_add_test(test_guidelinks)
+target_link_libraries(test_guidelinks PRIVATE bosun_core)
+target_compile_definitions(test_guidelinks PRIVATE
+    GALLEON_SOURCE_GUIDE_CONFIG="${CMAKE_SOURCE_DIR}/tools/website/guide/guide.json"
+    GALLEON_SOURCE_SITE="${CMAKE_SOURCE_DIR}/site")
+
 galleon_add_test(test_languages)
 target_link_libraries(test_languages PRIVATE bosun_core)
 

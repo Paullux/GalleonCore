@@ -1015,5 +1015,7 @@
   "An administrator policy forbids it.": "An administrator policy forbids it.",
   "An administrator policy turns it on.": "An administrator policy turns it on.",
   "This is not available on this system.": "This is not available on this system.",
-  "Windows did not change the startup task.": "Windows did not change the startup task."
+  "Windows did not change the startup task.": "Windows did not change the startup task.",
+  "Help": "Help",
+  "Opens the guide for this tab in your browser": "Opens the guide for this tab in your browser"
 }

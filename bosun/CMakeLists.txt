@@ -8,6 +8,7 @@ add_library(bosun_core STATIC
     ShownState.h ShownState.cpp
     PackageUpdates.h PackageUpdates.cpp
     UpdateChecker.h UpdateChecker.cpp
+    GuideLinks.h GuideLinks.cpp
     UpdateRelease.h UpdateRelease.cpp
     BosunBackend.h BosunBackend.cpp
     CropMath.h CropMath.cpp
