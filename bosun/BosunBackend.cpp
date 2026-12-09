@@ -327,7 +327,10 @@ void BosunBackend::reload()
     ++m_revision;
     m_installed.clear(); // an application may have been installed (or removed) since the pages file was last read
     m_themes.clear();
-    m_config.reset();
+    {
+        const QMutexLocker lock(&m_configMutex);
+        m_config.reset();
+    }
     m_problem.clear();
     m_screensaver.clear();
     m_videoFiles.clear();
@@ -352,7 +355,10 @@ void BosunBackend::reload()
         Q_EMIT changed();
         return;
     }
-    m_config = parsed.config;
+    {
+        const QMutexLocker lock(&m_configMutex);
+        m_config = parsed.config;
+    }
     buildScreensaver();
     buildCandidate(); // the list changed: it may be full now, or hold the video
     askAboutVideos();
@@ -1011,30 +1017,34 @@ QString BosunBackend::autoFill(const QString &page) const
 
 QPixmap BosunBackend::tile(const QString &page, int key, const QString &themePage) const
 {
-    // The theme of the page tints its keys, as on the module.
+    // What the drawing needs is copied under the lock, so that nothing here points into m_config afterwards: reload() may replace it from the window thread meanwhile.
     qint64 tint = -1;
-    if (m_config) {
-        for (const galleond::Theme &theme : m_config->themes) {
-            if (theme.page == (themePage.isEmpty() ? page : themePage)) {
-                tint = theme.rgb;
-                break;
+    std::optional<galleond::KeyConfig> configured;
+    {
+        const QMutexLocker lock(&m_configMutex);
+        if (m_config) {
+            // The theme of the page tints its keys, as on the module.
+            for (const galleond::Theme &theme : m_config->themes) {
+                if (theme.page == (themePage.isEmpty() ? page : themePage)) {
+                    tint = theme.rgb;
+                    break;
+                }
             }
+            const auto found = m_config->pages.constFind(page);
+            if (found != m_config->pages.constEnd() && key >= 0 && key < KeyCount)
+                configured = found.value().keys.at(static_cast<std::size_t>(key));
         }
     }
     QImage image = galleond::TileRenderer::blank(tint);
-    const galleond::Page *found = pageNamed(page);
-    if (found && key >= 0 && key < KeyCount) {
-        const auto &configured = found->keys.at(static_cast<std::size_t>(key));
-        if (configured) {
-            QString iconFile;
-            const galleond::DesktopApp app = configured->action.type == ActionType::App
-                                                 ? galleond::DesktopEntries::lookup(configured->action.desktop)
-                                                 : galleond::DesktopApp{};
-            const galleond::KeyConfig effective = galleond::TileRenderer::effectiveKey(*configured, app, iconFile);
-            if (configured->action.type == ActionType::Steam && configured->icon.name.isEmpty())
-                iconFile = galleond::SteamLibrary::coverImage(configured->action.appid);
-            image = m_tiles.render(effective, QStringLiteral("stopped"), false, iconFile, tint);
-        }
+    if (configured) {
+        QString iconFile;
+        const galleond::DesktopApp app = configured->action.type == ActionType::App
+                                             ? galleond::DesktopEntries::lookup(configured->action.desktop)
+                                             : galleond::DesktopApp{};
+        const galleond::KeyConfig effective = galleond::TileRenderer::effectiveKey(*configured, app, iconFile);
+        if (configured->action.type == ActionType::Steam && configured->icon.name.isEmpty())
+            iconFile = galleond::SteamLibrary::coverImage(configured->action.appid);
+        image = m_tiles.render(effective, QStringLiteral("stopped"), false, iconFile, tint);
     }
     return QPixmap::fromImage(image);
 }
