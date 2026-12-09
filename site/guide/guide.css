@@ -70,3 +70,6 @@
 @media (prefers-reduced-motion: no-preference) {
   .guide-pager a { transition: background .15s, color .15s; }
 }
+
+/* Links keep the colour of the text (readable in both themes) and stay underlined. */
+.guide-content a, .guide-card a, .guide-results a { color: inherit; text-decoration: underline; text-underline-offset: .18em; }

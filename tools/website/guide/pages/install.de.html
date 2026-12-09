@@ -1,0 +1,17 @@
+<p>Wählen Sie Ihr System in <a href="{{root}}index.html#downloads">den Download-Bereich der Website</a>.</p>
+<h2>Linux</h2>
+<p>Pakete gibt es für Ubuntu (PPA), Fedora (COPR) und Arch (AUR) sowie als AppImage. Das Paket installiert die Regeln, die dem angemeldeten Benutzer Zugriff auf Tastatur und Modul geben: Es ist keine Gruppe nötig.</p>
+<ol><li>Installieren Sie das Paket Ihrer Distribution.</li>
+<li>Wird das Modul nicht erkannt, ziehen Sie es ab und stecken Sie es wieder an.</li>
+<li>Öffnen Sie <strong>Galleon Bosun</strong> im Anwendungsmenü.</li>
+<li>Sehen Sie in die Leiste am unteren Fensterrand. Meldet sie, dass galleond nicht läuft, drücken Sie „Starten“.</li>
+<li>Damit galleond bei jeder Anmeldung startet, führen Sie einmal diesen Befehl in einem Terminal aus:<pre><code>systemctl --user enable --now galleond.service</code></pre></li></ol>
+<div class="callout linux"><p class="callout-title">Nur unter Linux</p><p>Das Paket aktiviert den Dienst nicht für Sie, weil ein Paket keinen Benutzerdienst aktivieren kann. Darum ist der Befehl oben einmal nötig.</p></div>
+<h2>Windows</h2>
+<p>Wählen Sie das Setup (Installationsprogramm) oder das portable ZIP.</p>
+<ul><li>Das <strong>Setup</strong> installiert Bosun und galleond für Ihren Benutzer und startet beide standardmäßig bei der Anmeldung (Bosun startet minimiert, mit einem Symbol im Infobereich).</li>
+<li>Das <strong>ZIP</strong>: überall entpacken und Bosun starten; Bosun startet das daneben liegende galleond.</li>
+<li>Zum Importieren oder Zuschneiden von Bildschirmschoner-Videos muss FFmpeg installiert sein (<code>ffmpeg.exe</code> und <code>ffprobe.exe</code> über den PATH erreichbar).</li></ul>
+<div class="callout important"><p class="callout-title">Wichtig</p><p>Zeigt Bosun einen Hinweis zur Firmware des Moduls (Version 3.06.005), folgen Sie ihm: Unter Windows wird Version 3.06.006 oder neuer empfohlen.</p></div>
+<h2>Prüfen, ob es funktioniert</h2>
+<p>Öffnen Sie Bosun. Unten muss die Leiste anzeigen, dass galleond läuft: Änderungen erreichen das Modul dann sofort. Sonst siehe <a href="{{root}}guide/start/window.html">Das Fenster</a>.</p>

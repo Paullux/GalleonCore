@@ -1,0 +1,17 @@
+<p>Pick your system in <a href="{{root}}index.html#downloads">the downloads section of the website</a>.</p>
+<h2>Linux</h2>
+<p>Packages are offered for Ubuntu (PPA), Fedora (COPR) and Arch (AUR), and as an AppImage. The package installs the rules that give the logged-in user access to the keyboard and to the module: there is no group to join.</p>
+<ol><li>Install the package for your distribution.</li>
+<li>If the module is not detected, unplug it and plug it in again.</li>
+<li>Open <strong>Galleon Bosun</strong> from the application menu.</li>
+<li>Look at the bar at the bottom of the window. If it says that galleond is not running, press “Start it”.</li>
+<li>To have galleond start at every login, run this command once in a terminal:<pre><code>systemctl --user enable --now galleond.service</code></pre></li></ol>
+<div class="callout linux"><p class="callout-title">Linux</p><p>The package does not enable the service for you, because a package cannot enable a user service. That is why the command above is needed once.</p></div>
+<h2>Windows</h2>
+<p>Choose the Setup (installer) or the portable ZIP.</p>
+<ul><li><strong>Setup</strong> installs Bosun and galleond for your user and, by default, starts both when you sign in (Bosun starts minimized, with an icon in the notification area).</li>
+<li><strong>ZIP</strong>: unpack it anywhere and run Bosun; Bosun starts the galleond program that sits next to it.</li>
+<li>To import or cut videos for the screensaver, FFmpeg must be installed (<code>ffmpeg.exe</code> and <code>ffprobe.exe</code> reachable from the PATH).</li></ul>
+<div class="callout important"><p class="callout-title">Important</p><p>If Bosun shows a notice about the firmware of the module (version 3.06.005), follow it: version 3.06.006 or later is recommended on Windows.</p></div>
+<h2>Check that it works</h2>
+<p>Open Bosun. At the bottom, the bar must say that galleond is running: a change then reaches the module at once. If not, see <a href="{{root}}guide/start/window.html">The window</a>.</p>

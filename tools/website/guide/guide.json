@@ -16,7 +16,11 @@
     "es": "Entender Bosun y su ventana."
    },
    "pages": [
-    "window"
+    "overview",
+    "install",
+    "quickstart",
+    "window",
+    "updates"
    ]
   },
   {
@@ -36,7 +40,11 @@
    },
    "pages": [
     "theme-tabs",
-    "wallpapers"
+    "create-theme",
+    "key-actions",
+    "share-theme",
+    "wallpapers",
+    "own-wallpaper"
    ]
   },
   {
@@ -179,6 +187,70 @@
     "fr": "Molettes",
     "de": "Drehregler",
     "es": "Diales"
+   }
+  },
+  "create-theme": {
+   "title": {
+    "en": "Create a theme",
+    "fr": "Créer un thème",
+    "de": "Ein Thema erstellen",
+    "es": "Crear un tema"
+   }
+  },
+  "key-actions": {
+   "title": {
+    "en": "Choose what a key does",
+    "fr": "Choisir l’action d’une touche",
+    "de": "Die Aktion einer Taste wählen",
+    "es": "Elegir la acción de una tecla"
+   }
+  },
+  "share-theme": {
+   "title": {
+    "en": "Share or install a theme",
+    "fr": "Partager ou installer un thème",
+    "de": "Ein Thema teilen oder installieren",
+    "es": "Compartir o instalar un tema"
+   }
+  },
+  "own-wallpaper": {
+   "title": {
+    "en": "Add your own wallpaper",
+    "fr": "Ajouter votre fond d’écran",
+    "de": "Ein eigenes Hintergrundbild hinzufügen",
+    "es": "Añadir su propio fondo de pantalla"
+   }
+  },
+  "quickstart": {
+   "title": {
+    "en": "First steps in 5 minutes",
+    "fr": "Premiers pas en 5 minutes",
+    "de": "Erste Schritte in 5 Minuten",
+    "es": "Primeros pasos en 5 minutos"
+   }
+  },
+  "install": {
+   "title": {
+    "en": "Installing GalleonCore",
+    "fr": "Installer GalleonCore",
+    "de": "GalleonCore installieren",
+    "es": "Instalar GalleonCore"
+   }
+  },
+  "updates": {
+   "title": {
+    "en": "Updates",
+    "fr": "Mises à jour",
+    "de": "Updates",
+    "es": "Actualizaciones"
+   }
+  },
+  "overview": {
+   "title": {
+    "en": "What is GalleonCore?",
+    "fr": "Découvrir GalleonCore",
+    "de": "Was ist GalleonCore?",
+    "es": "¿Qué es GalleonCore?"
    }
   }
  }
