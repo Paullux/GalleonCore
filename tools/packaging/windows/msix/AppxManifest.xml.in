@@ -39,6 +39,11 @@ reserves for the application, and Microsoft signs the package.
         <desktop:Extension Category="windows.startupTask" Executable="bin\galleond.exe" EntryPoint="Windows.FullTrustApplication">
           <desktop:StartupTask TaskId="GalleonCoreDaemon" Enabled="false" DisplayName="GalleonCore daemon (galleond)" />
         </desktop:Extension>
+        <!-- The second task starts Bosun itself, which then shows only its icon in the notification area (it sees that Windows started it: bosun/StartupActivation.cpp).
+             One button of Bosun turns both tasks on and off together. -->
+        <desktop:Extension Category="windows.startupTask" Executable="bin\galleon-bosun.exe" EntryPoint="Windows.FullTrustApplication">
+          <desktop:StartupTask TaskId="GalleonCoreBosun" Enabled="false" DisplayName="Galleon Bosun (settings, in the notification area)" />
+        </desktop:Extension>
         <uap3:Extension Category="windows.fileTypeAssociation">
           <uap3:FileTypeAssociation Name="galleoncorekeysfx" Parameters="&quot;%1&quot;">
             <uap:DisplayName>GalleonCore keyboard effect</uap:DisplayName>

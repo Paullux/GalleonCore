@@ -41,15 +41,16 @@ class Manifest(unittest.TestCase):
 
     def test_the_daemon_starts_at_sign_in_only_if_the_person_turns_it_on(self):
         tasks = TREE.findall(".//desktop:StartupTask", NS)
-        self.assertEqual([t.get("TaskId") for t in tasks], ["GalleonCoreDaemon"])
-        self.assertEqual(tasks[0].get("Enabled"), "false")
+        self.assertEqual([t.get("TaskId") for t in tasks], ["GalleonCoreDaemon", "GalleonCoreBosun"])
+        self.assertEqual([t.get("Enabled") for t in tasks], ["false", "false"])
 
     def test_the_startup_task_is_declared_in_the_application_of_the_process_that_asks_for_it_and_starts_the_daemon(self):
         # Bosun calls StartupTask.GetAsync (bosun/StartupBackend.cpp); declared under another application the call failed with 0x80070057.
         owner = [a for a in TREE.findall(".//m:Application", NS) if a.findall(".//desktop:StartupTask", NS)]
         self.assertEqual([a.get("Id") for a in owner], ["Bosun"])
-        extension = owner[0].find(".//desktop:Extension", NS)
-        self.assertEqual(extension.get("Executable"), "bin\\galleond.exe")
+        executables = {e.find("desktop:StartupTask", NS).get("TaskId"): e.get("Executable") for e in owner[0].findall(".//desktop:Extension", NS)}
+        # One task starts the daemon, the other Bosun (which then stays in the notification area): one button of Bosun turns both on and off.
+        self.assertEqual(executables, {"GalleonCoreDaemon": "bin\\galleond.exe", "GalleonCoreBosun": "bin\\galleon-bosun.exe"})
 
     def test_both_file_types_of_the_classic_setup_open_bosun_with_the_file_as_its_argument(self):
         types = {t.text: t.get("ContentType") for t in TREE.findall(".//uap:FileType", NS)}

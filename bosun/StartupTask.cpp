@@ -29,4 +29,9 @@ bool mayRequest(StartupTaskState state, bool enable)
     return state == StartupTaskState::Enabled;
 }
 
+bool shouldFollowWithBosunTask(StartupTaskState daemonAfter, StartupTaskState bosunNow, bool enable)
+{
+    return startsAtSignIn(daemonAfter) == enable && mayRequest(bosunNow, enable);
+}
+
 } // namespace bosun

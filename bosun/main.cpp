@@ -34,6 +34,7 @@
 #include "FilePicker.h"
 #include "PackageIdentity.h"
 #include "GuideLinks.h"
+#include "StartupActivation.h"
 #include "UpdateChecker.h"
 #include "PackageUpdates.h"
 #include <QDesktopServices>
@@ -113,6 +114,9 @@ int main(int argc, char *argv[])
                                  QStringLiteral("[file]"));
     parser.process(app);
 
+    // In the notification area at the start: asked with --minimized (the classic Setup's entry at sign-in), or started by Windows for the startup task of the MSIX package,
+    // which cannot pass an argument.
+    const bool minimizedAtStart = parser.isSet(minimizedOption) || bosun::launchedByStartupTask();
     // A keyboard effect given as a file (a double click): handed to the Bosun that runs, when there is one, so that there is only one window.
     const bool preview = parser.isSet(shotOption) || parser.isSet(pagesOption)
                          || parser.isSet(simulateUpdateOption) || parser.isSet(oldFirmwareOption);
@@ -229,7 +233,7 @@ int main(int argc, char *argv[])
     engine.addImageProvider(QStringLiteral("themeicon"), new galleond::ThemeIconProvider);
     engine.addImageProvider(QStringLiteral("wallpapers"), new bosun::WallpaperThumbnails(&library));
     engine.addImageProvider(QStringLiteral("wallpaperpreview"), new bosun::WallpaperPreview(&library));
-    engine.setInitialProperties({{QStringLiteral("startMinimized"), parser.isSet(minimizedOption) && !parser.isSet(simulateUpdateOption) && !parser.isSet(oldFirmwareOption) && !parser.isSet(shotOption) && bosun::Tray::isAvailable()},
+    engine.setInitialProperties({{QStringLiteral("startMinimized"), minimizedAtStart && !parser.isSet(simulateUpdateOption) && !parser.isSet(oldFirmwareOption) && !parser.isSet(shotOption) && bosun::Tray::isAvailable()},
                                  {QStringLiteral("updates"), QVariant::fromValue(&updates)},
                                  {QStringLiteral("languages"), QVariant::fromValue(&languages)},
                                  {QStringLiteral("guide"), QVariant::fromValue(&guide)},
@@ -379,7 +383,7 @@ int main(int argc, char *argv[])
                 break;
             }
         });
-        if (parser.isSet(minimizedOption) && givenFile.isEmpty())
+        if (minimizedAtStart && givenFile.isEmpty())
             window->hide();
         refresh();
         tray.show();
