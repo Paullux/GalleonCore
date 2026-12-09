@@ -372,6 +372,7 @@ Flickable {
             spacing: 14
             SetupTitle { text: qsTr("Linux · Préparer les FPS") }
             SetupText { text: qsTr("Faites la préparation commune une seule fois, puis suivez uniquement la section de votre lanceur. Galleon détectera ensuite le jeu à partir des mesures MangoHud.") }
+            SetupText { objectName: "launcherRequirement"; text: qsTr("Lancez vos jeux depuis un lanceur comme Steam, Heroic, Lutris, Bottles ou PlayOnLinux. Sous Linux, la détection repose sur les mesures de MangoHud que le lanceur active : un jeu démarré en dehors d’un lanceur préparé n’est pas détecté.") }
             Column {
                 objectName: "commonFpsHelp"
                 width: parent.width; spacing: 8
