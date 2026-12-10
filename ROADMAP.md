@@ -972,7 +972,7 @@ Conséquences sur le plan existant :
 
 ### Recette Linux (9 décembre 2026, résultats du propriétaire ; `docs/LINUX_ACCEPTANCE.md`)
 
-22 lignes : **19 Pass, 1 Fail, 2 Not run** (l'environnement non rempli et la veille longue 1.10). **Fail, ligne requise 1.8** : avec la luminosité du clavier à 0, le clavier s'est rallumé au démarrage de la veille étendue, contre la règle « la partie clavier reste éteinte quand le clavier est noir » (`docs/RELEASE_1_0.md`) ; pas encore d'issue ni de correction. Le journal Linux ne donne que `screensaver on` / `off` : la raison de la fin n'y est enregistrée que sous Windows. Le texte « lancer les jeux depuis un lanceur » demandé par le propriétaire est dans la PR 283. **La porte de sortie de la 1.0 (toute ligne `R` Pass ou reportée en 1.1 par le propriétaire) n'est pas atteinte tant que 1.8 est ouverte.**
+22 lignes : **20 Pass, 0 Fail, 2 Not run** (1.8 était Fail, corrigée et revue par le propriétaire le 10 décembre 2026) (l'environnement non rempli et la veille longue 1.10). **Ligne requise 1.8** : à luminosité 0, le clavier se rallumait au démarrage de la veille étendue, contre la règle « la partie clavier reste éteinte quand le clavier est noir » (`docs/RELEASE_1_0.md`) ; corrigé dans `LightingController::followColours` (PR 285), **vu par le propriétaire** : le clavier reste éteint, et la remise à 100 % se comporte comme prévu. Le journal Linux ne donne que `screensaver on` / `off` : la raison de la fin n'y est enregistrée que sous Windows. Le texte « lancer les jeux depuis un lanceur » demandé par le propriétaire est dans la PR 283. **Seule la ligne 1.10 (veille longue) n'a pas été jouée.**
 
 ### MSIX : Bosun au démarrage de Windows (9 décembre 2026, demande du propriétaire ; vu sur la machine du propriétaire)
 

@@ -23,13 +23,12 @@ notes are translated here. Raw logs are not copied: they hold a user name and fi
 | Section | Rows | Pass | Fail | Blocked | Not run |
 | --- | --- | --- | --- | --- | --- |
 | 0. Environment | 1 | 0 | 0 | 0 | 1 |
-| 1. Screensaver on the keyboard | 11 | 9 | 1 | 0 | 1 |
+| 1. Screensaver on the keyboard | 11 | 10 | 0 | 0 | 1 |
 | 2. Preview of the keyboard in Bosun | 4 | 4 | 0 | 0 | 0 |
 | 3. Same interface as Windows | 6 | 6 | 0 | 0 | 0 |
-| **Total** | **22** | **19** | **1** | **0** | **2** |
+| **Total** | **22** | **20** | **0** | **0** | **2** |
 
-**Open `R` row: 1.8 is `Fail`.** The release gate of [`RELEASE_1_0.md`](RELEASE_1_0.md) (every `R` row `Pass`, or deferred to 1.1
-by the maintainer with the reason) is therefore not met for the Linux recipe until 1.8 is fixed or deferred.
+**Row 1.8 was `Fail` on the first run and is `Pass` after the fix of that PR** (`LightingController::followColours` refuses to follow at brightness 0). The only `R` row not yet `Pass` is 1.10 (long idle, not run).
 
 ## 0. Environment
 
@@ -46,7 +45,7 @@ Not filled in (the tester did not write it). Linux logs come from `journalctl --
 | 1.5 | R | A few seconds before it would start, press a key or move the mouse. | The start is postponed. | Pass | After 50 s of rest the tester pressed a key; the screensaver then started at 1 min 51 s. |
 | 1.6 | R | After it ends. | Module and keyboard are back to normal; no key stays lit. | Pass | Nothing in particular. |
 | 1.7 | R | Turn on "lights off until morning", wait idle. | Neither the module's screensaver nor the green rain starts; the keyboard stays black. | Pass | Nothing in particular. |
-| 1.8 | R | Set the keyboard brightness to 0, wait idle. | The keyboard part of the screensaver does not start. | **Fail** | The keyboard lit up again when the extended screensaver (the "veille étendue") started. To investigate: this is the rule "the keyboard part stays off when the keyboard is black" of `RELEASE_1_0.md`. No issue opened yet. |
+| 1.8 | R | Set the keyboard brightness to 0, wait idle. | The keyboard part of the screensaver does not start. | **Pass** | First run: **Fail**, the keyboard lit up when the extended screensaver (the "veille étendue") started. Fixed in this PR; run again by the owner on 10 December 2026 with the fixed build: the screensaver starts and the keyboard stays off at brightness 0, and putting the brightness back to 100% behaves as expected. |
 | 1.9 | A | Set the dial rings level to 0, wait idle. | The screensaver does not light the rings. | Pass | Nothing in particular. |
 | 1.10 | A | Leave idle for a long time (hours), then wake the computer. | Screens and keyboard come back normally. | Not run | Not tested. |
 | 1.11 | R | After a screensaver, read the log: `journalctl --user -u galleond.service --since "10 min ago"`. | The lines `galleond: screensaver on` then `galleond: screensaver off` are there. (The reason of the end is recorded on Windows only.) | Pass | `screensaver on` then `screensaver off` are in the log, twice, with the title of the video; no reason of the end, which Linux does not record. The row was reworded on 9 December from "a line `screensaver ended: …`", which exists on Windows only. |
