@@ -37,7 +37,7 @@ El Galleon 100 SD es un teclado mecánico de tamaño completo cuyo teclado numé
 
 - **Módulo Stream Deck**: dibujar en las 12 teclas y en la pantalla, leer las teclas y los diales.
 - **Widgets compartidos**: los mismos widgets QML (reloj, monitor del sistema, lo que está sonando…) se renderizan en la pantalla del teclado *y* se muestran como widgets de KDE Plasma en el escritorio.
-- **Iluminación RGB**: los anillos de los diales los controla `galleond` mismo, con el código propio de GalleonCore; la iluminación por tecla del teclado es experimental (véase Estado).
+- **Iluminación RGB**: los anillos de los diales los controla `galleond` mismo, con el código propio de GalleonCore; el teclado tiene iluminación en directo, efectos y brillo de teclas desde la 1.0.0, desactivados por defecto (véase Estado).
 - **Complemento de OpenRGB (conservado como documentación)**: el código aparte de `openrgb-plugin/` ya no es la forma en que GalleonCore ilumina los anillos; véase su README. No está empaquetado y no debe ejecutarse junto con `galleond` sobre los mismos anillos.
 - **Vista previa de escritorio para Windows**, con el mismo núcleo y backends nativos de multimedia, audio y teclado; la validación en hardware sigue pendiente.
 
@@ -53,7 +53,7 @@ Una pantalla de juego automática muestra ahora la ilustración local del juego,
 | Daemon + interfaz D-Bus | Selector de fondos (`galleond --preview`) y `org.galleoncore.Deck` (`SetWallpaper`, `ClearWallpaper`, `Wallpapers`) |
 | Páginas de teclas (JSON) y reproductor de música (MPRIS) | Implementado, pruebas en verde; **teclas, diales, la pantalla «reproduciendo ahora» (carátula real, título, artista, línea de tiempo) y una tecla de aplicación con su icono confirmados en el módulo** (la recarga en caliente, la doble pulsación, las miniaturas de vídeo y la ventana de aplicaciones aún no se han comunicado) |
 | Widgets de KDE Plasma | Esqueleto |
-| Iluminación RGB | **Experimental.** Se ha documentado una secuencia Corsair V2/Bragi no persistente de RGB por tecla en un teclado con Windows 11 (firmware del teclado 2.3.88). GalleonCore aún no incluye un controlador nativo de RGB por tecla; el funcionamiento en Linux y la compatibilidad con otros dispositivos y firmwares siguen sin verificarse. |
+| Iluminación RGB | **Disponible en 1.0.0, desactivada por defecto.** Iluminación en directo, efectos de teclado, brillo de teclas y señales de teclas, controlados por `galleond` con el código propio de GalleonCore a partir de una secuencia Corsair V2/Bragi no persistente; no se escribe nada en la memoria propia del teclado. Comprobado en un teclado con Windows 11 (firmware del teclado 2.3.88) y en el teclado Linux del mantenedor; los demás teclados y firmwares no están verificados. |
 | Complemento de OpenRGB | Aparte y opcional, conservado como documentación: no empaquetado, ni compilado ni probado por la CI. Los anillos de los diales los controla ahora `galleond` |
 | Windows | Vista previa de escritorio; la CI nativa y la validación interactiva se siguen en [WINDOWS.md](docs/WINDOWS.md) |
 
@@ -138,7 +138,7 @@ openrgb-plugin/    Complemento de OpenRGB, conservado como documentación (véas
 
 Al mantener el protocolo libre de E/S, cada formato de bytes se puede probar con pruebas unitarias y fuzzing sin el teclado.
 
-El soporte RGB propio de GalleonCore se escribe aquí con código propio, a partir de la especificación pública HID LampArray y de nuestras propias capturas, no como un fork de OpenRGB: los anillos de los diales los controla hoy `galleond`, la iluminación por tecla es experimental. El complemento de OpenRGB sigue siendo una integración aparte y opcional, conservada como documentación.
+El soporte RGB propio de GalleonCore se escribe aquí con código propio, a partir de la especificación pública HID LampArray y de nuestras propias capturas, no como un fork de OpenRGB: los anillos de los diales los controla hoy `galleond`, la iluminación del teclado se suma desde la 1.0.0. El complemento de OpenRGB sigue siendo una integración aparte y opcional, conservada como documentación.
 
 ## Compilación
 

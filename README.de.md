@@ -37,7 +37,7 @@ Das Galleon 100 SD ist eine mechanische Tastatur in voller Größe, deren Ziffer
 
 - **Stream-Deck-Modul**: auf den 12 Tasten und dem Bildschirm zeichnen, Tasten und Drehregler lesen.
 - **Gemeinsame Widgets**: dieselben QML-Widgets (Uhr, Systemmonitor, aktuell laufender Titel …) werden auf dem Tastaturbildschirm gerendert *und* als KDE-Plasma-Widgets auf dem Desktop angezeigt.
-- **RGB-Beleuchtung**: Die Ringe der Drehregler steuert `galleond` selbst, mit dem eigenen Code von GalleonCore; die Beleuchtung pro Taste der Tastatur ist experimentell (siehe Status).
+- **RGB-Beleuchtung**: Die Ringe der Drehregler steuert `galleond` selbst, mit dem eigenen Code von GalleonCore; die Tastatur hat seit 1.0.0 Live-Beleuchtung, Effekte und Tastenglühen, standardmäßig aus (siehe Status).
 - **OpenRGB-Plugin (zu Dokumentationszwecken behalten)**: Der separate Code in `openrgb-plugin/` ist nicht mehr der Weg, wie GalleonCore die Ringe beleuchtet; siehe dessen README. Er ist nicht paketiert und darf nicht zusammen mit `galleond` auf denselben Ringen laufen.
 - **Windows-Desktop-Vorschau** auf demselben Kern, mit nativen Medien-, Audio- und Tastatur-Backends; die Hardwarevalidierung steht noch aus.
 
@@ -53,7 +53,7 @@ Ein automatischer Spielbildschirm zeigt jetzt lokale Spielgrafiken, FPS und CPU/
 | Daemon + D-Bus-Schnittstelle | Hintergrundauswahl (`galleond --preview`) und `org.galleoncore.Deck` (`SetWallpaper`, `ClearWallpaper`, `Wallpapers`) |
 | Tastenseiten (JSON) und Musikplayer (MPRIS) | Implementiert, Tests grün; **Tasten, Drehregler, der Bildschirm „Läuft gerade“ (echtes Cover, Titel, Interpret, Zeitleiste) und eine Anwendungstaste mit ihrem Symbol auf dem Modul bestätigt** (Hot-Reload, Doppeldruck, Video-Vorschaubilder und das Anwendungsfenster sind noch nicht zurückgemeldet) |
 | KDE-Plasma-Widgets | Grundgerüst |
-| RGB-Beleuchtung | **Experimentell.** Eine nicht persistente Corsair-V2/Bragi-Sequenz für RGB pro Taste ist für eine Tastatur unter Windows 11 dokumentiert (Tastatur-Firmware 2.3.88). GalleonCore enthält noch keinen nativen Treiber für RGB pro Taste; Linux-Unterstützung und weitere Geräte- und Firmwarevarianten sind noch nicht bestätigt. |
+| RGB-Beleuchtung | **In 1.0.0 verfügbar, standardmäßig aus.** Live-Beleuchtung, Tastatureffekte, Tastenglühen und Tastensignale, von `galleond` mit dem eigenen Code von GalleonCore über eine nicht persistente Corsair-V2/Bragi-Sequenz gesteuert; nichts wird in den eigenen Speicher der Tastatur geschrieben. Geprüft auf einer Tastatur unter Windows 11 (Tastatur-Firmware 2.3.88) und auf der Linux-Tastatur des Maintainers; andere Tastaturen und Firmwares sind nicht geprüft. |
 | OpenRGB-Plugin | Separat und optional, zu Dokumentationszwecken behalten: nicht paketiert, von der CI weder gebaut noch getestet. Die Drehregler-Ringe steuert jetzt `galleond` |
 | Windows | Desktop-Vorschau; native CI und interaktive Validierung werden in [WINDOWS.md](docs/WINDOWS.md) verfolgt |
 
@@ -138,7 +138,7 @@ openrgb-plugin/    OpenRGB-Plugin, zu Dokumentationszwecken behalten (siehe dess
 
 Weil das Protokoll frei von E/A ist, lässt sich jedes Byteformat ohne die Tastatur per Unit-Test prüfen und fuzzen.
 
-Die eigene RGB-Unterstützung von GalleonCore wird hier mit eigenem Code geschrieben, nach der öffentlichen HID-LampArray-Spezifikation und eigenen Aufzeichnungen, nicht als OpenRGB-Fork: Die Drehregler-Ringe steuert heute `galleond`, die Beleuchtung pro Taste ist experimentell. Das OpenRGB-Plugin bleibt eine separate, optionale Integration, zu Dokumentationszwecken behalten.
+Die eigene RGB-Unterstützung von GalleonCore wird hier mit eigenem Code geschrieben, nach der öffentlichen HID-LampArray-Spezifikation und eigenen Aufzeichnungen, nicht als OpenRGB-Fork: Die Drehregler-Ringe steuert heute `galleond`, die Tastaturbeleuchtung folgt seit 1.0.0. Das OpenRGB-Plugin bleibt eine separate, optionale Integration, zu Dokumentationszwecken behalten.
 
 ## Bauen
 

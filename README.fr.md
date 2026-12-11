@@ -37,7 +37,7 @@ Le Galleon 100 SD est un clavier mécanique full-size dont le pavé numérique e
 
 - **Module Stream Deck** : afficher sur les 12 touches et l'écran, lire les touches et les molettes.
 - **Widgets partagés** : les mêmes widgets QML (horloge, moniteur système, lecture en cours…) rendus sur l'écran du clavier *et* affichés en widgets KDE Plasma sur le bureau.
-- **Éclairage RVB** : les anneaux des molettes sont pilotés par `galleond` lui-même, avec le code propre de GalleonCore ; l'éclairage par touche du clavier est expérimental (voir État).
+- **Éclairage RVB** : les anneaux des molettes sont pilotés par `galleond` lui-même, avec le code propre de GalleonCore ; le clavier a l'éclairage en direct, les effets et la lueur des touches depuis la 1.0.0, désactivés par défaut (voir État).
 - **Plugin OpenRGB (conservé à titre documentaire)** : le code séparé de `openrgb-plugin/` n'est plus la façon dont GalleonCore éclaire les anneaux ; voir son README. Il n'est pas empaqueté et ne doit pas tourner en même temps que `galleond` sur les mêmes anneaux.
 - **Préversion Windows**, avec le même cœur et des backends natifs pour les médias, le son et le clavier ; validation matérielle encore attendue.
 
@@ -53,7 +53,7 @@ Un mode Jeu automatique affiche une image locale du jeu, les FPS et les tempéra
 | Démon + interface D-Bus | Choix du fond (`galleond --preview`) et `org.galleoncore.Deck` (`SetWallpaper`, `ClearWallpaper`, `Wallpapers`) |
 | Pages de boutons (JSON) et lecteur de musique (MPRIS) | Implémentés, tests verts ; **touches, molettes, écran « en cours de lecture » (vraie pochette, titre, artiste, durée) et une touche d'application avec son icône confirmés sur le module** (rechargement à chaud, double appui, images de vidéos et fenêtre des applications : pas encore rapportés) |
 | Widgets KDE Plasma | Squelette |
-| Éclairage RVB | **Expérimental.** Une séquence Corsair V2/Bragi non persistante par touche est documentée sur un clavier sous Windows 11 (firmware clavier 2.3.88). GalleonCore ne fournit pas encore de pilote RVB natif par touche ; le fonctionnement Linux et la compatibilité plus large restent à vérifier. |
+| Éclairage RVB | **Disponible en 1.0.0, désactivé par défaut.** Éclairage en direct, effets de clavier, lueur des touches et signaux de touches, pilotés par `galleond` avec le code propre de GalleonCore à partir d'une séquence Corsair V2/Bragi non persistante ; rien n'est écrit dans la mémoire propre du clavier. Vérifié sur un clavier sous Windows 11 (firmware clavier 2.3.88) et sur le clavier Linux du mainteneur ; les autres claviers et firmwares ne sont pas vérifiés. |
 | Plugin OpenRGB | Séparé et facultatif, conservé à titre documentaire : non empaqueté, ni compilé ni testé par la CI. Les anneaux des molettes sont désormais pilotés par `galleond` |
 | Windows | Préversion desktop ; CI native et essais interactifs suivis dans [WINDOWS.md](docs/WINDOWS.md) |
 
@@ -143,7 +143,7 @@ openrgb-plugin/    Plugin OpenRGB, conservé à titre documentaire (voir son REA
 
 Garder le protocole sans entrées/sorties permet de tester unitairement et de fuzzer chaque format de trame sans le clavier.
 
-Le support RVB propre à GalleonCore est écrit ici avec notre propre code, d'après la spécification publique HID LampArray et nos propres captures, et non dans un fork d'OpenRGB : les anneaux des molettes sont pilotés par `galleond` aujourd'hui, l'éclairage par touche est expérimental. Le plugin OpenRGB reste une intégration séparée et facultative, conservée à titre documentaire.
+Le support RVB propre à GalleonCore est écrit ici avec notre propre code, d'après la spécification publique HID LampArray et nos propres captures, et non dans un fork d'OpenRGB : les anneaux des molettes sont pilotés par `galleond` aujourd'hui, l'éclairage du clavier suit depuis la 1.0.0. Le plugin OpenRGB reste une intégration séparée et facultative, conservée à titre documentaire.
 
 ## Compilation
 

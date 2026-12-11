@@ -37,7 +37,7 @@ The Galleon 100 SD is a full-size mechanical keyboard whose numpad is replaced b
 
 - **Stream Deck module**: draw on the 12 keys and the screen, read keys and dials.
 - **Shared widgets**: the same QML widgets (clock, system monitor, now playing…) rendered on the keyboard screen *and* shown as KDE Plasma widgets on the desktop.
-- **RGB lighting**: the dial rings are driven by `galleond` itself, with GalleonCore's own code; per-key keyboard lighting is experimental (see Status).
+- **RGB lighting**: the dial rings are driven by `galleond` itself, with GalleonCore's own code; the keyboard has live lighting, effects and key glow since 1.0.0, off by default (see Status).
 - **OpenRGB plugin (kept for documentation)**: the separate code in `openrgb-plugin/` is no longer how GalleonCore lights the rings; see its README. It is not packaged, and must not run together with `galleond` on the same rings.
 - **Windows desktop preview**, sharing the same core, with native media, audio and keyboard backends; hardware validation remains pending.
 
@@ -53,7 +53,7 @@ An automatic game screen now shows local game artwork, FPS and CPU/GPU temperatu
 | Daemon + D-Bus interface | Wallpaper picker (`galleond --preview`) and `org.galleoncore.Deck` (`SetWallpaper`, `ClearWallpaper`, `Wallpapers`) |
 | Button pages (JSON) and music player (MPRIS) | Implemented, tests green; **keys, dials, the now-playing screen (real cover, title, artist, timeline) and an application key with its icon confirmed on the module** (hot reload, double press, video thumbnails and the apps window not reported yet) |
 | KDE Plasma widgets | Skeleton |
-| RGB lighting | **Experimental.** A non-persistent per-key Corsair V2/Bragi sequence is documented for one Windows 11 keyboard (keyboard firmware 2.3.88). GalleonCore does not yet include a native per-key RGB driver; Linux support and wider compatibility remain unverified. |
+| RGB lighting | **Available in 1.0.0, off by default.** Live lighting, keyboard effects, key glow and key signals, driven by `galleond` with GalleonCore's own code from a non-persistent Corsair V2/Bragi sequence; nothing is written to the keyboard's own memory. Checked on one Windows 11 keyboard (keyboard firmware 2.3.88) and on the maintainer's Linux keyboard; other keyboards and firmwares are not verified. |
 | OpenRGB plugin | Separate and optional, kept for documentation: not packaged, not built or tested by the CI. The dial rings are now driven by `galleond` |
 | Windows | Desktop preview; native CI and interactive validation tracked in [WINDOWS.md](docs/WINDOWS.md) |
 
@@ -137,7 +137,7 @@ openrgb-plugin/    OpenRGB plugin, kept for documentation (see its README)
 
 Keeping the protocol free of I/O means every byte format can be unit-tested and fuzzed without the keyboard.
 
-GalleonCore's own RGB support is written here with our own code, from the public HID LampArray specification and our own captures, not as an OpenRGB fork: the dial rings are driven by `galleond` today, the per-key lighting is experimental. The OpenRGB plugin stays a separate, optional integration kept for documentation.
+GalleonCore's own RGB support is written here with our own code, from the public HID LampArray specification and our own captures, not as an OpenRGB fork: the dial rings are driven by `galleond` today, the keyboard lighting follows since 1.0.0. The OpenRGB plugin stays a separate, optional integration kept for documentation.
 
 ## Building
 
