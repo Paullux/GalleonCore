@@ -23,11 +23,11 @@ Bosun inclut le français, l’anglais, l’allemand et l’espagnol. Le menu gl
 
 Pour suivre l'état d'avancement du projet, consultez [ROADMAP.md](ROADMAP.md).
 
-**La plateforme ouverte pour le Corsair Galleon 100 SD sous Linux.**
+**La plateforme ouverte pour le Corsair Galleon 100 SD sous Linux et Windows.**
 
-Le Galleon 100 SD est un clavier mécanique full-size dont le pavé numérique est remplacé par un module Elgato Stream Deck : 12 touches LCD, un écran et deux molettes. Corsair et Elgato ne supportent la partie Stream Deck que sous Windows et macOS. GalleonCore vise à rendre chaque partie du clavier utilisable sous Linux, et à l'intégrer au bureau.
+Le Galleon 100 SD est un clavier mécanique full-size dont le pavé numérique est remplacé par un module Elgato Stream Deck : 12 touches LCD, un écran et deux molettes. Corsair et Elgato ne supportent la partie Stream Deck que sous Windows et macOS. GalleonCore vise à rendre chaque partie du clavier utilisable sous Linux et sous Windows, et à l'intégrer au bureau.
 
-> **En développement actif.** Les touches, l’écran et les molettes du Stream Deck fonctionnent sous Linux. Galleon Bosun permet de configurer le module. Les widgets Plasma restent prévus. Une version Windows avec Setup NSIS aux couleurs de Bosun et archive ZIP est disponible pour les essais interactifs ([détails](docs/WINDOWS.md)) ; consulte la [feuille de route](ROADMAP.md) pour les validations détaillées.
+> **En développement actif.** Les touches, l’écran et les molettes du Stream Deck fonctionnent sous Linux et sous Windows. Galleon Bosun permet de configurer le module. Les widgets Plasma restent prévus. Sous Windows, un Setup NSIS aux couleurs de Bosun et une archive ZIP accompagnent chaque version ([détails](docs/WINDOWS.md)) ; les résultats Windows viennent d’une seule machine. Consulte la [feuille de route](ROADMAP.md) pour les validations détaillées.
 
 > GalleonCore n'est affilié ni à Corsair ni à Elgato.
 
@@ -39,7 +39,7 @@ Le Galleon 100 SD est un clavier mécanique full-size dont le pavé numérique e
 - **Widgets partagés** : les mêmes widgets QML (horloge, moniteur système, lecture en cours…) rendus sur l'écran du clavier *et* affichés en widgets KDE Plasma sur le bureau.
 - **Éclairage RVB** : les anneaux des molettes sont pilotés par `galleond` lui-même, avec le code propre de GalleonCore ; le clavier a l'éclairage en direct, les effets et la lueur des touches depuis la 1.0.0, désactivés par défaut (voir État).
 - **Plugin OpenRGB (conservé à titre documentaire)** : le code séparé de `openrgb-plugin/` n'est plus la façon dont GalleonCore éclaire les anneaux ; voir son README. Il n'est pas empaqueté et ne doit pas tourner en même temps que `galleond` sur les mêmes anneaux.
-- **Préversion Windows**, avec le même cœur et des backends natifs pour les médias, le son et le clavier ; validation matérielle encore attendue.
+- **Windows**, avec le même cœur et des backends natifs pour les médias, le son et le clavier ; la recette d’acceptation a été passée sur la machine du mainteneur, les autres machines ne sont pas vérifiées.
 
 Les widgets de l’accueil se règlent dans l’onglet **Widgets** de Bosun (position, taille et visibilité), puis sont enregistrés avec **Appliquer**. Cette première version comprend météo, CPU/RAM, température CPU Linux, détection des téléchargements partiels et FPS du jeu via CSV MangoHud sous Linux et service/API PresentMon sous Windows, avec taille de police réglable ; voir [les plateformes prises en charge et les limites actuelles](docs/HOME_WIDGETS.md).
 Un mode Jeu automatique affiche une image locale du jeu, les FPS et les températures CPU/GPU pendant une capture active ; il empêche la veille du clavier jusqu’à la fin de cette capture.
@@ -55,7 +55,7 @@ Un mode Jeu automatique affiche une image locale du jeu, les FPS et les tempéra
 | Widgets KDE Plasma | Squelette |
 | Éclairage RVB | **Disponible en 1.0.0, désactivé par défaut.** Éclairage en direct, effets de clavier, lueur des touches et signaux de touches, pilotés par `galleond` avec le code propre de GalleonCore à partir d'une séquence Corsair V2/Bragi non persistante ; rien n'est écrit dans la mémoire propre du clavier. Vérifié sur un clavier sous Windows 11 (firmware clavier 2.3.88) et sur le clavier Linux du mainteneur ; les autres claviers et firmwares ne sont pas vérifiés. |
 | Plugin OpenRGB | Séparé et facultatif, conservé à titre documentaire : non empaqueté, ni compilé ni testé par la CI. Les anneaux des molettes sont désormais pilotés par `galleond` |
-| Windows | Préversion desktop ; CI native et essais interactifs suivis dans [WINDOWS.md](docs/WINDOWS.md) |
+| Windows | Setup et ZIP dans chaque version ; la recette d’acceptation a été passée sur une machine ; CI native et essais interactifs suivis dans [WINDOWS.md](docs/WINDOWS.md) |
 
 ### Captures de Galleon Bosun
 

@@ -23,11 +23,11 @@ Bosun enthält Englisch, Französisch, Deutsch und Spanisch. Über das Globus-Me
 
 Den Entwicklungsstand des Projekts findest du in [ROADMAP.md](ROADMAP.md) (auf Französisch).
 
-**Die offene Plattform für das Corsair Galleon 100 SD unter Linux.**
+**Die offene Plattform für das Corsair Galleon 100 SD unter Linux und Windows.**
 
-Das Galleon 100 SD ist eine mechanische Tastatur in voller Größe, deren Ziffernblock durch ein Elgato-Stream-Deck-Modul ersetzt ist: 12 LCD-Tasten, ein Bildschirm und zwei Drehregler. Corsair und Elgato unterstützen das Stream-Deck-Modul nur unter Windows und macOS. GalleonCore will jeden Teil der Tastatur unter Linux nutzbar machen und in den Desktop integrieren.
+Das Galleon 100 SD ist eine mechanische Tastatur in voller Größe, deren Ziffernblock durch ein Elgato-Stream-Deck-Modul ersetzt ist: 12 LCD-Tasten, ein Bildschirm und zwei Drehregler. Corsair und Elgato unterstützen das Stream-Deck-Modul nur unter Windows und macOS. GalleonCore will jeden Teil der Tastatur unter Linux und unter Windows nutzbar machen und in den Desktop integrieren.
 
-> **Aktive Entwicklung.** Die Tasten, der Bildschirm und die Drehregler des Stream Decks funktionieren unter Linux, Galleon Bosun dient zur Konfiguration des Moduls. Plasma-Widgets sind weiterhin geplant. Ein Windows-Desktop-Build mit NSIS-Setup im Bosun-Design und portablem ZIP steht für interaktive Tests bereit ([Details](docs/WINDOWS.md)); den ausführlichen Validierungsstand zeigt die [Roadmap](ROADMAP.md).
+> **Aktive Entwicklung.** Die Tasten, der Bildschirm und die Drehregler des Stream Decks funktionieren unter Linux und unter Windows, Galleon Bosun dient zur Konfiguration des Moduls. Plasma-Widgets sind weiterhin geplant. Unter Windows gehören ein NSIS-Setup im Bosun-Design und ein portables ZIP zu jeder Version ([Details](docs/WINDOWS.md)); die Windows-Ergebnisse stammen von einem einzigen Rechner. Den ausführlichen Validierungsstand zeigt die [Roadmap](ROADMAP.md).
 
 > GalleonCore steht in keiner Verbindung zu Corsair oder Elgato.
 
@@ -39,7 +39,7 @@ Das Galleon 100 SD ist eine mechanische Tastatur in voller Größe, deren Ziffer
 - **Gemeinsame Widgets**: dieselben QML-Widgets (Uhr, Systemmonitor, aktuell laufender Titel …) werden auf dem Tastaturbildschirm gerendert *und* als KDE-Plasma-Widgets auf dem Desktop angezeigt.
 - **RGB-Beleuchtung**: Die Ringe der Drehregler steuert `galleond` selbst, mit dem eigenen Code von GalleonCore; die Tastatur hat seit 1.0.0 Live-Beleuchtung, Effekte und Tastenglühen, standardmäßig aus (siehe Status).
 - **OpenRGB-Plugin (zu Dokumentationszwecken behalten)**: Der separate Code in `openrgb-plugin/` ist nicht mehr der Weg, wie GalleonCore die Ringe beleuchtet; siehe dessen README. Er ist nicht paketiert und darf nicht zusammen mit `galleond` auf denselben Ringen laufen.
-- **Windows-Desktop-Vorschau** auf demselben Kern, mit nativen Medien-, Audio- und Tastatur-Backends; die Hardwarevalidierung steht noch aus.
+- **Windows** auf demselben Kern, mit nativen Medien-, Audio- und Tastatur-Backends; die Abnahme-Checkliste wurde auf dem Rechner des Maintainers bestanden, andere Rechner sind nicht geprüft.
 
 Startbildschirm-Widgets lassen sich im Tab **Widgets** von Bosun bearbeiten (Position, Größe und Sichtbarkeit) und mit **Anwenden** speichern. Die erste Ausbaustufe umfasst Wetter, CPU/RAM, die CPU-Temperatur unter Linux, die Erkennung unvollständiger Downloads und Spiel-FPS über die MangoHud-CSV unter Linux bzw. den PresentMon-Dienst/die API unter Windows, mit einstellbarer Textgröße; siehe [unterstützte Plattformen und aktuelle Grenzen](docs/HOME_WIDGETS.md).
 Ein automatischer Spielbildschirm zeigt jetzt lokale Spielgrafiken, FPS und CPU/GPU-Temperaturen, solange die Erfassung läuft, und verhindert, dass der Bildschirmschoner der Tastatur während der Erfassung startet.
@@ -55,7 +55,7 @@ Ein automatischer Spielbildschirm zeigt jetzt lokale Spielgrafiken, FPS und CPU/
 | KDE-Plasma-Widgets | Grundgerüst |
 | RGB-Beleuchtung | **In 1.0.0 verfügbar, standardmäßig aus.** Live-Beleuchtung, Tastatureffekte, Tastenglühen und Tastensignale, von `galleond` mit dem eigenen Code von GalleonCore über eine nicht persistente Corsair-V2/Bragi-Sequenz gesteuert; nichts wird in den eigenen Speicher der Tastatur geschrieben. Geprüft auf einer Tastatur unter Windows 11 (Tastatur-Firmware 2.3.88) und auf der Linux-Tastatur des Maintainers; andere Tastaturen und Firmwares sind nicht geprüft. |
 | OpenRGB-Plugin | Separat und optional, zu Dokumentationszwecken behalten: nicht paketiert, von der CI weder gebaut noch getestet. Die Drehregler-Ringe steuert jetzt `galleond` |
-| Windows | Desktop-Vorschau; native CI und interaktive Validierung werden in [WINDOWS.md](docs/WINDOWS.md) verfolgt |
+| Windows | Setup und ZIP in jeder Version; die Abnahme-Checkliste wurde auf einem Rechner bestanden; native CI und interaktive Validierung werden in [WINDOWS.md](docs/WINDOWS.md) verfolgt |
 
 ### Screenshots von Galleon Bosun
 
