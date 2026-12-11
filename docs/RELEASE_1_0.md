@@ -9,6 +9,8 @@ What has to be true before `v1.0.0` is tagged. The decisions are the maintainer'
 written as it is, and **nothing is marked "seen on the device" without the maintainer's report**. This file is the
 checklist; [`ROADMAP.md`](../ROADMAP.md) (French) keeps the history and the design notes.
 
+**State on 11 December 2026: every item of section 1 is developed and tested.** What is left before the tag is in section 5.
+
 The 1.0.0 meaning (14 November 2026): full control of the Stream Deck module (declared done) **and** full control of
 the RGB keyboard.
 
@@ -72,7 +74,11 @@ The numbers come from the table on the date above; if they differ from the table
 
 ## 5. Order of work
 
-1. Tidy the evidence: the maintainer runs the Windows rows above in the order of the file, the results are recorded
-   with their own pull requests.
-2. The three items of section 1, one pull request each, in the order the maintainer gives.
-3. Release candidate: full validation, rows re-checked on the exact build, then the tag.
+1. **Tidy the evidence: done.** The Windows rows (section 3) and the Linux recipe ([`LINUX_ACCEPTANCE.md`](LINUX_ACCEPTANCE.md): 21 `Pass`, 0 `Fail`, 1
+   not run, every `R` row `Pass`) were run by the maintainer and recorded with their own pull requests.
+2. **The three items of section 1: done**, one pull request each (and the fix of Linux row 1.8).
+3. **Release candidate:** a full validation of the exact tree of the release commit with all CI checks green (`tools/check.py full`),
+   then the tag `v1.0.0` (the tag must equal the version of `CMakeLists.txt`). Left to the maintainer on the day of the tag: the
+   publication settings of the Linux packages (`ENABLE_LINUX_PUBLISH` and the PPA/COPR secrets), and the decision on the release notes in German and Spanish
+   (section 4).
+4. **After the tag:** check that the packages and the website show 1.0.0, then the announcements.
