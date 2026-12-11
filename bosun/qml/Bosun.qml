@@ -64,7 +64,7 @@ Window {
     // The one answer of what the keyboard and the module really show (ShownState.h): every drawing and every mode entry reads it, none works it out alone.
     readonly property var shown: backend.shownState(daemon.lightingState, keysFx !== null && keysFx.activeName !== "", backend.themes.length, lastTheme)
     readonly property bool keysShowTheDrawing: shown.keysShowDrawing
-    // Which half of the Keyboard tab is shown: "brightness" (the keyboard's own) or "lighting" (the live lighting, experimental).
+    // Which half of the Keyboard tab is shown: "brightness" (the keyboard's own) or "lighting" (the live lighting).
     property string keyboardView: "brightness"
     // Where the sunrise of the sky comes from now (AppearanceStore::sunSource): "off", "weather", "sky" or "none". Read again when the drawing is.
     property string sunSource: "off"
@@ -886,7 +886,7 @@ Window {
                     color: "white"
                     font.pixelSize: 16
                     font.bold: true
-                    text: qsTr("Corsair keyboard · live lighting (experimental)")
+                    text: qsTr("Corsair keyboard · live lighting")
                 }
                 Text {
                     width: parent.width
@@ -894,7 +894,7 @@ Window {
                     color: "#c9ced6"
                     font.pixelSize: 14
                     text: win.daemon.lightingSupported
-                          ? qsTr("galleond can light the keys itself, one colour for all of them. It is off by default and never writes to the keyboard's memory: when it stops, or is stopped, the keys go back to what the keyboard held. A small watchdog program gives the keys back even if galleond crashes. Switch it on only if you accept that this is experimental.")
+                          ? qsTr("galleond can light the keys itself, one colour for all of them. It is off by default and never writes to the keyboard's memory: when it stops, or is stopped, the keys go back to what the keyboard held. A small watchdog program gives the keys back even if galleond crashes.")
                           : qsTr("The live lighting is not available on this system.")
                 }
                 Pill {
