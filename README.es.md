@@ -23,11 +23,11 @@ Bosun incluye inglés, francés, alemán y español. El menú del globo permite 
 
 Para seguir el estado de desarrollo del proyecto, consulta [ROADMAP.md](ROADMAP.md) (en francés).
 
-**La plataforma abierta para el Corsair Galleon 100 SD en Linux.**
+**La plataforma abierta para el Corsair Galleon 100 SD en Linux y Windows.**
 
-El Galleon 100 SD es un teclado mecánico de tamaño completo cuyo teclado numérico se sustituye por un módulo Elgato Stream Deck: 12 teclas LCD, una pantalla y dos diales. Corsair y Elgato solo ofrecen compatibilidad con el módulo Stream Deck en Windows y macOS. GalleonCore pretende que cada parte del teclado se pueda usar en Linux e integrarla con el escritorio.
+El Galleon 100 SD es un teclado mecánico de tamaño completo cuyo teclado numérico se sustituye por un módulo Elgato Stream Deck: 12 teclas LCD, una pantalla y dos diales. Corsair y Elgato solo ofrecen compatibilidad con el módulo Stream Deck en Windows y macOS. GalleonCore pretende que cada parte del teclado se pueda usar en Linux y en Windows e integrarla con el escritorio.
 
-> **Desarrollo activo.** Las teclas, la pantalla y los diales del Stream Deck funcionan en Linux, y Galleon Bosun sirve para configurar el módulo. Los widgets de Plasma siguen previstos. Hay disponible para pruebas interactivas una compilación de escritorio para Windows, con un instalador NSIS con la imagen de Bosun y un ZIP portátil ([detalles](docs/WINDOWS.md)); consulta la [hoja de ruta](ROADMAP.md) para ver el estado detallado de la validación.
+> **Desarrollo activo.** Las teclas, la pantalla y los diales del Stream Deck funcionan en Linux y en Windows, y Galleon Bosun sirve para configurar el módulo. Los widgets de Plasma siguen previstos. En Windows, un instalador NSIS con la imagen de Bosun y un ZIP portátil acompañan a cada versión ([detalles](docs/WINDOWS.md)); los resultados en Windows vienen de un solo equipo. Consulta la [hoja de ruta](ROADMAP.md) para ver el estado detallado de la validación.
 
 > GalleonCore no está afiliado a Corsair ni a Elgato.
 
@@ -39,7 +39,7 @@ El Galleon 100 SD es un teclado mecánico de tamaño completo cuyo teclado numé
 - **Widgets compartidos**: los mismos widgets QML (reloj, monitor del sistema, lo que está sonando…) se renderizan en la pantalla del teclado *y* se muestran como widgets de KDE Plasma en el escritorio.
 - **Iluminación RGB**: los anillos de los diales los controla `galleond` mismo, con el código propio de GalleonCore; el teclado tiene iluminación en directo, efectos y brillo de teclas desde la 1.0.0, desactivados por defecto (véase Estado).
 - **Complemento de OpenRGB (conservado como documentación)**: el código aparte de `openrgb-plugin/` ya no es la forma en que GalleonCore ilumina los anillos; véase su README. No está empaquetado y no debe ejecutarse junto con `galleond` sobre los mismos anillos.
-- **Vista previa de escritorio para Windows**, con el mismo núcleo y backends nativos de multimedia, audio y teclado; la validación en hardware sigue pendiente.
+- **Windows**, con el mismo núcleo y backends nativos de multimedia, audio y teclado; la lista de pruebas de aceptación se superó en el equipo del mantenedor, los demás equipos no están verificados.
 
 Los widgets de la pantalla de inicio se pueden editar en la pestaña **Widgets** de Bosun (posición, tamaño y visibilidad) y guardar con **Aplicar**. La primera iteración incluye el tiempo, CPU/RAM, la temperatura de la CPU en Linux, la detección de descargas parciales y los FPS del juego mediante el CSV de MangoHud en Linux y el servicio/API de PresentMon en Windows, con tamaño de texto ajustable; consulta las [plataformas compatibles y los límites actuales](docs/HOME_WIDGETS.md).
 Una pantalla de juego automática muestra ahora la ilustración local del juego, los FPS y las temperaturas de CPU/GPU mientras la captura está activa, y mantiene desactivado el salvapantallas del teclado hasta que termina.
@@ -55,7 +55,7 @@ Una pantalla de juego automática muestra ahora la ilustración local del juego,
 | Widgets de KDE Plasma | Esqueleto |
 | Iluminación RGB | **Disponible en 1.0.0, desactivada por defecto.** Iluminación en directo, efectos de teclado, brillo de teclas y señales de teclas, controlados por `galleond` con el código propio de GalleonCore a partir de una secuencia Corsair V2/Bragi no persistente; no se escribe nada en la memoria propia del teclado. Comprobado en un teclado con Windows 11 (firmware del teclado 2.3.88) y en el teclado Linux del mantenedor; los demás teclados y firmwares no están verificados. |
 | Complemento de OpenRGB | Aparte y opcional, conservado como documentación: no empaquetado, ni compilado ni probado por la CI. Los anillos de los diales los controla ahora `galleond` |
-| Windows | Vista previa de escritorio; la CI nativa y la validación interactiva se siguen en [WINDOWS.md](docs/WINDOWS.md) |
+| Windows | Instalador y ZIP en cada versión; las pruebas de aceptación se superaron en un equipo; la CI nativa y la validación interactiva se siguen en [WINDOWS.md](docs/WINDOWS.md) |
 
 ### Capturas de Galleon Bosun
 

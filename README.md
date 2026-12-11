@@ -23,11 +23,11 @@ Bosun includes English, French, German and Spanish. Use the globe menu to follow
 
 To follow the project's development status, see [ROADMAP.md](ROADMAP.md).
 
-**The open platform for the Corsair Galleon 100 SD on Linux.**
+**The open platform for the Corsair Galleon 100 SD on Linux and Windows.**
 
-The Galleon 100 SD is a full-size mechanical keyboard whose numpad is replaced by an Elgato Stream Deck module: 12 LCD keys, a screen and two dials. Corsair and Elgato only support the Stream Deck part on Windows and macOS. GalleonCore aims to make every part of the keyboard usable on Linux, and to integrate it with the desktop.
+The Galleon 100 SD is a full-size mechanical keyboard whose numpad is replaced by an Elgato Stream Deck module: 12 LCD keys, a screen and two dials. Corsair and Elgato only support the Stream Deck part on Windows and macOS. GalleonCore aims to make every part of the keyboard usable on Linux and on Windows, and to integrate it with the desktop.
 
-> **Active development.** The Stream Deck keys, screen and dials work on Linux, with Galleon Bosun for module settings. Plasma widgets remain planned. A Windows desktop build with a Bosun-branded NSIS Setup and portable ZIP is available for interactive testing ([details](docs/WINDOWS.md)); see the [roadmap](ROADMAP.md) for detailed validation status.
+> **Active development.** The Stream Deck keys, screen and dials work on Linux and on Windows, with Galleon Bosun for module settings. Plasma widgets remain planned. On Windows, a Bosun-branded NSIS Setup and a portable ZIP come with each release ([details](docs/WINDOWS.md)); the Windows results come from one machine. See the [roadmap](ROADMAP.md) for detailed validation status.
 
 > GalleonCore is not affiliated with Corsair or Elgato.
 
@@ -39,7 +39,7 @@ The Galleon 100 SD is a full-size mechanical keyboard whose numpad is replaced b
 - **Shared widgets**: the same QML widgets (clock, system monitor, now playing…) rendered on the keyboard screen *and* shown as KDE Plasma widgets on the desktop.
 - **RGB lighting**: the dial rings are driven by `galleond` itself, with GalleonCore's own code; the keyboard has live lighting, effects and key glow since 1.0.0, off by default (see Status).
 - **OpenRGB plugin (kept for documentation)**: the separate code in `openrgb-plugin/` is no longer how GalleonCore lights the rings; see its README. It is not packaged, and must not run together with `galleond` on the same rings.
-- **Windows desktop preview**, sharing the same core, with native media, audio and keyboard backends; hardware validation remains pending.
+- **Windows**, sharing the same core, with native media, audio and keyboard backends; the acceptance recipe passed on the maintainer's machine, other machines are not verified.
 
 Home screen widgets can be edited in Bosun’s **Widgets** tab (position, size and visibility), then saved with **Apply**. The first iteration includes weather, CPU/RAM, Linux CPU temperature, partial-download detection and game FPS via MangoHud CSV on Linux and the PresentMon service/API on Windows, with adjustable text size; see [supported platforms and current limits](docs/HOME_WIDGETS.md).
 An automatic game screen now shows local game artwork, FPS and CPU/GPU temperatures while capture is active, and keeps the keyboard screensaver off until capture ends.
@@ -55,7 +55,7 @@ An automatic game screen now shows local game artwork, FPS and CPU/GPU temperatu
 | KDE Plasma widgets | Skeleton |
 | RGB lighting | **Available in 1.0.0, off by default.** Live lighting, keyboard effects, key glow and key signals, driven by `galleond` with GalleonCore's own code from a non-persistent Corsair V2/Bragi sequence; nothing is written to the keyboard's own memory. Checked on one Windows 11 keyboard (keyboard firmware 2.3.88) and on the maintainer's Linux keyboard; other keyboards and firmwares are not verified. |
 | OpenRGB plugin | Separate and optional, kept for documentation: not packaged, not built or tested by the CI. The dial rings are now driven by `galleond` |
-| Windows | Desktop preview; native CI and interactive validation tracked in [WINDOWS.md](docs/WINDOWS.md) |
+| Windows | Setup and ZIP in each release; the acceptance recipe passed on one machine; native CI and interactive validation tracked in [WINDOWS.md](docs/WINDOWS.md) |
 
 ### Galleon Bosun screenshots
 
