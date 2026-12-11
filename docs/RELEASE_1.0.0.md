@@ -32,6 +32,8 @@ updates. Existing profiles and personal settings are not overwritten. The suppor
 - **The Windows Setup is not signed** (the signing request was declined): SmartScreen warns on first launch.
 - Windows results come from **one machine** and one keyboard firmware; Linux results from the maintainer's hardware. Other keyboards,
   firmwares and setups may differ.
+- The screensaver on the keyboard may end without any action of the person (seen on Linux with a sensitive mouse, under study: the system's idle time is
+  reset without a known cause). The keyboard comes back as expected.
 - Plasma widgets remain planned. The OpenRGB plugin is kept for documentation only.
 - German and Spanish wording was prepared with AI assistance (Spanish was reviewed by a native speaker for issue 181); further review is
   welcome.
