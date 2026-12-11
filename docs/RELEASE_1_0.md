@@ -16,10 +16,10 @@ the RGB keyboard.
 
 | Item | State | Needs the keyboard? |
 | --- | --- | --- |
-| Keyboard effects engine (`*.keys-fx`), then the gaming mode | **Started** (3 December 2026: design in [`KEYS_FX.md`](KEYS_FX.md) and the pure logic of the keys of a game; nothing is wired yet) | yes |
-| Module screensaver synchronised on the keyboard (one box, off by default) | **Not started** | yes |
-| Faithful keyboard preview in Bosun (same rendering as the real keyboard) | **Not started** (the animated preview exists and is not faithful) | yes |
-| Live lighting, brightness and 24 h curve, lights off until morning, rings colours, key signals, keys glow under your fingers | Done in code and tests; device and Windows results are the rows of section 3 | already tried on the keyboard |
+| Keyboard effects engine (`*.keys-fx`), then the gaming mode | **Done** (code, tests, guide). Linux recipe rows 2.3 and 3.3 are `Pass` (9 December 2026); the Windows rows are in section 3 | yes |
+| Module screensaver synchronised on the keyboard (one box, off by default) | **Done** (code, tests). Linux recipe rows 1.1 to 1.11 are `Pass` (row 1.8 after its fix of 10 December 2026); Windows: a night run of 10 December 2026 showed no end of the screensaver and no HID error for 1 h 35 | yes |
+| Faithful keyboard preview in Bosun (same rendering as the real keyboard) | **Done** (code, tests). Linux recipe section 2 (4 rows) is `Pass` | yes |
+| Live lighting, brightness and 24 h curve, lights off until morning, rings colours, key signals, keys glow under your fingers | Done in code and tests; device and Windows results are the rows of section 3. In the 1.0.0 the wording "experimental" is dropped | already tried on the keyboard |
 
 **Rule for the synchronised screensaver (27 November 2026, corrected 28 November):** it never starts when everything is
 black. Today that is "lights off until morning", which already keeps the module's screensaver (and the green rain) from
@@ -58,7 +58,10 @@ The numbers come from the table on the date above; if they differ from the table
 - **Website:** remove the "under construction" marks of the lighting section the day 1.0.0 is published (the elements
   with `data-under-construction`, in four languages), and re-read its "experimental, off by default" wording.
   `tools/test_site_under_construction.py` fails from version 1.0.0 until it is done.
+  **Done on 11 December 2026:** the marks are gone and the "experimental" wording is dropped from the site, Bosun and the READMEs.
 - **Version and notes:** version in `CMakeLists.txt`, changelogs (DEB, RPM), release notes in the four languages.
+  **State on 11 December 2026:** version 1.0.0, DEB and RPM changelogs done; the release notes (`RELEASE_1.0.0.md`) are in English with a
+  French summary only, the German and Spanish versions are not written (decision of the maintainer: write them or release without).
 - **Windows Setup stays unsigned** (SignPath declined on 26 November 2026): the release notes keep saying that
   SmartScreen warns on first launch. Not a blocker.
 - **Translations:** German and Spanish are released as "prepared with AI assistance, native review welcome" if nobody
