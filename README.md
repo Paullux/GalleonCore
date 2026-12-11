@@ -10,6 +10,7 @@ Bosun includes English, French, German and Spanish. Use the globe menu to follow
 [![Windows desktop](https://github.com/Paullux/GalleonCore/actions/workflows/windows-core.yml/badge.svg?branch=main&event=push)](https://github.com/Paullux/GalleonCore/actions/workflows/windows-core.yml)
 [![Release](https://img.shields.io/github/v/release/Paullux/GalleonCore)](https://github.com/Paullux/GalleonCore/releases)
 [![GitHub downloads (latest release)](https://img.shields.io/github/downloads/Paullux/GalleonCore/latest/total?label=GitHub%20downloads%20%28latest%29)](https://github.com/Paullux/GalleonCore/releases)
+[![GitHub downloads (all releases)](https://img.shields.io/github/downloads/Paullux/GalleonCore/total?label=GitHub%20downloads%20%28all%20releases%29)](https://github.com/Paullux/GalleonCore/releases)
 [![Ubuntu PPA](https://img.shields.io/badge/Ubuntu-PPA-E95420?logo=ubuntu&logoColor=white)](https://launchpad.net/~paulwoisard/+archive/ubuntu/galleoncore)
 [![Fedora COPR](https://img.shields.io/badge/Fedora-COPR-51A2DA?logo=fedora&logoColor=white)](https://copr.fedorainfracloud.org/coprs/paullux/GalleonCore/)
 [![Arch AUR](https://img.shields.io/badge/Arch-AUR-1793D1?logo=archlinux&logoColor=white)](https://aur.archlinux.org/packages/galleoncore)
