@@ -32,6 +32,8 @@ Das Galleon 100 SD ist eine mechanische Tastatur in voller Größe, deren Ziffer
 
 > GalleonCore steht in keiner Verbindung zu Corsair oder Elgato.
 
+> Der größte Teil des Codes wird mit KI-Coding-Agenten unter Anleitung des Maintainers geschrieben. Die Regeln, die sie befolgen, sind öffentlich, und jede Änderung durchläuft öffentliche automatische Prüfungen: siehe [Wie dieses Projekt entsteht](#wie-dieses-projekt-entsteht).
+
 > **1.0.0:** Live-Tastaturbeleuchtung (Farbe, Regenbogen, Himmel, aus bis zum Morgen), Tastatureffekte und ein Effekt pro Spiel, Tasten, die unter den Fingern aufleuchten, Tastensignale für andere Programme (standardmäßig aus), Profile, eine Online-Anleitung mit Hilfe-Schaltfläche in Bosun. [Versionshinweise](docs/RELEASE_1.0.0.md).
 
 ## Ziele
@@ -194,7 +196,7 @@ ctest --test-dir build-asan
 
 Der größte Teil des Codes wird mit KI-Coding-Agenten (Claude Code und Codex) geschrieben, unter
 Anleitung des Maintainers und nach den Vorgaben in
-[CLAUDE.md](CLAUDE.md). Der Maintainer besitzt die Tastatur, legt die Funktionen fest,
+[AGENTS.md](AGENTS.md) (von [CLAUDE.md](CLAUDE.md) importiert). Der Maintainer besitzt die Tastatur, legt die Funktionen fest,
 testet auf der echten Hardware, prüft die vorgeschlagenen Änderungen und genehmigt deren
 Übernahme.
 

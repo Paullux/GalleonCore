@@ -32,6 +32,8 @@ El Galleon 100 SD es un teclado mecánico de tamaño completo cuyo teclado numé
 
 > GalleonCore no está afiliado a Corsair ni a Elgato.
 
+> La mayor parte del código se escribe con agentes de programación con IA, bajo la dirección del mantenedor. Las reglas que siguen son públicas y cada cambio pasa por comprobaciones automáticas públicas: véase [Cómo se hace este proyecto](#cómo-se-hace-este-proyecto).
+
 > **1.0.0:** iluminación del teclado en directo (color, arcoíris, cielo, apagado hasta la mañana), efectos de teclado y un efecto por juego, teclas que se iluminan bajo los dedos, señales de teclas para otros programas (desactivadas por defecto), perfiles, una guía en línea con un botón de Ayuda en Bosun. [Notas de la versión](docs/RELEASE_1.0.0.md).
 
 ## Objetivos
@@ -194,7 +196,7 @@ ctest --test-dir build-asan
 
 La mayor parte del código se escribe con agentes de programación con IA (Claude Code y Codex), bajo
 la dirección del mantenedor y siguiendo las instrucciones de
-[CLAUDE.md](CLAUDE.md). El mantenedor posee el teclado, define las funciones,
+[AGENTS.md](AGENTS.md) (importado por [CLAUDE.md](CLAUDE.md)). El mantenedor posee el teclado, define las funciones,
 prueba en el hardware real, examina los cambios propuestos y aprueba su
 integración.
 

@@ -32,6 +32,8 @@ Le Galleon 100 SD est un clavier mécanique full-size dont le pavé numérique e
 
 > GalleonCore n'est affilié ni à Corsair ni à Elgato.
 
+> L'essentiel du code est écrit avec des agents de programmation IA, sous la direction du mainteneur. Les règles qu'ils suivent sont publiques et chaque changement passe des contrôles automatiques publics : voir [Comment ce projet est fait](#comment-ce-projet-est-fait).
+
 > **1.0.0 :** éclairage du clavier en direct (couleur, arc-en-ciel, ciel, éteint jusqu'au matin), effets de clavier et un effet par jeu, les touches qui s'allument sous les doigts, signaux de touches pour d'autres programmes (désactivés par défaut), profils, un guide en ligne avec un bouton Aide dans Bosun. [Notes de version](docs/RELEASE_1.0.0.md).
 
 ## Objectifs
@@ -199,7 +201,7 @@ ctest --test-dir build-asan
 
 L'essentiel du code est écrit avec des agents de programmation IA (Claude Code et
 Codex), sous la direction du mainteneur et avec les consignes décrites dans
-[CLAUDE.md](CLAUDE.md). Le mainteneur possède le clavier, définit les
+[AGENTS.md](AGENTS.md) (importé par [CLAUDE.md](CLAUDE.md)). Le mainteneur possède le clavier, définit les
 fonctionnalités, teste sur le matériel réel, examine les changements proposés et
 valide leur intégration.
 
