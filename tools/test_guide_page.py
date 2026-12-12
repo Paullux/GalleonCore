@@ -76,7 +76,7 @@ class GuidePageTests(unittest.TestCase):
         sitemap = (SITE / 'sitemap.xml').read_text(encoding='utf-8')
         for name, html in PAGES.items():
             self.assertNotIn('noindex', html, name)
-            self.assertIn(f'<loc>https://galleoncore.xyz/{name}</loc>', sitemap, name)
+            self.assertIn(f'<loc>https://galleoncore.xyz/{name.removesuffix(".html")}</loc>', sitemap, name)
         for other in SITE.glob('*.html'):
             if other.name != 'guide.html':
                 self.assertIn('href="guide.html"', other.read_text(encoding='utf-8'), other.name)

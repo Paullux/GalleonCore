@@ -22,7 +22,7 @@ class KeysFxPage(unittest.TestCase):
                 self.assertIn(f"<strong>{name}</strong>", article, name)
 
     def test_the_page_is_in_the_sitemap_and_the_other_pages_link_to_it(self):
-        self.assertIn("https://galleoncore.xyz/keys-fx.html", (SITE / "sitemap.xml").read_text(encoding="utf-8"))
+        self.assertIn("<loc>https://galleoncore.xyz/keys-fx</loc>", (SITE / "sitemap.xml").read_text(encoding="utf-8"))
         for name in ["index", "themes", "theme-format", "openrgb", "key-signals", "privacy", "terms"]:
             self.assertIn('href="keys-fx.html"', (SITE / f"{name}.html").read_text(encoding="utf-8"), name)
 

@@ -190,7 +190,7 @@ def render_page(config, parcours, page, sources=SOURCES):
     root = '../../'
     order = page_order(config)
     index = next(i for i, (_, name) in enumerate(order) if name == page)
-    canonical = page_url(parcours, page)
+    canonical = page_url(parcours, page).removesuffix('.html')  # Cloudflare Pages serves clean URLs (the .html one answers 308)
     titles = config['pages'][page]['title']
     out = [head({lang: f'{titles[lang]} · {s("guide", lang)}' for lang in LANGUAGES}, STRINGS['description'], canonical, root)]
     out.append('    <main id="guide-main">\n')
@@ -232,7 +232,7 @@ def render_page(config, parcours, page, sources=SOURCES):
 
 def render_hub(config, sources=SOURCES):
     root = ''
-    out = [head({lang: s('guide', lang) for lang in LANGUAGES}, STRINGS['description'], 'guide.html', root)]
+    out = [head({lang: s('guide', lang) for lang in LANGUAGES}, STRINGS['description'], 'guide', root)]
     out.append('    <main id="guide-main">\n')
     for lang in LANGUAGES:
         cards = []
