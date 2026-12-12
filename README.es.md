@@ -276,7 +276,7 @@ Para esto nunca necesitas editar el JSON:
 ./build/daemon/galleond --clear-key 4
 ```
 
-**Galleon Bosun** es la aplicación de ajustes: permite editar las 12 teclas de cada tema, gestionar los temas, importar y recortar fondos de pantalla, configurar salvapantallas de vídeo y ajustar los widgets de inicio y el modo de juego. La pestaña Teclado muestra información del firmware y enlaces a las herramientas oficiales; no ofrece un controlador nativo de RGB por tecla. Bosun nunca abre el dispositivo HID: `galleond` se encarga del acceso al hardware.
+**Galleon Bosun** es la aplicación de ajustes: permite editar las 12 teclas de cada tema, gestionar los temas, importar y recortar fondos de pantalla, configurar salvapantallas de vídeo y ajustar los widgets de inicio y el modo de juego. La pestaña Teclado muestra información del firmware, ajusta el brillo del teclado (con una curva de 24 horas), enlaza las herramientas oficiales y, desde la 1.0.0, activa la iluminación en directo (color, arcoíris, cielo), los efectos del teclado y el brillo de las teclas, todo desactivado por defecto. No se escribe nada en la memoria propia del teclado. Bosun nunca abre el dispositivo HID: `galleond` se encarga del acceso al hardware.
 
 ```sh
 ./build/bosun/galleon-bosun
