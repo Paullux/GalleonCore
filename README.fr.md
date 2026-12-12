@@ -283,7 +283,7 @@ Tu n'as jamais besoin de modifier le JSON pour cela :
 ./build/daemon/galleond --clear-key 4
 ```
 
-**Galleon Bosun** est l’application de réglage : modification des 12 touches de chaque thème, gestion des thèmes, import et recadrage des fonds, configuration des écrans de veille vidéo, disposition des widgets d’accueil et réglages Gaming. L’onglet Clavier affiche les informations du firmware et des liens vers les outils officiels ; il ne fournit pas de pilote RVB natif par touche. Bosun n’ouvre jamais le périphérique HID : `galleond` assure l’accès au matériel.
+**Galleon Bosun** est l’application de réglage : modification des 12 touches de chaque thème, gestion des thèmes, import et recadrage des fonds, configuration des écrans de veille vidéo, disposition des widgets d’accueil et réglages Gaming. L’onglet Clavier affiche les informations du firmware, règle la luminosité du clavier (avec une courbe sur 24 heures), donne les liens vers les outils officiels et, depuis la 1.0.0, active l’éclairage en direct (couleur, arc-en-ciel, ciel), les effets de clavier et la lueur des touches, le tout désactivé par défaut. Rien n’est écrit dans la mémoire propre du clavier. Bosun n’ouvre jamais le périphérique HID : `galleond` assure l’accès au matériel.
 
 ```sh
 ./build/bosun/galleon-bosun

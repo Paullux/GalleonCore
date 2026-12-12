@@ -276,7 +276,7 @@ Dafür musst du das JSON nie bearbeiten:
 ./build/daemon/galleond --clear-key 4
 ```
 
-**Galleon Bosun** ist die Einstellungsanwendung: Du kannst die 12 Tasten jedes Themes bearbeiten, Themes verwalten, Hintergrundbilder importieren und zuschneiden, Video-Bildschirmschoner einrichten sowie Startbildschirm-Widgets und Spieleinstellungen anpassen. Der Tab „Tastatur“ zeigt Firmware-Informationen und Links zu den offiziellen Werkzeugen; einen nativen Treiber für RGB pro Taste bietet er nicht. Bosun öffnet das HID-Gerät nie selbst: Den Hardwarezugriff übernimmt `galleond`.
+**Galleon Bosun** ist die Einstellungsanwendung: Du kannst die 12 Tasten jedes Themes bearbeiten, Themes verwalten, Hintergrundbilder importieren und zuschneiden, Video-Bildschirmschoner einrichten sowie Startbildschirm-Widgets und Spieleinstellungen anpassen. Der Tab „Tastatur“ zeigt Firmware-Informationen, stellt die Helligkeit der Tastatur ein (mit einer 24-Stunden-Kurve), verlinkt die offiziellen Werkzeuge und schaltet seit 1.0.0 die Live-Beleuchtung (Farbe, Regenbogen, Himmel), die Tastatureffekte und das Tastenglühen ein, alles standardmäßig aus. Nichts wird in den eigenen Speicher der Tastatur geschrieben. Bosun öffnet das HID-Gerät nie selbst: Den Hardwarezugriff übernimmt `galleond`.
 
 ```sh
 ./build/bosun/galleon-bosun

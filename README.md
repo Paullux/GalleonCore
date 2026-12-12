@@ -275,7 +275,7 @@ You never need to edit the JSON for this:
 ./build/daemon/galleond --clear-key 4
 ```
 
-**Galleon Bosun** is the settings application: edit the 12 keys of each theme, manage themes, import and crop wallpapers, configure video screensavers, and arrange home widgets and Gaming settings. The Keyboard tab provides firmware information and links to the official tools; it does not provide a native per-key RGB driver. Bosun never opens the HID device: `galleond` handles hardware access.
+**Galleon Bosun** is the settings application: edit the 12 keys of each theme, manage themes, import and crop wallpapers, configure video screensavers, and arrange home widgets and Gaming settings. The Keyboard tab shows firmware information, sets the keyboard's brightness (with a 24-hour curve), links to the official tools, and, since 1.0.0, switches on the live lighting (colour, rainbow, sky), the keyboard effects and the key glow, all off by default. Nothing is written to the keyboard's own memory. Bosun never opens the HID device: `galleond` handles hardware access.
 
 ```sh
 ./build/bosun/galleon-bosun
