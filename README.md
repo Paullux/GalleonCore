@@ -32,6 +32,8 @@ The Galleon 100 SD is a full-size mechanical keyboard whose numpad is replaced b
 
 > GalleonCore is not affiliated with Corsair or Elgato.
 
+> Most of the code is written with AI coding agents under the maintainer's direction. The rules they follow are public and every change goes through public automated checks: see [How this project is made](#how-this-project-is-made).
+
 > **1.0.0:** live keyboard lighting (colour, rainbow, sky, lights off until morning), keyboard effects and an effect per game, the keys glow under your fingers, key signals for other programs (off by default), profiles, an online user guide with a Help button in Bosun. [Release notes](docs/RELEASE_1.0.0.md).
 
 ## Goals
@@ -193,7 +195,7 @@ ctest --test-dir build-asan
 
 Most of the code is written with AI coding agents (Claude Code and Codex), under
 the maintainer's direction and following the instructions in
-[CLAUDE.md](CLAUDE.md). The maintainer owns the keyboard, defines the features,
+[AGENTS.md](AGENTS.md) (imported by [CLAUDE.md](CLAUDE.md)). The maintainer owns the keyboard, defines the features,
 tests on the real hardware, examines the proposed changes and approves their
 merge.
 
