@@ -2,6 +2,20 @@
 
 Référence pour reprendre le développement à tout moment, y compris dans une nouvelle session Claude Code. À mettre à jour après chaque fonctionnalité terminée **et** testée (voir « Règle de mise à jour » en bas). Les notes de conception détaillées (protocole, RGB, OpenRGB, Windows) sont dans [docs/ROADMAP.md](docs/ROADMAP.md) ; les règles de code dans [AGENTS.md](AGENTS.md).
 
+### Promotion après la 1.0.0 et démarches en ligne — 12 décembre 2026
+
+La 1.0.0 est publiée depuis le 11 décembre 2026 (GitHub, PPA noble/resolute, COPR Fedora 43 à rawhide, Setup Windows, AppImage, Arch). Fait le 12 décembre côté site (PR #290 à #295, toutes fusionnées après validation complète et CI verte) : badge de téléchargements de toutes les versions, politique de confidentialité couvrant aussi le logiciel, transparence sur l'usage de l'IA (pages, README, note sous chaque « Nouveautés »), données `SoftwareApplication` en JSON-LD, URLs canoniques et sitemap sans `.html` (Cloudflare Pages répond 308 de `/x.html` vers `/x`).
+
+**Démarches faites par le propriétaire (état au 12 décembre, à confirmer par lui) :**
+- **AlternativeTo** : fiche envoyée, en attente de validation par un administrateur.
+- **Facebook** : publicité mise à jour et approuvée par Meta, active.
+- **Reddit** : publié sur r/foss et r/ActuallyOpenSource ; r/opensource a retiré le message automatiquement (seuil de karma, sans lien avec le contenu) ; r/StreamDeck est restreint (demande d'adhésion envoyée) ; r/Corsair interdit l'autopromotion (règle 6) ; r/linux_gaming exige plus de deux mois d'historique pour un projet largement assisté par IA : premier commit le 16 octobre 2026, donc publication possible **à partir du 16 décembre 2026**, texte écrit par le propriétaire lui-même.
+- **Ubuntu Discourse / forum Fedora** : messages de mise à jour préparés (le premier message n'est pas modifiable ; réponse de suivi à poster).
+- **Search Console** : sitemap renvoyé après la PR #295 ; relecture par Google attendue (quelques jours). À faire : « Valider la correction » sur « Page avec redirection » et envoyer la liste des pages « Introuvable (404) » pour décider d'éventuelles redirections.
+- **Microsoft Store** : l'inscription développeur individuelle échoue (« AlternativeBusinessContact is required », aucun champ pour le renseigner) ; ticket ouvert au centre Engage, chat humain à réessayer. Aucun lien ni badge Store sur le site ou le README tant que Microsoft n'a pas publié l'application.
+
+**Reste :** résultats AlternativeTo et Meta, réponse de Microsoft, Search Console, r/linux_gaming à partir du 16 décembre, renouvellement du jeton COPR avant la prochaine version.
+
 ### Règles de séparation bibliothèque/démon du clavier — 10 novembre 2026
 
 Décision d'architecture avant tout code sur la luminosité (propriété `0xEA`) : une bibliothèque `lib/keyboard/` indépendante de `lib/` (Stream Deck), un composant `KeyboardController` séparé dans `galleond`, aucune dépendance croisée entre les deux parties USB du produit (clavier `1b1c:2b0c`, module Stream Deck `1b1c:2b18`). C'est `galleond` qui écrira la propriété, jamais un processus séparé ni le plugin OpenRGB — qui reste, lui, réservé au RVB par touche. Détails dans [docs/ROADMAP.md, section 3](docs/ROADMAP.md#3-contrôleur-rvb-pour-openrgb). **Règle d'architecture ; seul l'outil manuel `tools/keyboard-brightness` existe (voir « Implémenté et testé »), rien n'est branché dans `galleond`.**
