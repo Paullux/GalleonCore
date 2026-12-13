@@ -53,6 +53,10 @@ Styles are free to use: manga, cyberpunk, space western, cinematic lighting. Cha
 
 - **Review** against the rules above (done when it was filed): no existing character, trademark, real person or footage.
 
+## Promotional video frames
+
+`site/promo/` holds four transparent PNG overlays for the project's promotional videos (a gold frame and a closing title card, each in 16:9 and 9:16), supplied by the owner on 13 December 2026. Generated with ChatGPT Image Generation; the tool, the date and the exact prompts are in `site/promo/PROVENANCE.md`. CC-BY-SA-4.0 (default), author Paul Woisard. No text other than the project name, its slogan and its address, no existing character, mark or logo, no real person.
+
 ## Where they go
 
 Wallpapers go in [`public/wallpaper/`](public/wallpaper/), one folder per style, with a `PROVENANCE.md` listing each file. That folder is CC-BY-SA-4.0 as a whole.
