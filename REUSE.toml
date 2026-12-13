@@ -71,7 +71,7 @@ SPDX-FileCopyrightText = "2026 Paul Woisard"
 SPDX-License-Identifier = "CC-BY-SA-4.0"
 
 [[annotations]]
-path = ["site/themes/**", "site/effects/**"]
+path = ["site/themes/**", "site/effects/**", "site/promo/*.png"]
 SPDX-FileCopyrightText = "2026 Paul Woisard"
 SPDX-License-Identifier = "CC-BY-SA-4.0"
 
