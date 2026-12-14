@@ -383,7 +383,8 @@ GalleonCore se apoya en la ingeniería inversa realizada por:
 
 - [node-elgato-stream-deck](https://github.com/Julusian/node-elgato-stream-deck) (MIT), que añadió la compatibilidad con el Galleon en la v7.5.0;
 - [galleon-deck](https://github.com/NLMP-DDHS/galleon-deck) (MIT), un servicio de Stream Deck en Python para el Galleon en Linux;
-- [opendeck-galleon](https://github.com/shanelord01/opendeck-galleon), un complemento de OpenDeck para el Galleon.
+- [opendeck-galleon](https://github.com/shanelord01/opendeck-galleon), un complemento de OpenDeck para el Galleon;
+- [La herramienta en C# de Aaryush1 para controlar la iluminación del teclado en Windows](https://github.com/Aaryush1/GalleonCore) (un fork de GalleonCore): la secuencia RGB no persistente por tecla que documentó ([PR #61](https://github.com/Paullux/GalleonCore/pull/61)) y, con su permiso explícito ([issue #56](https://github.com/Paullux/GalleonCore/issues/56#issuecomment-6827820538)), el código de la carpeta `lab/` de su fork (lista de permitidos, token bucket, lógica de cesión, Guard), que GalleonCore puede reutilizar o reescribir a partir de las notas del protocolo. Él no escribe el código de GalleonCore: se ofreció a probar compilaciones y revisar el diseño.
 
 ## Licencia
 

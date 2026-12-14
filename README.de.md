@@ -383,7 +383,8 @@ GalleonCore baut auf dem Reverse Engineering auf, das geleistet wurde von:
 
 - [node-elgato-stream-deck](https://github.com/Julusian/node-elgato-stream-deck) (MIT), das in v7.5.0 die Galleon-Unterstützung hinzugefügt hat;
 - [galleon-deck](https://github.com/NLMP-DDHS/galleon-deck) (MIT), einem Python-Stream-Deck-Dienst für das Galleon unter Linux;
-- [opendeck-galleon](https://github.com/shanelord01/opendeck-galleon), einem OpenDeck-Plugin für das Galleon.
+- [opendeck-galleon](https://github.com/shanelord01/opendeck-galleon), einem OpenDeck-Plugin für das Galleon;
+- [Aaryush1s C#-Werkzeug zur Steuerung der Tastaturbeleuchtung für Windows](https://github.com/Aaryush1/GalleonCore) (ein Fork von GalleonCore): der von ihm dokumentierte nicht persistente RGB-Ablauf pro Taste ([PR #61](https://github.com/Paullux/GalleonCore/pull/61)) und, mit seiner ausdrücklichen Erlaubnis ([Issue #56](https://github.com/Paullux/GalleonCore/issues/56#issuecomment-6827820538)), der Code des Ordners `lab/` seines Forks (Allowlist, Token-Bucket, Abgabelogik, Guard), den GalleonCore wiederverwenden oder anhand der Protokollnotizen neu schreiben darf. Er schreibt den Code von GalleonCore nicht selbst: Er hat angeboten, Builds zu testen und den Entwurf zu prüfen.
 
 ## Lizenz
 

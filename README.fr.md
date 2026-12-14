@@ -390,7 +390,8 @@ GalleonCore s'appuie sur la rétro-ingénierie réalisée par :
 
 - [node-elgato-stream-deck](https://github.com/Julusian/node-elgato-stream-deck) (MIT), qui a ajouté le support du Galleon en v7.5.0 ;
 - [galleon-deck](https://github.com/NLMP-DDHS/galleon-deck) (MIT), un service Stream Deck en Python pour le Galleon sous Linux ;
-- [opendeck-galleon](https://github.com/shanelord01/opendeck-galleon), un plugin OpenDeck pour le Galleon.
+- [opendeck-galleon](https://github.com/shanelord01/opendeck-galleon), un plugin OpenDeck pour le Galleon;
+- [L'outil de contrôle de l'éclairage du clavier en C# d'Aaryush1, pour Windows](https://github.com/Aaryush1/GalleonCore) (un fork de GalleonCore) : le flux RGB non persistant par touche qu'il a documenté ([PR #61](https://github.com/Paullux/GalleonCore/pull/61)) et, avec son autorisation explicite ([issue #56](https://github.com/Paullux/GalleonCore/issues/56#issuecomment-6827820538)), le code du dossier `lab/` de son fork (liste d'autorisation, seau à jetons, logique de cession, Guard), que GalleonCore peut réutiliser ou réécrire d'après les notes de protocole. Il n'écrit pas lui-même le code de GalleonCore : il a proposé de tester les versions et de relire la conception.
 
 ## Licence
 
