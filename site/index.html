@@ -655,8 +655,8 @@ sudo dnf install galleoncore</code></pre>
       <div id="deck">
         <h3>Stream Deck</h3>
         <p>
-          <span lang="en">Drive the 12 LCD keys, the screen and the two dials from Linux, without Elgato's software, which only runs on Windows and macOS.</span>
-          <span lang="fr">Piloter les 12 touches LCD, l'écran et les deux molettes depuis Linux, sans le logiciel d'Elgato, réservé à Windows et macOS.</span><span lang="de">Steuere die 12 LCD-Tasten, den Bildschirm und die beiden Drehregler unter Linux, ohne die Software von Elgato, die nur unter Windows und macOS läuft.</span><span lang="es">Controla las 12 teclas LCD, la pantalla y los dos diales desde Linux, sin el software de Elgato, que solo funciona en Windows y macOS.</span>
+          <span lang="en">Control the 12 LCD keys, screen and two dials on Linux and Windows, independently of Elgato's software, which is available only on Windows and macOS.</span>
+          <span lang="fr">Contrôler les 12 touches LCD, l'écran et les deux molettes sous Linux et Windows, indépendamment du logiciel d'Elgato, disponible uniquement sous Windows et macOS.</span><span lang="de">Steuere die 12 LCD-Tasten, den Bildschirm und die beiden Drehregler unter Linux und Windows, unabhängig von Elgatos Software, die nur für Windows und macOS verfügbar ist.</span><span lang="es">Controla las 12 teclas LCD, la pantalla y los dos diales en Linux y Windows, independientemente del software de Elgato, disponible solo para Windows y macOS.</span>
         </p>
       </div>
       <div id="widgets">
@@ -776,8 +776,8 @@ sudo dnf install galleoncore</code></pre>
       <div>
         <dt>galleond</dt>
         <dd>
-          <span lang="en">The daemon holds exclusive access to the device, renders widgets for its screen and offers a D-Bus interface to the desktop on Linux.</span>
-          <span lang="fr">Le démon assure l’accès exclusif au périphérique, rend les widgets pour son écran et offre une interface D-Bus au bureau sous Linux.</span><span lang="de">Der Daemon hält den exklusiven Zugriff auf das Gerät, rendert Widgets für dessen Bildschirm und stellt unter Linux eine D-Bus-Schnittstelle für den Desktop bereit.</span><span lang="es">El daemon mantiene el acceso exclusivo al dispositivo, renderiza los widgets de su pantalla y ofrece una interfaz D-Bus al escritorio en Linux.</span>
+          <span lang="en">The daemon manages exclusive device access and renders widgets on Linux and Windows. It offers D-Bus integration on Linux and local inter-process control on Windows.</span>
+          <span lang="fr">Le démon gère l'accès exclusif au périphérique et affiche les widgets sous Linux et Windows. Il communique avec le bureau via D-Bus sous Linux et par une interface locale sous Windows.</span><span lang="de">Der Daemon verwaltet den exklusiven Gerätezugriff und rendert Widgets unter Linux und Windows. Unter Linux nutzt er D-Bus, unter Windows eine lokale Prozesskommunikation.</span><span lang="es">El demonio gestiona el acceso exclusivo al dispositivo y muestra widgets en Linux y Windows. Usa D-Bus en Linux y una interfaz de comunicación local entre procesos en Windows.</span>
         </dd>
       </div>
       <div>
@@ -819,8 +819,8 @@ sudo udevadm control --reload &amp;&amp; sudo udevadm trigger</code></pre>
     <h2><span lang="en">Checked on every change</span><span lang="fr">Vérifié à chaque modification</span><span lang="de">Bei jeder Änderung geprüft</span><span lang="es">Comprobado en cada cambio</span></h2>
     <div class="prose">
       <p>
-        <span lang="en">A driver reads bytes from hardware, which is where memory bugs hide. Every pull request has to pass these checks before it can land:</span>
-        <span lang="fr">Un pilote lit des octets venant du matériel, et c'est là que se cachent les bugs mémoire. Chaque pull request doit passer ces vérifications avant d'être fusionnée :</span><span lang="de">Ein Treiber liest Bytes von der Hardware, und genau dort verstecken sich Speicherfehler. Jeder Pull Request muss diese Prüfungen bestehen, bevor er übernommen wird:</span><span lang="es">Un controlador lee bytes del hardware, que es donde se esconden los errores de memoria. Cada pull request debe pasar estas comprobaciones antes de integrarse:</span>
+        <span lang="en">The keyboard control software reads data from the hardware, where memory-safety bugs can arise. Every pull request has to pass these checks before it can land:</span>
+        <span lang="fr">Le logiciel de contrôle du clavier lit des données provenant du matériel, ce qui demande une vigilance particulière sur la sécurité mémoire. Chaque pull request doit passer ces vérifications avant d'être fusionnée :</span><span lang="de">Die Tastatur-Steuerungssoftware liest Daten von der Hardware, wobei Fehler der Speichersicherheit auftreten können. Jeder Pull Request muss diese Prüfungen bestehen, bevor er übernommen wird:</span><span lang="es">El software de control del teclado lee datos del hardware, donde pueden producirse errores de seguridad de memoria. Cada pull request debe pasar estas comprobaciones antes de integrarse:</span>
       </p>
     </div>
     <ul class="checks">
@@ -853,11 +853,12 @@ sudo udevadm control --reload &amp;&amp; sudo udevadm trigger</code></pre>
     <div class="two-col">
       <div>
         <h2><span lang="en">Credits</span><span lang="fr">Remerciements</span><span lang="de">Dank</span><span lang="es">Créditos</span></h2>
-        <p class="prose"><span lang="en">GalleonCore builds on the reverse engineering done by:</span><span lang="fr">GalleonCore s'appuie sur la rétro-ingénierie réalisée par :</span><span lang="de">GalleonCore baut auf dem Reverse Engineering auf, das geleistet wurde von:</span><span lang="es">GalleonCore se apoya en la ingeniería inversa realizada por:</span></p>
+        <p class="prose"><span lang="en">GalleonCore builds on the reverse engineering and contributions of:</span><span lang="fr">GalleonCore s'appuie sur les travaux de rétro-ingénierie et les contributions de :</span><span lang="de">GalleonCore baut auf Reverse Engineering und Beiträgen folgender Projekte und Personen auf:</span><span lang="es">GalleonCore se apoya en la ingeniería inversa y las contribuciones de:</span></p>
         <ul>
           <li><a href="https://github.com/Julusian/node-elgato-stream-deck">node-elgato-stream-deck</a><span lang="en">, which added Galleon support in v7.5.0;</span><span lang="fr">, qui a ajouté le support du Galleon en v7.5.0 ;</span><span lang="de">, das in v7.5.0 die Galleon-Unterstützung hinzugefügt hat;</span><span lang="es">, que añadió la compatibilidad con el Galleon en la v7.5.0;</span></li>
           <li><a href="https://github.com/NLMP-DDHS/galleon-deck">galleon-deck</a><span lang="en">, a Python Stream Deck service for the Galleon;</span><span lang="fr">, un service Stream Deck en Python pour le Galleon ;</span><span lang="de">, einem Python-Stream-Deck-Dienst für das Galleon;</span><span lang="es">, un servicio de Stream Deck en Python para el Galleon;</span></li>
           <li><a href="https://github.com/shanelord01/opendeck-galleon">opendeck-galleon</a><span lang="en">, an OpenDeck plugin for the Galleon.</span><span lang="fr">, un plugin OpenDeck pour le Galleon.</span><span lang="de">, einem OpenDeck-Plugin für das Galleon.</span><span lang="es">, un complemento de OpenDeck para el Galleon.</span></li>
+          <li><a href="https://github.com/Aaryush1/GalleonCore/tree/key-lighting/lab">Aaryush1 (C# RGB tool)</a><span lang="en">, a GalleonCore contributor who documented experimental live per-key lighting on Windows and explicitly authorized reuse of the structure and ideas of the C# tool (see <a href="https://github.com/Paullux/GalleonCore/issues/56#issuecomment-6827820538">permission</a> and <a href="https://github.com/Paullux/GalleonCore/pull/61">protocol documentation PR #61</a>).</span><span lang="fr">, contributeur ayant documenté le contrôle RVB en direct par touche sous Windows et explicitement autorisé la réutilisation de la structure et des idées de son outil C# (voir son <a href="https://github.com/Paullux/GalleonCore/issues/56#issuecomment-6827820538">autorisation</a> et sa <a href="https://github.com/Paullux/GalleonCore/pull/61">PR de documentation du protocole #61</a>).</span><span lang="de">, Mitwirkender, der die experimentelle Live-RGB-Steuerung einzelner Tasten unter Windows dokumentiert und die Wiederverwendung des Aufbaus und der Ideen seines C#-Tools ausdrücklich erlaubt hat (siehe <a href="https://github.com/Paullux/GalleonCore/issues/56#issuecomment-6827820538">Erlaubnis</a> und <a href="https://github.com/Paullux/GalleonCore/pull/61">Protokoll-Dokumentations-PR #61</a>).</span><span lang="es">, colaborador que documentó el control RGB experimental en tiempo real por tecla en Windows y autorizó expresamente reutilizar la estructura y las ideas de su herramienta C# (véanse el <a href="https://github.com/Paullux/GalleonCore/issues/56#issuecomment-6827820538">permiso</a> y la <a href="https://github.com/Paullux/GalleonCore/pull/61">PR de documentación del protocolo #61</a>).</span></li>
         </ul>
       </div>
       <div id="license">
