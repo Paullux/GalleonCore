@@ -383,7 +383,7 @@ GalleonCore builds on the reverse engineering done by:
 - [node-elgato-stream-deck](https://github.com/Julusian/node-elgato-stream-deck) (MIT), which added Galleon support in v7.5.0;
 - [galleon-deck](https://github.com/NLMP-DDHS/galleon-deck) (MIT), a Python Stream Deck service for the Galleon on Linux;
 - [opendeck-galleon](https://github.com/shanelord01/opendeck-galleon), an OpenDeck plugin for the Galleon;
-- [Aaryush1's C# keyboard-lighting tool for Windows](https://github.com/Aaryush1/GalleonCore) (a fork of GalleonCore): the non-persistent per-key RGB sequence he documented ([PR #61](https://github.com/Paullux/GalleonCore/pull/61)) and, with his explicit permission, the structure of his application, on which GalleonCore's own keyboard lighting builds.
+- [Aaryush1's C# keyboard-lighting tool for Windows](https://github.com/Aaryush1/GalleonCore) (a fork of GalleonCore): the non-persistent per-key RGB sequence he documented ([PR #61](https://github.com/Paullux/GalleonCore/pull/61)) and, with his explicit permission ([issue #56](https://github.com/Paullux/GalleonCore/issues/56#issuecomment-6827820538)), the code of his fork's `lab/` folder (allowlist, token bucket, yield logic, Guard), which GalleonCore may reuse or rewrite from the protocol notes. He does not write GalleonCore's code himself: he offered to test builds and review the design.
 
 ## License
 
