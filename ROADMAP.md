@@ -2,6 +2,11 @@
 
 Référence pour reprendre le développement à tout moment, y compris dans une nouvelle session Claude Code. À mettre à jour après chaque fonctionnalité terminée **et** testée (voir « Règle de mise à jour » en bas). Les notes de conception détaillées (protocole, RGB, OpenRGB, Windows) sont dans [docs/ROADMAP.md](docs/ROADMAP.md) ; les règles de code dans [AGENTS.md](AGENTS.md).
 
+### Distribution Windows avec WinGet — prévu le 14 décembre 2026
+
+- **WinGet** : préparer la distribution de GalleonCore via Windows Package Manager, en complément des téléchargements Windows existants. Examiner le manifeste et les exigences du dépôt `microsoft/winget-pkgs`, les URL et empreintes SHA-256 des installateurs publiés, le comportement d'installation, de mise à jour et de désinstallation (y compris les particularités du Setup et du MSIX), puis soumettre le manifeste après vérification. Ne pas annoncer une disponibilité WinGet avant l'acceptation et la publication du paquet. Cette démarche est distincte de l'inscription au Microsoft Store, toujours bloquée.
+- **Statut** : à étudier et à réaliser ; aucune soumission WinGet ni validation n'est revendiquée à ce stade.
+
 ### Promotion après la 1.0.0 et démarches en ligne — 12 décembre 2026
 
 La 1.0.0 est publiée depuis le 11 décembre 2026 (GitHub, PPA noble/resolute, COPR Fedora 43 à rawhide, Setup Windows, AppImage, Arch). Fait le 12 décembre côté site (PR #290 à #295, toutes fusionnées après validation complète et CI verte) : badge de téléchargements de toutes les versions, politique de confidentialité couvrant aussi le logiciel, transparence sur l'usage de l'IA (pages, README, note sous chaque « Nouveautés »), données `SoftwareApplication` en JSON-LD, URLs canoniques et sitemap sans `.html` (Cloudflare Pages répond 308 de `/x.html` vers `/x`).
