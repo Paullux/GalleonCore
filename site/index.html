@@ -267,6 +267,9 @@ h3 { font: 600 1.25rem/1.25 var(--display); margin: 0 0 8px; }
   font: 600 clamp(1rem, 2.5vw, 1.5rem)/1.3 var(--display);
   cursor: pointer;
 }
+.demo-video-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.demo-video-tabs button { font: 600 0.95rem/1.2 var(--display); color: var(--ink); background: transparent; border: 1px solid var(--muted); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+.demo-video-tabs button[aria-pressed="true"] { background: var(--amber); border-color: var(--amber); color: var(--amber-ink); }
 .demo-video-player button:hover { background: radial-gradient(circle at center, #586574, #1A1D21 75%); }
 .demo-video-play { display: block; margin: 0 auto 16px; font-size: 3rem; line-height: 1; color: var(--amber); }
 .demo-video figcaption { color: var(--muted); font-size: 0.875rem; margin-top: 8px; }
@@ -617,10 +620,14 @@ sudo dnf install galleoncore</code></pre>
     <h2><span lang="en">Galleon Bosun in pictures</span><span lang="fr">Galleon Bosun en images</span><span lang="de">Galleon Bosun in Bildern</span><span lang="es">Galleon Bosun en imágenes</span></h2>
     <p class="prose"><span lang="en">The five default pages are shown with applications found on one Linux desktop; installed apps and icons vary by computer. Widgets and Gaming are integrated alongside Keyboard, Wallpapers and Screensavers. These captures use an isolated demonstration profile; live readings depend on the host. Click a picture to view it at full size.</span><span lang="fr">Les cinq pages par défaut sont montrées avec les applications trouvées sur un poste Linux ; les applications et icônes varient selon l’ordinateur. Widgets et Gaming sont intégrés aux côtés de Clavier, Fonds d’écran et Écrans de veille. Ces captures utilisent un profil de démonstration isolé ; les mesures dépendent du poste. Clique sur une image pour l’agrandir.</span><span lang="de">Die fünf Standardseiten sind mit Anwendungen gezeigt, die auf einem Linux-Desktop gefunden wurden; installierte Programme und Symbole unterscheiden sich je nach Rechner. Widgets und Gaming sind neben Tastatur, Hintergrundbildern und Bildschirmschonern integriert. Diese Aufnahmen verwenden ein isoliertes Demonstrationsprofil; Live-Werte hängen vom Rechner ab. Klicke auf ein Bild, um es in voller Größe zu sehen.</span><span lang="es">Las cinco páginas predeterminadas se muestran con aplicaciones encontradas en un escritorio Linux; las aplicaciones y los iconos instalados varían según el equipo. Widgets y Gaming están integrados junto a Teclado, Fondos de pantalla y Salvapantallas. Estas capturas usan un perfil de demostración aislado; las lecturas en directo dependen del equipo. Haz clic en una imagen para verla a tamaño completo.</span></p>
     <figure class="demo-video">
+      <div class="demo-video-tabs" role="group" aria-label="Videos / Vidéos / Videos / Vídeos">
+        <button type="button" data-video="Mg5D27zn8Us" aria-pressed="true"><span lang="en">Stream Deck module</span><span lang="fr">Module Stream Deck</span><span lang="de">Stream-Deck-Modul</span><span lang="es">Módulo Stream Deck</span></button>
+        <button type="button" data-video="eNzA0w7rN1Q" aria-pressed="false"><span lang="en">RGB keyboard</span><span lang="fr">Clavier RGB</span><span lang="de">RGB-Tastatur</span><span lang="es">Teclado RGB</span></button>
+      </div>
       <div class="demo-video-player" id="demo-video-player">
         <button type="button" id="demo-video-load" aria-label="Play GalleonCore demo on YouTube / Lire la démo GalleonCore sur YouTube / GalleonCore-Demo auf YouTube abspielen / Reproducir la demo de GalleonCore en YouTube"><span class="demo-video-play" aria-hidden="true">▶</span><span lang="en">Watch GalleonCore in action</span><span lang="fr">Voir GalleonCore en action</span><span lang="de">GalleonCore in Aktion</span><span lang="es">Mira GalleonCore en acción</span></button>
       </div>
-      <figcaption><span lang="en">Playing loads a YouTube video. </span><span lang="fr">La lecture charge une vidéo YouTube. </span><span lang="de">Beim Abspielen wird ein YouTube-Video geladen. </span><span lang="es">Al reproducir se carga un vídeo de YouTube. </span><a href="https://youtu.be/eFwru_OMNNI"><span lang="en">Open on YouTube</span><span lang="fr">Ouvrir sur YouTube</span><span lang="de">Auf YouTube öffnen</span><span lang="es">Abrir en YouTube</span></a>.</figcaption>
+      <figcaption><span lang="en">Playing loads a YouTube video. </span><span lang="fr">La lecture charge une vidéo YouTube. </span><span lang="de">Beim Abspielen wird ein YouTube-Video geladen. </span><span lang="es">Al reproducir se carga un vídeo de YouTube. </span><a id="demo-video-link" href="https://youtu.be/Mg5D27zn8Us"><span lang="en">Open on YouTube</span><span lang="fr">Ouvrir sur YouTube</span><span lang="de">Auf YouTube öffnen</span><span lang="es">Abrir en YouTube</span></a>.</figcaption>
     </figure>
     <div class="preview-grid">
       <figure><a href="screenshots/control.png"><img src="screenshots/control.png" width="1240" height="900" loading="lazy" alt="Galleon Bosun: media controls on the Control page" data-localized="alt" data-en="Galleon Bosun: media controls on the Control page" data-fr="Galleon Bosun : commandes multimédias sur la page Contrôle" data-de="Galleon Bosun: Mediensteuerung auf der Seite Steuerung" data-es="Galleon Bosun: controles multimedia en la página Control"></a><figcaption><span lang="en">Control</span><span lang="fr">Contrôle</span><span lang="de">Steuerung</span><span lang="es">Control</span></figcaption></figure>
@@ -923,14 +930,39 @@ sudo udevadm control --reload &amp;&amp; sudo udevadm trigger</code></pre>
     if (languages.indexOf(select.value) >= 0) setLang(select.value);
   });
 
-  document.getElementById("demo-video-load").addEventListener("click", function () {
+  var demoPlayer = document.getElementById("demo-video-player");
+  var demoLink = document.getElementById("demo-video-link");
+  var demoVideo = "Mg5D27zn8Us";
+  var demoLoaded = false;
+  var demoIds = ["Mg5D27zn8Us", "eNzA0w7rN1Q"];
+
+  function demoFrame() {
     var iframe = document.createElement("iframe");
-    iframe.src = "https://www.youtube-nocookie.com/embed/eFwru_OMNNI?autoplay=1";
+    iframe.src = "https://www.youtube-nocookie.com/embed/" + demoVideo + "?autoplay=1";
     iframe.title = "GalleonCore demo / Démonstration GalleonCore / GalleonCore-Demo / Demostración de GalleonCore";
     iframe.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share";
     iframe.allowFullscreen = true;
     iframe.referrerPolicy = "strict-origin-when-cross-origin";
-    this.replaceWith(iframe);
+    return iframe;
+  }
+
+  document.getElementById("demo-video-load").addEventListener("click", function () {
+    demoLoaded = true;
+    this.replaceWith(demoFrame());
+  });
+
+  document.querySelectorAll(".demo-video-tabs button").forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      var id = tab.getAttribute("data-video");
+      if (demoIds.indexOf(id) < 0 || id === demoVideo) return;
+      demoVideo = id;
+      document.querySelectorAll(".demo-video-tabs button").forEach(function (other) {
+        other.setAttribute("aria-pressed", other === tab ? "true" : "false");
+      });
+      demoLink.href = "https://youtu.be/" + id;
+      // Switching only reloads the player if the visitor already started a video.
+      if (demoLoaded) demoPlayer.replaceChildren(demoFrame());
+    });
   });
 
   document.querySelectorAll(".key").forEach(function (key) {
