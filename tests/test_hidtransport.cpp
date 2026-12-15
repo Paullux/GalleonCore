@@ -3,7 +3,9 @@
 #include <galleon/HidTransport.h>
 #include <hidapi.h>
 #include <QTest>
+#include <algorithm>
 #include <array>
+#include <vector>
 
 namespace {
 struct FakeHid
@@ -12,6 +14,8 @@ struct FakeHid
     std::array<char, 5> path{'f', 'a', 'k', 'e', '\0'};
     hid_device_info info{.path = path.data(), .interface_number = 0, .next = nullptr,
                          .usage_page = 0x000c, .usage = 0x0001};
+    std::vector<unsigned short> present{0x2b18}; // the product numbers the fake bus has something under
+    std::vector<unsigned short> asked;           // the product numbers looked for, in order
     int nonblockingResult = 0;
     int closes = 0;
     int lastTimeout = -1;
@@ -28,7 +32,12 @@ FakeHid &state()
 }
 int hid_init() { return 0; }
 void hid_close(hid_device * /*device*/) { ++state().closes; }
-hid_device_info *hid_enumerate(unsigned short /*vendor*/, unsigned short /*product*/) { return &state().info; }
+hid_device_info *hid_enumerate(unsigned short /*vendor*/, unsigned short product)
+{
+    state().asked.push_back(product);
+    const auto &present = state().present;
+    return std::ranges::find(present, product) != present.end() ? &state().info : nullptr;
+}
 void hid_free_enumeration(hid_device_info * /*devices*/) {}
 hid_device *hid_open_path(const char * /*path*/) { return &state().device; }
 const wchar_t *hid_error(hid_device * /*device*/) { return L"simulated HID error"; }
@@ -59,6 +68,8 @@ class TestHidTransport : public QObject
 private Q_SLOTS:
     void init()
     {
+        state().present = {0x2b18};
+        state().asked.clear();
         state().nonblockingResult = 0;
         state().closes = 0;
         state().lastTimeout = -1;
@@ -93,6 +104,35 @@ private Q_SLOTS:
         QVERIFY(transport.open());
         QCOMPARE(state().lastNonblocking, 1);
         QCOMPARE(transport.openedCollection(), QStringLiteral("interface=0 usagePage=0x000c usage=0x0001"));
+    }
+    void aModuleThatShowsTheSecondProductNumberIsOpened()
+    {
+        state().present = {0x2b4b}; // issue #291: only 1b1c:2b4b is on the bus
+        galleon::HidTransport transport(0x1b1c, std::vector<std::uint16_t>{0x2b18, 0x2b4b}, 0);
+        QVERIFY(transport.open());
+        QCOMPARE(state().asked, (std::vector<unsigned short>{0x2b18, 0x2b4b}));
+    }
+    void theSecondProductNumberIsNotLookedForWhenTheFirstOneIsOpened()
+    {
+        state().present = {0x2b18, 0x2b4b};
+        galleon::HidTransport transport(0x1b1c, std::vector<std::uint16_t>{0x2b18, 0x2b4b}, 0);
+        QVERIFY(transport.open());
+        QCOMPARE(state().asked, (std::vector<unsigned short>{0x2b18}));
+    }
+    void nothingIsOpenedWhenNeitherProductNumberIsThere()
+    {
+        state().present = {0x2b0c}; // the keyboard part only
+        galleon::HidTransport transport(0x1b1c, std::vector<std::uint16_t>{0x2b18, 0x2b4b}, 0);
+        QVERIFY(!transport.open());
+        QVERIFY(!transport.isOpen());
+        QCOMPARE(state().asked, (std::vector<unsigned short>{0x2b18, 0x2b4b}));
+    }
+    void aSingleProductNumberOnlyLooksForThatOne()
+    {
+        state().present = {0x2b4b};
+        galleon::HidTransport transport(0x1b1c, 0x2b18, 0);
+        QVERIFY(!transport.open());
+        QCOMPARE(state().asked, (std::vector<unsigned short>{0x2b18}));
     }
     void everyReadHasAnExplicitZeroTimeout()
     {

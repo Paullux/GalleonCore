@@ -69,7 +69,7 @@ StreamDeck::StreamDeck(std::unique_ptr<Transport> transport, QObject *parent)
 {
     if (!m_transport) {
         m_transport = std::make_unique<HidTransport>(protocol::CorsairVendorId,
-                                                     protocol::StreamDeckProductId,
+                                                     std::vector<std::uint16_t>(protocol::StreamDeckProductIds.begin(), protocol::StreamDeckProductIds.end()),
                                                      protocol::ControlInterface);
     }
 

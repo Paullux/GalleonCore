@@ -45,6 +45,8 @@ Stream Deck module `1b1c:2b18`:
 | MI_02 | 0x000C / 0x0001 consumer | 3 | 0 | 0 | |
 | MI_03 | 0x0059 / 0x0001 | 0 | 0 | 51 | Also a LampArray interface |
 
+**Second product number (issue #291, reported 2026-12-11, not measured by the owner).** One user's `lsusb` shows the module as `1b1c:2b4b` ("CORSAIR GALLEON 100 SD", CachyOS, GalleonCore 1.0.0 from the AUR). His own 0.3.0 build with `2b18` replaced by `2b4b` opened the module, so the same protocol is assumed; no capture or descriptor dump from that unit is in this repository yet. `libgalleon` looks for the module under `2b18` first and then under `2b4b`; the udev rules cover both.
+
 USB product strings (Windows): `1b1c:2b0c` = "CORSAIR GALLEON 100 SD Mechanical Gaming Keyboard", `1b1c:2b18` = "CORSAIR GALLEON 100 SD".
 
 OpenRGB on Windows (user's installed build, version not recorded) lists two entries for the keyboard: "CORSAIR GALLEON 100 SD Mechanical Gaming Keyboard" and "Dynamic Light". OpenRGB's source (checked at commit 96e198a, 2026-10-16) has no Galleon-specific controller and no Corsair V2 entry for `2b0c`, but it has a generic `HIDLampArrayController` that reads usage page 0x59 from the HID report descriptor. So both entries are most likely LampArray devices, one per USB part. Which entry belongs to which part is not confirmed.
