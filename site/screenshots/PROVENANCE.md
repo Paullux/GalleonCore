@@ -59,3 +59,12 @@ live lighting is on, so for these captures a local, uncommitted build of Bosun
 was forced to draw it and to open the GalleonCore mode; the drawing itself is
 the real preview renderer. It is a drawing of the settings, not a photograph of
 the keyboard, and the colours are not tuned on the real LEDs.
+
+## keyboard-sky-day.png
+
+Captured on 15 December 2026 like `keyboard-rainbow.png` (same off-screen run,
+same crop and quantisation), with the Sky appearance and the place 46.5, 3 typed
+in its settings: the reference point of the Lambert-93 projection, a public
+geodetic origin and not a personal location. For this capture the local,
+uncommitted build also fixed the hour of the preview at 13:30 so that the sky
+shows its daytime palette; the real window follows the hour of the computer.
