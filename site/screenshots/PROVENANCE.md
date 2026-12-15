@@ -44,3 +44,18 @@ video), showing the default themes, the Keyboard, Wallpapers, Gaming,
 Screensavers and Dials tabs. `wallpapers.png` shows only the bundled wallpaper
 catalogue. The default theme names are those of the initial themes. The colours
 were quantised to 192 to keep the files small.
+
+## keyboard-lighting.png and keyboard-rainbow.png
+
+Captured on 15 December 2026 by the author's assistant tooling:
+`galleon-bosun --screenshot` rendered off-screen on Linux from a fresh, empty
+configuration (no personal profile, wallpaper or video), on the Keyboard tab in
+GalleonCore mode. The window frame and the status bar were cropped out; nothing
+else was edited, and the colours were quantised to 192 to keep the files small.
+`keyboard-lighting.png` shows the live-lighting settings (live lighting off, as
+on a fresh install). `keyboard-rainbow.png` shows the keyboard and module
+preview with the Rainbow appearance. Bosun draws that preview only while the
+live lighting is on, so for these captures a local, uncommitted build of Bosun
+was forced to draw it and to open the GalleonCore mode; the drawing itself is
+the real preview renderer. It is a drawing of the settings, not a photograph of
+the keyboard, and the colours are not tuned on the real LEDs.
