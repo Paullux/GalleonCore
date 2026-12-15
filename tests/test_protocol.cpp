@@ -64,6 +64,10 @@ private Q_SLOTS:
     {
         QCOMPARE(CorsairVendorId, std::uint16_t{0x1b1c});
         QCOMPARE(StreamDeckProductId, std::uint16_t{0x2b18});
+        // The module is looked for under 2b18 first, then under the number reported in issue #291; the keyboard part is never one of them.
+        QCOMPARE(StreamDeckProductIds.at(0), std::uint16_t{0x2b18});
+        QCOMPARE(StreamDeckProductIds.at(1), std::uint16_t{0x2b4b});
+        QVERIFY(std::ranges::find(StreamDeckProductIds, KeyboardProductId) == StreamDeckProductIds.end());
         QCOMPARE(KeyboardProductId, std::uint16_t{0x2b0c});
     }
     void keysAreDecodedAsChangesOfState()

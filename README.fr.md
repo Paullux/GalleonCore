@@ -380,7 +380,7 @@ Quand un lecteur joue, l'écran affiche le morceau (pochette, titre, artiste, te
 | Partie | ID USB |
 |---|---|
 | Clavier (RVB, touches) | `1b1c:2b0c` |
-| Module Stream Deck | `1b1c:2b18` |
+| Module Stream Deck | `1b1c:2b18` (`1b1c:2b4b` est aussi essayé : signalé par un utilisateur, issue #291) |
 
 Les notes de protocole et les captures vont dans [`docs/protocol/`](docs/protocol/). Les notes de conception détaillées sont dans [`docs/ROADMAP.md`](docs/ROADMAP.md). Les images et vidéos ajoutées au dépôt suivent [`ASSETS.md`](ASSETS.md) (en anglais).
 

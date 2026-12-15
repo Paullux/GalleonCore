@@ -2,6 +2,10 @@
 
 Référence pour reprendre le développement à tout moment, y compris dans une nouvelle session Claude Code. À mettre à jour après chaque fonctionnalité terminée **et** testée (voir « Règle de mise à jour » en bas). Les notes de conception détaillées (protocole, RGB, OpenRGB, Windows) sont dans [docs/ROADMAP.md](docs/ROADMAP.md) ; les règles de code dans [AGENTS.md](AGENTS.md).
 
+### Issue #291 — module Stream Deck vu sous `1b1c:2b4b` — 15 décembre 2026 (code et tests, pas essayé sur ce matériel)
+
+Un utilisateur (CachyOS, AUR, 1.0.0) a un module qui se présente en `1b1c:2b4b` au lieu de `2b18` ; il l'avait contourné en 0.3.0 par `sed` avant compilation. `libgalleon` cherche maintenant le module sous `2b18` puis sous `2b4b` (`StreamDeckProductIds`, `HidTransport` avec une liste de numéros essayés dans l'ordre) et les règles udev couvrent les deux. **Non mesuré par le propriétaire** : le même protocole est supposé d'après le compte rendu de l'utilisateur (son `sed` fonctionnait) ; aucune capture ni descripteur de cette unité n'est dans le dépôt. À confirmer par lui avec une version de test ; demander `lsusb -v -d 1b1c:2b4b` pour documenter le descripteur. Tests : `test_hidtransport` (4 cas : seul `2b4b` présent, `2b18` prioritaire, aucun des deux, numéro unique), `test_protocol`.
+
 ### Promotion après la 1.0.0 et démarches en ligne — 12 décembre 2026
 
 La 1.0.0 est publiée depuis le 11 décembre 2026 (GitHub, PPA noble/resolute, COPR Fedora 43 à rawhide, Setup Windows, AppImage, Arch). Fait le 12 décembre côté site (PR #290 à #295, toutes fusionnées après validation complète et CI verte) : badge de téléchargements de toutes les versions, politique de confidentialité couvrant aussi le logiciel, transparence sur l'usage de l'IA (pages, README, note sous chaque « Nouveautés »), données `SoftwareApplication` en JSON-LD, URLs canoniques et sitemap sans `.html` (Cloudflare Pages répond 308 de `/x.html` vers `/x`).

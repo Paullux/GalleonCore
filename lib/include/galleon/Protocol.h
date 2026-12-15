@@ -22,6 +22,12 @@ namespace galleon::protocol {
 // USB IDs of the Galleon 100 SD (see docs/protocol/README.md).
 inline constexpr std::uint16_t CorsairVendorId = 0x1b1c;
 inline constexpr std::uint16_t StreamDeckProductId = 0x2b18;
+// A second USB product number for the same module, reported by a user whose Galleon 100 SD shows `1b1c:2b4b` in `lsusb` (issue #291, CachyOS, firmware not
+// stated): his own 0.3.0 build with 2b18 replaced by 2b4b opened the module, so the same protocol is assumed. NOT measured by the owner: until a capture from
+// such a module is in docs/protocol/, this is the reporter's word. Tried after 2b18, never instead of it.
+inline constexpr std::uint16_t StreamDeckProductIdAlternate = 0x2b4b;
+// The product numbers the module is looked for under, in the order they are tried.
+inline constexpr std::array<std::uint16_t, 2> StreamDeckProductIds{StreamDeckProductId, StreamDeckProductIdAlternate};
 inline constexpr std::uint16_t KeyboardProductId = 0x2b0c;
 
 // USB interface of the module that carries keys, screen and dials (measured

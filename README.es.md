@@ -373,7 +373,7 @@ Mientras un reproductor está sonando, la pantalla muestra la pista (carátula, 
 | Parte | ID USB |
 |---|---|
 | Teclado (RGB, teclas) | `1b1c:2b0c` |
-| Módulo Stream Deck | `1b1c:2b18` |
+| Módulo Stream Deck | `1b1c:2b18` (también se prueba `1b1c:2b4b`: indicado por un usuario, issue #291) |
 
 Las notas del protocolo y las capturas van en [`docs/protocol/`](docs/protocol/). Las imágenes y los vídeos añadidos al repositorio siguen [`ASSETS.md`](ASSETS.md).
 

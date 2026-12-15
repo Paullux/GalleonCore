@@ -373,7 +373,7 @@ Während ein Player spielt, zeigt der Bildschirm anstelle des Hintergrundbilds d
 | Teil | USB-ID |
 |---|---|
 | Tastatur (RGB, Tasten) | `1b1c:2b0c` |
-| Stream-Deck-Modul | `1b1c:2b18` |
+| Stream-Deck-Modul | `1b1c:2b18` (`1b1c:2b4b` wird ebenfalls versucht: von einem Nutzer gemeldet, Issue #291) |
 
 Protokollnotizen und Mitschnitte gehören nach [`docs/protocol/`](docs/protocol/). Bilder und Videos, die dem Repository hinzugefügt werden, folgen [`ASSETS.md`](ASSETS.md).
 

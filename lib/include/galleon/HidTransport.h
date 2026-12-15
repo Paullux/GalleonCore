@@ -6,6 +6,7 @@
 #include "galleon/Transport.h"
 
 #include <memory>
+#include <vector>
 
 namespace galleon {
 
@@ -17,6 +18,8 @@ class HidTransport final : public Transport
 {
 public:
     HidTransport(std::uint16_t vendorId, std::uint16_t productId, int interfaceNumber = -1);
+    // The same part under several product numbers (a hardware revision may show another one): they are tried in order and the first one found is opened.
+    HidTransport(std::uint16_t vendorId, std::vector<std::uint16_t> productIds, int interfaceNumber = -1);
     ~HidTransport() override;
 
     HidTransport(const HidTransport &) = delete;
@@ -36,7 +39,7 @@ public:
 private:
     struct Device;
     std::uint16_t m_vendorId;
-    std::uint16_t m_productId;
+    std::vector<std::uint16_t> m_productIds;
     int m_interfaceNumber;
     std::unique_ptr<Device> m_device;
     QString m_openedCollection;

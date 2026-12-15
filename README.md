@@ -372,7 +372,7 @@ While a player is playing, the screen shows the track (cover, title, artist, tim
 | Part | USB ID |
 |---|---|
 | Keyboard (RGB, keys) | `1b1c:2b0c` |
-| Stream Deck module | `1b1c:2b18` |
+| Stream Deck module | `1b1c:2b18` (`1b1c:2b4b` is also tried: reported by a user, issue #291) |
 
 Protocol notes and captures go in [`docs/protocol/`](docs/protocol/). Images and videos added to the repository follow [`ASSETS.md`](ASSETS.md).
 
