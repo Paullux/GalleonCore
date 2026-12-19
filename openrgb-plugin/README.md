@@ -24,6 +24,14 @@ What stays true of this folder:
   `usbhid` does not bind them). The measurements it relies on are in
   [`docs/protocol/README.md`](../docs/protocol/README.md).
 - Writes are off unless OpenRGB is started with `GALLEONCORE_WRITE=1`.
+- **Licence.** No OpenRGB source file is copied into this repository: the
+  plugin only includes OpenRGB's `OpenRGBPluginInterface.h` and
+  `RGBControllerInterface.h` from an external checkout (`OPENRGB_SOURCE_DIR`).
+  Checked on 19 December 2026 against OpenRGB's `master` branch: the headers
+  the plugin uses are marked GPL-2.0-or-later in their own header (the
+  project's `LICENSE` file is the GPL v2 text), which is compatible with this
+  folder's GPL-3.0-or-later. Not every OpenRGB file was read; check again
+  before building or distributing a plugin binary.
 - **Do not run it together with `galleond` on the same rings.** Both write
   the dial rings and nothing arbitrates between them (an open point in
   `ROADMAP.md`, section 3). On Windows, Dynamic Lighting and OpenRGB's
