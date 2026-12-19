@@ -1,0 +1,450 @@
+{
+  "language": "de",
+  "model": "de_DE-thorsten-high.onnx",
+  "piper_version": "1.9.2",
+  "synthesis_config": {
+    "length_scale": 1.12,
+    "sentence_silence": 0.28,
+    "normalize_audio": true
+  },
+  "segments": [
+    {
+      "plan": 1,
+      "segment": 1,
+      "text": "Zwölf LCD-Tasten. Zwei Drehregler. Ein Display.",
+      "piper_input": "Zwölf L C D-Tasten. Zwei Drehregler. Ein Display."
+    },
+    {
+      "plan": 2,
+      "segment": 2,
+      "text": "Und Millionen von Farben auf einer Tastatur, die sich individuell gestalten lässt.",
+      "piper_input": "Und Millionen von Farben auf einer Tastatur, die sich individuell gestalten lässt."
+    },
+    {
+      "plan": 3,
+      "segment": 3,
+      "text": "Was wäre, wenn du ihr volles Potenzial unter Linux und Windows ausschöpfen könntest?",
+      "piper_input": "Was wäre, wenn du ihr volles Potenzial unter Linux und Windows ausschöpfen könntest?"
+    },
+    {
+      "plan": 4,
+      "segment": 4,
+      "text": "Willkommen bei GalleonCore. Deine Tastatur. Deine Regeln.",
+      "piper_input": "Willkommen bei Galleon Core. Deine Tastatur. Deine Regeln."
+    },
+    {
+      "plan": 5,
+      "segment": 5,
+      "text": "GalleonCore ist freie und kostenlose Software zur Anpassung deiner Corsair Galleon 100 SD.",
+      "piper_input": "Galleon Core ist freie und kostenlose Software zur Anpassung deiner Corsair Galleon hundert S D."
+    },
+    {
+      "plan": 6,
+      "segment": 6,
+      "text": "Bosun ist für Linux und Windows verfügbar,",
+      "piper_input": "Bosun ist für Linux und Windows verfügbar,"
+    },
+    {
+      "plan": 6,
+      "segment": 7,
+      "text": "mit einem gemeinsamen Softwarekern und systemspezifischen Integrationen.",
+      "piper_input": "mit einem gemeinsamen Softwarekern und systemspezifischen Integrationen."
+    },
+    {
+      "plan": 7,
+      "segment": 8,
+      "text": "Die wichtigsten Funktionen laufen lokal, ohne Benutzerkonto.",
+      "piper_input": "Die wichtigsten Funktionen laufen lokal, ohne Benutzerkonto."
+    },
+    {
+      "plan": 7,
+      "segment": 9,
+      "text": "Das Projekt ist unabhängig von Corsair und Elgato.",
+      "piper_input": "Das Projekt ist unabhängig von Corsair und Elgato."
+    },
+    {
+      "plan": 8,
+      "segment": 10,
+      "text": "Im Zentrum von GalleonCore steht Bosun, deine Konfigurationsoberfläche.",
+      "piper_input": "Im Zentrum von Galleon Core steht Bosun, deine Konfigurationsoberfläche."
+    },
+    {
+      "plan": 8,
+      "segment": 11,
+      "text": "Jeder Tab steht für eine Seite mit zwölf Tasten.",
+      "piper_input": "Jeder Tab steht für eine Seite mit zwölf Tasten."
+    },
+    {
+      "plan": 9,
+      "segment": 12,
+      "text": "Wähle eine Taste, eine Aktion oder eine Anwendung und passe das Symbol und die Beschriftung an.",
+      "piper_input": "Wähle eine Taste, eine Aktion oder eine Anwendung und passe das Symbol und die Beschriftung an."
+    },
+    {
+      "plan": 10,
+      "segment": 13,
+      "text": "Speichere die Konfiguration.",
+      "piper_input": "Speichere die Konfiguration."
+    },
+    {
+      "plan": 10,
+      "segment": 14,
+      "text": "Wenn galleond läuft, werden deine Änderungen direkt an das Modul übertragen.",
+      "piper_input": "Wenn Galleon D läuft, werden deine Änderungen direkt an das Modul übertragen."
+    },
+    {
+      "plan": 11,
+      "segment": 15,
+      "text": "Greife mit einer Taste auf Kurzbefehle, Mediensteuerung oder eine andere Seite zu.",
+      "piper_input": "Greife mit einer Taste auf Kurzbefehle, Mediensteuerung oder eine andere Seite zu."
+    },
+    {
+      "plan": 12,
+      "segment": 16,
+      "text": "Passe Seiten und Themen an deine Arbeitsweise an.",
+      "piper_input": "Passe Seiten und Themen an deine Arbeitsweise an."
+    },
+    {
+      "plan": 12,
+      "segment": 17,
+      "text": "Du kannst eine Konfiguration auch mit anderen Nutzern teilen.",
+      "piper_input": "Du kannst eine Konfiguration auch mit anderen Nutzern teilen."
+    },
+    {
+      "plan": 13,
+      "segment": 18,
+      "text": "Vordefinierte Themen ermöglichen einen schnellen Einstieg: Steuerung, Multimedia und Spiele.",
+      "piper_input": "Vordefinierte Themen ermöglichen einen schnellen Einstieg: Steuerung, Multimedia und Spiele."
+    },
+    {
+      "plan": 14,
+      "segment": 19,
+      "text": "Außerdem gibt es Systemwerkzeuge und einen Ziffernblock.",
+      "piper_input": "Außerdem gibt es Systemwerkzeuge und einen Ziffernblock."
+    },
+    {
+      "plan": 14,
+      "segment": 20,
+      "text": "Passe jedes Thema an deine Bedürfnisse an.",
+      "piper_input": "Passe jedes Thema an deine Bedürfnisse an."
+    },
+    {
+      "plan": 15,
+      "segment": 21,
+      "text": "Wähle ein Hintergrundbild aus der Sammlung oder importiere ein eigenes Bild.",
+      "piper_input": "Wähle ein Hintergrundbild aus der Sammlung oder importiere ein eigenes Bild."
+    },
+    {
+      "plan": 16,
+      "segment": 22,
+      "text": "Ein Bild kann auf alle zwölf LCD-Tasten verteilt werden und so ein Mosaik bilden.",
+      "piper_input": "Ein Bild kann auf alle zwölf L C D-Tasten verteilt werden und so ein Mosaik bilden."
+    },
+    {
+      "plan": 17,
+      "segment": 23,
+      "text": "Zwei Drehregler ergänzen das Modul, mit Bedienelementen und unabhängig einstellbaren Leuchtringen.",
+      "piper_input": "Zwei Drehregler ergänzen das Modul, mit Bedienelementen und unabhängig einstellbaren Leuchtringen."
+    },
+    {
+      "plan": 18,
+      "segment": 24,
+      "text": "Deine Musik begleitet dich bis auf die Tastatur, dank kompatibler Mediaplayer des Systems.",
+      "piper_input": "Deine Musik begleitet dich bis auf die Tastatur, dank kompatibler Mediaplayer des Systems."
+    },
+    {
+      "plan": 19,
+      "segment": 25,
+      "text": "Das Modul kann Cover, Titel und Interpret des gerade abgespielten Musiktitels anzeigen.",
+      "piper_input": "Das Modul kann Cover, Titel und Interpret des gerade abgespielten Musiktitels anzeigen."
+    },
+    {
+      "plan": 20,
+      "segment": 26,
+      "text": "Pausiere die Wiedergabe, setze sie fort oder springe zum nächsten Titel direkt über die Tasten des Moduls.",
+      "piper_input": "Pausiere die Wiedergabe, setze sie fort oder springe zum nächsten Titel direkt über die Tasten des Moduls."
+    },
+    {
+      "plan": 21,
+      "segment": 27,
+      "text": "Die verfügbaren Steuerbefehle hängen vom Player ab.",
+      "piper_input": "Die verfügbaren Steuerbefehle hängen vom Player ab."
+    },
+    {
+      "plan": 21,
+      "segment": 28,
+      "text": "Auch die Lautstärke lässt sich direkt an der Tastatur regeln.",
+      "piper_input": "Auch die Lautstärke lässt sich direkt an der Tastatur regeln."
+    },
+    {
+      "plan": 22,
+      "segment": 29,
+      "text": "Unter Linux kommuniziert GalleonCore mit MPRIS-kompatiblen Playern.",
+      "piper_input": "Unter Linux kommuniziert Galleon Core mit M P R I S-kompatiblen Playern."
+    },
+    {
+      "plan": 22,
+      "segment": 30,
+      "text": "Unter Windows nutzt es native Integrationen.",
+      "piper_input": "Unter Windows nutzt es native Integrationen."
+    },
+    {
+      "plan": 23,
+      "segment": 31,
+      "text": "Wenn es Zeit zum Spielen ist,",
+      "piper_input": "Wenn es Zeit zum Spielen ist,"
+    },
+    {
+      "plan": 23,
+      "segment": 32,
+      "text": "findest du deine Spiele in Bosun und kannst Kurzbefehle auf den LCD-Tasten anordnen.",
+      "piper_input": "findest du deine Spiele in Bosun und kannst Kurzbefehle auf den L C D-Tasten anordnen."
+    },
+    {
+      "plan": 24,
+      "segment": 33,
+      "text": "Der automatische Spielmodus zeigt Informationen zum erkannten Spiel an,",
+      "piper_input": "Der automatische Spielmodus zeigt Informationen zum erkannten Spiel an,"
+    },
+    {
+      "plan": 24,
+      "segment": 34,
+      "text": "sobald die Leistungserfassung eingerichtet ist.",
+      "piper_input": "sobald die Leistungserfassung eingerichtet ist."
+    },
+    {
+      "plan": 25,
+      "segment": 35,
+      "text": "Das Modul wird zum Dashboard: Bilder pro Sekunde,",
+      "piper_input": "Das Modul wird zum Dashboard: Bilder pro Sekunde,"
+    },
+    {
+      "plan": 25,
+      "segment": 36,
+      "text": "Auslastung von CPU und GPU sowie verfügbare Temperaturwerte.",
+      "piper_input": "Auslastung von C P U und G P U sowie verfügbare Temperaturwerte."
+    },
+    {
+      "plan": 26,
+      "segment": 37,
+      "text": "Unter Linux liefern MangoHud und ein eingerichteter Launcher die Messwerte.",
+      "piper_input": "Unter Linux liefern Mango Hud und ein eingerichteter Launcher die Messwerte."
+    },
+    {
+      "plan": 26,
+      "segment": 38,
+      "text": "Unter Windows nutzt GalleonCore PresentMon.",
+      "piper_input": "Unter Windows nutzt Galleon Core Present Mon."
+    },
+    {
+      "plan": 27,
+      "segment": 39,
+      "text": "Während einer aktiven Erfassung bleibt das Modul wach.",
+      "piper_input": "Während einer aktiven Erfassung bleibt das Modul wach."
+    },
+    {
+      "plan": 27,
+      "segment": 40,
+      "text": "Die Messwerte hängen von der Hardware und den verfügbaren Sensoren ab.",
+      "piper_input": "Die Messwerte hängen von der Hardware und den verfügbaren Sensoren ab."
+    },
+    {
+      "plan": 28,
+      "segment": 41,
+      "text": "Das Display des Moduls wird auch zu einer persönlichen Informationsanzeige.",
+      "piper_input": "Das Display des Moduls wird auch zu einer persönlichen Informationsanzeige."
+    },
+    {
+      "plan": 29,
+      "segment": 42,
+      "text": "Sieh die Uhrzeit, Systeminformationen oder das Wetter, abhängig von den verfügbaren Daten.",
+      "piper_input": "Sieh die Uhrzeit, Systeminformationen oder das Wetter, abhängig von den verfügbaren Daten."
+    },
+    {
+      "plan": 30,
+      "segment": 43,
+      "text": "Wähle das Bildschirmschonervideo und die Wartezeit.",
+      "piper_input": "Wähle das Bildschirmschonervideo und die Wartezeit."
+    },
+    {
+      "plan": 30,
+      "segment": 44,
+      "text": "Auf Wunsch kannst du die Tastaturbeleuchtung daran koppeln.",
+      "piper_input": "Auf Wunsch kannst du die Tastaturbeleuchtung daran koppeln."
+    },
+    {
+      "plan": 31,
+      "segment": 45,
+      "text": "Dasselbe Video erstreckt sich über das Display und die LCD-Tasten.",
+      "piper_input": "Dasselbe Video erstreckt sich über das Display und die L C D-Tasten."
+    },
+    {
+      "plan": 31,
+      "segment": 46,
+      "text": "Jede RGB-Taste übernimmt eine Farbe aus dem Bild.",
+      "piper_input": "Jede R G B-Taste übernimmt eine Farbe aus dem Bild."
+    },
+    {
+      "plan": 32,
+      "segment": 47,
+      "text": "Sobald eine Interaktion den Bildschirmschoner beendet, kehrt die Tastatur zu ihrer Beleuchtung zurück.",
+      "piper_input": "Sobald eine Interaktion den Bildschirmschoner beendet, kehrt die Tastatur zu ihrer Beleuchtung zurück."
+    },
+    {
+      "plan": 33,
+      "segment": 48,
+      "text": "GalleonCore geht über das Modul hinaus.",
+      "piper_input": "Galleon Core geht über das Modul hinaus."
+    },
+    {
+      "plan": 33,
+      "segment": 49,
+      "text": "Passe auch die Tastaturbeleuchtung in Echtzeit an.",
+      "piper_input": "Passe auch die Tastaturbeleuchtung in Echtzeit an."
+    },
+    {
+      "plan": 34,
+      "segment": 50,
+      "text": "In Bosun kannst du Farben auswählen und die Tastaturbeleuchtung in der Vorschau betrachten.",
+      "piper_input": "In Bosun kannst du Farben auswählen und die Tastaturbeleuchtung in der Vorschau betrachten."
+    },
+    {
+      "plan": 35,
+      "segment": 51,
+      "text": "Erstelle Animationen mit eigenen Effekten, zum Beispiel eine Farbe, die sanft auf- und abblendet.",
+      "piper_input": "Erstelle Animationen mit eigenen Effekten, zum Beispiel eine Farbe, die sanft auf- und abblendet."
+    },
+    {
+      "plan": 36,
+      "segment": 52,
+      "text": "Eine Lichtwelle kann je nach Effekteinstellung über die Tasten laufen.",
+      "piper_input": "Eine Lichtwelle kann je nach Effekteinstellung über die Tasten laufen."
+    },
+    {
+      "plan": 37,
+      "segment": 53,
+      "text": "Der Regenbogenmodus lässt Farben über die Tastatur und ihre Lichtleiste wandern.",
+      "piper_input": "Der Regenbogenmodus lässt Farben über die Tastatur und ihre Lichtleiste wandern."
+    },
+    {
+      "plan": 38,
+      "segment": 54,
+      "text": "Der Himmelsmodus verändert die Farbpalette im Tagesverlauf,",
+      "piper_input": "Der Himmelsmodus verändert die Farbpalette im Tagesverlauf,"
+    },
+    {
+      "plan": 38,
+      "segment": 55,
+      "text": "abhängig von der Uhrzeit und auf Wunsch von einem gewählten Ort.",
+      "piper_input": "abhängig von der Uhrzeit und auf Wunsch von einem gewählten Ort."
+    },
+    {
+      "plan": 39,
+      "segment": 56,
+      "text": "Die Beleuchtung kann auf Tastendruck reagieren,",
+      "piper_input": "Die Beleuchtung kann auf Tastendruck reagieren,"
+    },
+    {
+      "plan": 39,
+      "segment": 57,
+      "text": "mit einem Leuchten oder einer Welle, die allmählich verblasst.",
+      "piper_input": "mit einem Leuchten oder einer Welle, die allmählich verblasst."
+    },
+    {
+      "plan": 41,
+      "segment": 58,
+      "text": "Reaktive Beleuchtung wirft eine Frage auf:",
+      "piper_input": "Reaktive Beleuchtung wirft eine Frage auf:"
+    },
+    {
+      "plan": 41,
+      "segment": 59,
+      "text": "Was passiert mit den Informationen über die verwendeten Tasten?",
+      "piper_input": "Was passiert mit den Informationen über die verwendeten Tasten?"
+    },
+    {
+      "plan": 42,
+      "segment": 60,
+      "text": "Der Hardwarezugriff ist zentral organisiert.",
+      "piper_input": "Der Hardwarezugriff ist zentral organisiert."
+    },
+    {
+      "plan": 42,
+      "segment": 61,
+      "text": "Bosun konfiguriert, galleond steuert und libgalleon kommuniziert mit der Tastatur.",
+      "piper_input": "Bosun konfiguriert, Galleon D steuert und lib Galleon kommuniziert mit der Tastatur."
+    },
+    {
+      "plan": 43,
+      "segment": 62,
+      "text": "Anwendungen können über eine kontrollierte Schnittstelle Lichteffekte anfordern,",
+      "piper_input": "Anwendungen können über eine kontrollierte Schnittstelle Lichteffekte anfordern,"
+    },
+    {
+      "plan": 43,
+      "segment": 63,
+      "text": "ohne Tastendrücke, ihre Reihenfolge oder ihren Verlauf zu erhalten.",
+      "piper_input": "ohne Tastendrücke, ihre Reihenfolge oder ihren Verlauf zu erhalten."
+    },
+    {
+      "plan": 44,
+      "segment": 64,
+      "text": "GalleonCore entstand aus einem persönlichen Bedürfnis:",
+      "piper_input": "Galleon Core entstand aus einem persönlichen Bedürfnis:"
+    },
+    {
+      "plan": 44,
+      "segment": 65,
+      "text": "diese Tastatur unter Linux vollständig nutzen zu können.",
+      "piper_input": "diese Tastatur unter Linux vollständig nutzen zu können."
+    },
+    {
+      "plan": 45,
+      "segment": 66,
+      "text": "Der Code, die Protokolldokumentation und die automatisierten Prüfungen sind öffentlich.",
+      "piper_input": "Der Code, die Protokolldokumentation und die automatisierten Prüfungen sind öffentlich."
+    },
+    {
+      "plan": 45,
+      "segment": 67,
+      "text": "Das Projekt entwickelt sich offen weiter.",
+      "piper_input": "Das Projekt entwickelt sich offen weiter."
+    },
+    {
+      "plan": 46,
+      "segment": 68,
+      "text": "Dank der Rückmeldungen und Beiträge der Community geht das Abenteuer weiter.",
+      "piper_input": "Dank der Rückmeldungen und Beiträge der Community geht das Abenteuer weiter."
+    },
+    {
+      "plan": 47,
+      "segment": 69,
+      "text": "GalleonCore ist kostenlos für Linux und Windows verfügbar.",
+      "piper_input": "Galleon Core ist kostenlos für Linux und Windows verfügbar."
+    },
+    {
+      "plan": 47,
+      "segment": 70,
+      "text": "Auf der offiziellen Website findest du die passenden Downloads für dein System.",
+      "piper_input": "Auf der offiziellen Website findest du die passenden Downloads für dein System."
+    },
+    {
+      "plan": 48,
+      "segment": 71,
+      "text": "Dort findest du auch das Benutzerhandbuch.",
+      "piper_input": "Dort findest du auch das Benutzerhandbuch."
+    },
+    {
+      "plan": 48,
+      "segment": 72,
+      "text": "Wenn du mitwirken möchtest, besuche das Projekt auf GitHub.",
+      "piper_input": "Wenn du mitwirken möchtest, besuche das Projekt auf GitHub."
+    },
+    {
+      "plan": 49,
+      "segment": 73,
+      "text": "GalleonCore. Deine Tastatur. Deine Regeln.",
+      "piper_input": "Galleon Core. Deine Tastatur. Deine Regeln."
+    }
+  ]
+}

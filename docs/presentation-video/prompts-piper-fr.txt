@@ -1,0 +1,217 @@
+Piper TTS 1.9.2 | fr_FR-siwis-medium.onnx
+length_scale=1.12 | sentence_silence=0.28 | normalize_audio=True
+
+Textes exacts transmis à Piper, dans l’ordre du montage.
+
+Plan 01 / segment 01
+Douze touches L C D. Deux molettes. Un écran.
+
+Plan 02 / segment 02
+Et des millions de couleurs, sur un clavier pensé pour la personnalisation.
+
+Plan 03 / segment 03
+Et si vous pouviez en libérer tout le potentiel, sous Linux comme sous Windows ?
+
+Plan 04 / segment 04
+Bienvenue dans Galleon Core. Votre clavier. Vos règles.
+
+Plan 05 / segment 05
+Galleon Core est un logiciel libre et gratuit, développé pour personnaliser votre Corsair Galleon cent S D.
+
+Plan 06 / segment 06
+Bo-sun est disponible sous Linux et Windows,
+
+Plan 06 / segment 07
+avec le même cœur logiciel et des intégrations adaptées au système.
+
+Plan 07 / segment 08
+Les fonctions principales fonctionnent localement, sans compte utilisateur.
+
+Plan 07 / segment 09
+Le projet est indépendant de Corsair et d'Elgato.
+
+Plan 08 / segment 10
+Au cœur de Galleon Core se trouve Bo-sun, votre interface de configuration.
+
+Plan 08 / segment 11
+Chaque onglet correspond à une page de douze touches.
+
+Plan 09 / segment 12
+Sélectionnez une touche, choisissez une action ou une application,
+
+Plan 09 / segment 13
+et personnalisez son icône et son intitulé.
+
+Plan 10 / segment 14
+Enregistrez la configuration.
+
+Plan 10 / segment 15
+Lorsque Galleon D fonctionne, vos modifications sont transmises directement au module.
+
+Plan 11 / segment 16
+Vous pouvez retrouver vos raccourcis, vos commandes multimédias,
+
+Plan 11 / segment 17
+ou accéder à une autre page depuis une touche.
+
+Plan 12 / segment 18
+Organisez les pages et les thèmes selon vos usages.
+
+Plan 12 / segment 19
+Une configuration peut aussi être partagée avec d'autres utilisateurs.
+
+Plan 13 / segment 20
+Plusieurs thèmes prédéfinis permettent de découvrir rapidement le module : contrôle, multimédia et jeux.
+
+Plan 14 / segment 21
+Retrouvez aussi les outils système et le pavé numérique, puis adaptez chaque thème à vos besoins.
+
+Plan 15 / segment 22
+Choisissez un fond d'écran dans le catalogue, ou importez une image personnelle.
+
+Plan 16 / segment 23
+Une image peut être répartie entre les douze touches L C D pour former une mosaïque.
+
+Plan 17 / segment 24
+Les molettes complètent le module,
+
+Plan 17 / segment 25
+avec leurs commandes et leurs anneaux lumineux réglables indépendamment.
+
+Plan 18 / segment 26
+Votre musique vous accompagne jusque sur le clavier grâce aux lecteurs compatibles du système.
+
+Plan 19 / segment 27
+Le module peut afficher la pochette, le titre et l'artiste du morceau en cours de lecture.
+
+Plan 20 / segment 28
+Mettez en pause, reprenez la lecture ou passez à la piste suivante depuis les touches du module.
+
+Plan 21 / segment 29
+Les commandes disponibles dépendent du lecteur.
+
+Plan 21 / segment 30
+Vous pouvez aussi régler le volume directement depuis le clavier.
+
+Plan 22 / segment 31
+Sous Linux, Galleon Core communique avec les lecteurs M P R I S ;
+
+Plan 22 / segment 32
+sous Windows, le projet utilise les intégrations natives.
+
+Plan 23 / segment 33
+Lorsque vient le moment de jouer,
+
+Plan 23 / segment 34
+retrouvez vos jeux dans Bo-sun et organisez vos raccourcis sur les touches L C D.
+
+Plan 24 / segment 35
+Le mode jeu automatique affiche les informations du jeu détecté,
+
+Plan 24 / segment 36
+lorsque la capture de performances est configurée.
+
+Plan 25 / segment 37
+Le module devient un tableau de bord : images par seconde,
+
+Plan 25 / segment 38
+charge du processeur et de la carte graphique, températures disponibles.
+
+Plan 26 / segment 39
+Sous Linux, Mango Hud et un lanceur préparé fournissent les mesures.
+
+Plan 26 / segment 40
+Sous Windows, Galleon Core s'appuie sur Présente Mon.
+
+Plan 27 / segment 41
+Pendant une capture active, la veille du module est suspendue.
+
+Plan 27 / segment 42
+Les mesures dépendent du matériel et des capteurs disponibles.
+
+Plan 28 / segment 43
+L'écran du module devient aussi un espace d'information personnalisé.
+
+Plan 29 / segment 44
+Retrouvez l'heure, les informations système ou la météo selon les données disponibles.
+
+Plan 30 / segment 45
+Choisissez la vidéo de veille, son délai, et activez si vous le souhaitez le suivi par le clavier.
+
+Plan 31 / segment 46
+La même vidéo s'étend sur l'écran et les touches L C D.
+
+Plan 31 / segment 47
+Chaque touche R V B reprend une couleur de l'image.
+
+Plan 32 / segment 48
+Lorsqu'une interaction met fin à la veille, le clavier retrouve son éclairage.
+
+Plan 33 / segment 49
+Galleon Core ne s'arrête pas au module.
+
+Plan 33 / segment 50
+Personnalisez aussi l'éclairage du clavier, en direct.
+
+Plan 34 / segment 51
+Bo-sun permet de sélectionner vos couleurs et de prévisualiser le rendu sur le clavier.
+
+Plan 35 / segment 52
+Composez des animations avec les effets personnalisés, par exemple une couleur qui respire.
+
+Plan 36 / segment 53
+Une vague de lumière peut traverser les touches, selon les réglages de votre effet.
+
+Plan 37 / segment 54
+L'arc-en-ciel anime les couleurs à travers le clavier et sa barre lumineuse.
+
+Plan 38 / segment 55
+Le mode ciel fait évoluer la palette au rythme de la journée,
+
+Plan 38 / segment 56
+selon l'heure et, si vous le souhaitez, une position choisie.
+
+Plan 39 / segment 57
+L'éclairage peut réagir à la frappe, avec une lueur ou une onde qui disparaît progressivement.
+
+Plan 41 / segment 58
+Un éclairage réactif soulève une question : que deviennent les informations liées aux touches utilisées ?
+
+Plan 42 / segment 59
+L'accès matériel est centralisé dans l'architecture Galleon Core.
+
+Plan 42 / segment 60
+Bo-sun configure, Galleon D commande, lib Galleon dialogue avec le clavier.
+
+Plan 43 / segment 61
+Les applications peuvent demander des effets lumineux par une interface encadrée,
+
+Plan 43 / segment 62
+sans recevoir vos frappes, leur ordre ni leur historique.
+
+Plan 44 / segment 63
+Galleon Core est né d'un besoin personnel : utiliser pleinement ce clavier sous Linux.
+
+Plan 45 / segment 64
+Le code, la documentation du protocole et les contrôles automatisés sont publics.
+
+Plan 45 / segment 65
+Le projet évolue ouvertement.
+
+Plan 46 / segment 66
+Grâce aux retours et aux contributions de la communauté, l'aventure continue.
+
+Plan 47 / segment 67
+Galleon Core est disponible gratuitement sous Linux et Windows.
+
+Plan 47 / segment 68
+Retrouvez les téléchargements adaptés à votre système sur le site officiel.
+
+Plan 48 / segment 69
+Vous y trouverez aussi le guide utilisateur.
+
+Plan 48 / segment 70
+Pour participer à son évolution, rejoignez le projet sur GitHub.
+
+Plan 49 / segment 71
+Galleon Core. Votre clavier. Vos règles.

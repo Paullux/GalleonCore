@@ -1,0 +1,223 @@
+Piper TTS 1.9.2 | de_DE-thorsten-high.onnx
+length_scale=1.12 | sentence_silence=0.28 | normalize_audio=True
+
+Textes exacts transmis à Piper, dans l’ordre du montage.
+
+Plan 01 / segment 01
+Zwölf L C D-Tasten. Zwei Drehregler. Ein Display.
+
+Plan 02 / segment 02
+Und Millionen von Farben auf einer Tastatur, die sich individuell gestalten lässt.
+
+Plan 03 / segment 03
+Was wäre, wenn du ihr volles Potenzial unter Linux und Windows ausschöpfen könntest?
+
+Plan 04 / segment 04
+Willkommen bei Galleon Core. Deine Tastatur. Deine Regeln.
+
+Plan 05 / segment 05
+Galleon Core ist freie und kostenlose Software zur Anpassung deiner Corsair Galleon hundert S D.
+
+Plan 06 / segment 06
+Bosun ist für Linux und Windows verfügbar,
+
+Plan 06 / segment 07
+mit einem gemeinsamen Softwarekern und systemspezifischen Integrationen.
+
+Plan 07 / segment 08
+Die wichtigsten Funktionen laufen lokal, ohne Benutzerkonto.
+
+Plan 07 / segment 09
+Das Projekt ist unabhängig von Corsair und Elgato.
+
+Plan 08 / segment 10
+Im Zentrum von Galleon Core steht Bosun, deine Konfigurationsoberfläche.
+
+Plan 08 / segment 11
+Jeder Tab steht für eine Seite mit zwölf Tasten.
+
+Plan 09 / segment 12
+Wähle eine Taste, eine Aktion oder eine Anwendung und passe das Symbol und die Beschriftung an.
+
+Plan 10 / segment 13
+Speichere die Konfiguration.
+
+Plan 10 / segment 14
+Wenn Galleon D läuft, werden deine Änderungen direkt an das Modul übertragen.
+
+Plan 11 / segment 15
+Greife mit einer Taste auf Kurzbefehle, Mediensteuerung oder eine andere Seite zu.
+
+Plan 12 / segment 16
+Passe Seiten und Themen an deine Arbeitsweise an.
+
+Plan 12 / segment 17
+Du kannst eine Konfiguration auch mit anderen Nutzern teilen.
+
+Plan 13 / segment 18
+Vordefinierte Themen ermöglichen einen schnellen Einstieg: Steuerung, Multimedia und Spiele.
+
+Plan 14 / segment 19
+Außerdem gibt es Systemwerkzeuge und einen Ziffernblock.
+
+Plan 14 / segment 20
+Passe jedes Thema an deine Bedürfnisse an.
+
+Plan 15 / segment 21
+Wähle ein Hintergrundbild aus der Sammlung oder importiere ein eigenes Bild.
+
+Plan 16 / segment 22
+Ein Bild kann auf alle zwölf L C D-Tasten verteilt werden und so ein Mosaik bilden.
+
+Plan 17 / segment 23
+Zwei Drehregler ergänzen das Modul, mit Bedienelementen und unabhängig einstellbaren Leuchtringen.
+
+Plan 18 / segment 24
+Deine Musik begleitet dich bis auf die Tastatur, dank kompatibler Mediaplayer des Systems.
+
+Plan 19 / segment 25
+Das Modul kann Cover, Titel und Interpret des gerade abgespielten Musiktitels anzeigen.
+
+Plan 20 / segment 26
+Pausiere die Wiedergabe, setze sie fort oder springe zum nächsten Titel direkt über die Tasten des Moduls.
+
+Plan 21 / segment 27
+Die verfügbaren Steuerbefehle hängen vom Player ab.
+
+Plan 21 / segment 28
+Auch die Lautstärke lässt sich direkt an der Tastatur regeln.
+
+Plan 22 / segment 29
+Unter Linux kommuniziert Galleon Core mit M P R I S-kompatiblen Playern.
+
+Plan 22 / segment 30
+Unter Windows nutzt es native Integrationen.
+
+Plan 23 / segment 31
+Wenn es Zeit zum Spielen ist,
+
+Plan 23 / segment 32
+findest du deine Spiele in Bosun und kannst Kurzbefehle auf den L C D-Tasten anordnen.
+
+Plan 24 / segment 33
+Der automatische Spielmodus zeigt Informationen zum erkannten Spiel an,
+
+Plan 24 / segment 34
+sobald die Leistungserfassung eingerichtet ist.
+
+Plan 25 / segment 35
+Das Modul wird zum Dashboard: Bilder pro Sekunde,
+
+Plan 25 / segment 36
+Auslastung von C P U und G P U sowie verfügbare Temperaturwerte.
+
+Plan 26 / segment 37
+Unter Linux liefern Mango Hud und ein eingerichteter Launcher die Messwerte.
+
+Plan 26 / segment 38
+Unter Windows nutzt Galleon Core Present Mon.
+
+Plan 27 / segment 39
+Während einer aktiven Erfassung bleibt das Modul wach.
+
+Plan 27 / segment 40
+Die Messwerte hängen von der Hardware und den verfügbaren Sensoren ab.
+
+Plan 28 / segment 41
+Das Display des Moduls wird auch zu einer persönlichen Informationsanzeige.
+
+Plan 29 / segment 42
+Sieh die Uhrzeit, Systeminformationen oder das Wetter, abhängig von den verfügbaren Daten.
+
+Plan 30 / segment 43
+Wähle das Bildschirmschonervideo und die Wartezeit.
+
+Plan 30 / segment 44
+Auf Wunsch kannst du die Tastaturbeleuchtung daran koppeln.
+
+Plan 31 / segment 45
+Dasselbe Video erstreckt sich über das Display und die L C D-Tasten.
+
+Plan 31 / segment 46
+Jede R G B-Taste übernimmt eine Farbe aus dem Bild.
+
+Plan 32 / segment 47
+Sobald eine Interaktion den Bildschirmschoner beendet, kehrt die Tastatur zu ihrer Beleuchtung zurück.
+
+Plan 33 / segment 48
+Galleon Core geht über das Modul hinaus.
+
+Plan 33 / segment 49
+Passe auch die Tastaturbeleuchtung in Echtzeit an.
+
+Plan 34 / segment 50
+In Bosun kannst du Farben auswählen und die Tastaturbeleuchtung in der Vorschau betrachten.
+
+Plan 35 / segment 51
+Erstelle Animationen mit eigenen Effekten, zum Beispiel eine Farbe, die sanft auf- und abblendet.
+
+Plan 36 / segment 52
+Eine Lichtwelle kann je nach Effekteinstellung über die Tasten laufen.
+
+Plan 37 / segment 53
+Der Regenbogenmodus lässt Farben über die Tastatur und ihre Lichtleiste wandern.
+
+Plan 38 / segment 54
+Der Himmelsmodus verändert die Farbpalette im Tagesverlauf,
+
+Plan 38 / segment 55
+abhängig von der Uhrzeit und auf Wunsch von einem gewählten Ort.
+
+Plan 39 / segment 56
+Die Beleuchtung kann auf Tastendruck reagieren,
+
+Plan 39 / segment 57
+mit einem Leuchten oder einer Welle, die allmählich verblasst.
+
+Plan 41 / segment 58
+Reaktive Beleuchtung wirft eine Frage auf:
+
+Plan 41 / segment 59
+Was passiert mit den Informationen über die verwendeten Tasten?
+
+Plan 42 / segment 60
+Der Hardwarezugriff ist zentral organisiert.
+
+Plan 42 / segment 61
+Bosun konfiguriert, Galleon D steuert und lib Galleon kommuniziert mit der Tastatur.
+
+Plan 43 / segment 62
+Anwendungen können über eine kontrollierte Schnittstelle Lichteffekte anfordern,
+
+Plan 43 / segment 63
+ohne Tastendrücke, ihre Reihenfolge oder ihren Verlauf zu erhalten.
+
+Plan 44 / segment 64
+Galleon Core entstand aus einem persönlichen Bedürfnis:
+
+Plan 44 / segment 65
+diese Tastatur unter Linux vollständig nutzen zu können.
+
+Plan 45 / segment 66
+Der Code, die Protokolldokumentation und die automatisierten Prüfungen sind öffentlich.
+
+Plan 45 / segment 67
+Das Projekt entwickelt sich offen weiter.
+
+Plan 46 / segment 68
+Dank der Rückmeldungen und Beiträge der Community geht das Abenteuer weiter.
+
+Plan 47 / segment 69
+Galleon Core ist kostenlos für Linux und Windows verfügbar.
+
+Plan 47 / segment 70
+Auf der offiziellen Website findest du die passenden Downloads für dein System.
+
+Plan 48 / segment 71
+Dort findest du auch das Benutzerhandbuch.
+
+Plan 48 / segment 72
+Wenn du mitwirken möchtest, besuche das Projekt auf GitHub.
+
+Plan 49 / segment 73
+Galleon Core. Deine Tastatur. Deine Regeln.

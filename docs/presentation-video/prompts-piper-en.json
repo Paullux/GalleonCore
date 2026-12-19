@@ -1,0 +1,384 @@
+{
+  "language": "en",
+  "model": "en_GB-jenny_dioco-medium.onnx",
+  "piper_version": "1.9.2",
+  "synthesis_config": {
+    "length_scale": 1.12,
+    "sentence_silence": 0.28,
+    "normalize_audio": true
+  },
+  "segments": [
+    {
+      "plan": 1,
+      "segment": 1,
+      "text": "Twelve LCD keys. Two dials. One screen.",
+      "piper_input": "Twelve L C D keys. Two dials. One screen."
+    },
+    {
+      "plan": 2,
+      "segment": 2,
+      "text": "And millions of colours, on a keyboard built for customisation.",
+      "piper_input": "And millions of colours, on a keyboard built for customisation."
+    },
+    {
+      "plan": 3,
+      "segment": 3,
+      "text": "What if you could unlock its potential on Linux and Windows?",
+      "piper_input": "What if you could unlock its potential on Linux and Windows?"
+    },
+    {
+      "plan": 4,
+      "segment": 4,
+      "text": "Welcome to GalleonCore. Your keyboard. Your rules.",
+      "piper_input": "Welcome to Galleon Core. Your keyboard. Your rules."
+    },
+    {
+      "plan": 5,
+      "segment": 5,
+      "text": "GalleonCore is free and open-source software for customising your Corsair Galleon 100 SD.",
+      "piper_input": "Galleon Core is free and open-source software for customising your Corsair Galleon one hundred S D."
+    },
+    {
+      "plan": 6,
+      "segment": 6,
+      "text": "Bosun runs on Linux and Windows, with a shared core and platform-specific integrations.",
+      "piper_input": "Bosun runs on Linux and Windows, with a shared core and platform-specific integrations."
+    },
+    {
+      "plan": 7,
+      "segment": 7,
+      "text": "Core features run locally, without an account.",
+      "piper_input": "Core features run locally, without an account."
+    },
+    {
+      "plan": 7,
+      "segment": 8,
+      "text": "The project is independent of Corsair and Elgato.",
+      "piper_input": "The project is independent of Corsair and Elgato."
+    },
+    {
+      "plan": 8,
+      "segment": 9,
+      "text": "At the heart of GalleonCore is Bosun, your configuration interface.",
+      "piper_input": "At the heart of Galleon Core is Bosun, your configuration interface."
+    },
+    {
+      "plan": 8,
+      "segment": 10,
+      "text": "Each tab represents a page of twelve keys.",
+      "piper_input": "Each tab represents a page of twelve keys."
+    },
+    {
+      "plan": 9,
+      "segment": 11,
+      "text": "Select a key, choose an action or an app, and customise its icon and label.",
+      "piper_input": "Select a key, choose an action or an app, and customise its icon and label."
+    },
+    {
+      "plan": 10,
+      "segment": 12,
+      "text": "Save your configuration.",
+      "piper_input": "Save your configuration."
+    },
+    {
+      "plan": 10,
+      "segment": 13,
+      "text": "When galleond is running, your changes reach the module directly.",
+      "piper_input": "When Galleon D is running, your changes reach the module directly."
+    },
+    {
+      "plan": 11,
+      "segment": 14,
+      "text": "Access shortcuts, media controls, or another page with a single key.",
+      "piper_input": "Access shortcuts, media controls, or another page with a single key."
+    },
+    {
+      "plan": 12,
+      "segment": 15,
+      "text": "Organise pages and themes around your workflow.",
+      "piper_input": "Organise pages and themes around your workflow."
+    },
+    {
+      "plan": 12,
+      "segment": 16,
+      "text": "You can also share a configuration with others.",
+      "piper_input": "You can also share a configuration with others."
+    },
+    {
+      "plan": 13,
+      "segment": 17,
+      "text": "Starter themes help you explore the module: control, multimedia and games.",
+      "piper_input": "Starter themes help you explore the module: control, multimedia and games."
+    },
+    {
+      "plan": 14,
+      "segment": 18,
+      "text": "Find system tools and a numeric keypad, then adapt each theme to your needs.",
+      "piper_input": "Find system tools and a numeric keypad, then adapt each theme to your needs."
+    },
+    {
+      "plan": 15,
+      "segment": 19,
+      "text": "Choose a wallpaper from the collection, or import your own image.",
+      "piper_input": "Choose a wallpaper from the collection, or import your own image."
+    },
+    {
+      "plan": 16,
+      "segment": 20,
+      "text": "An image can span all twelve LCD keys as a mosaic.",
+      "piper_input": "An image can span all twelve L C D keys as a mosaic."
+    },
+    {
+      "plan": 17,
+      "segment": 21,
+      "text": "Two dials complete the module, with controls and independently configurable light rings.",
+      "piper_input": "Two dials complete the module, with controls and independently configurable light rings."
+    },
+    {
+      "plan": 18,
+      "segment": 22,
+      "text": "Your music follows you to the keyboard through compatible system media players.",
+      "piper_input": "Your music follows you to the keyboard through compatible system media players."
+    },
+    {
+      "plan": 19,
+      "segment": 23,
+      "text": "The module can show the cover art, title and artist of the track now playing.",
+      "piper_input": "The module can show the cover art, title and artist of the track now playing."
+    },
+    {
+      "plan": 20,
+      "segment": 24,
+      "text": "Pause, resume or skip to the next track directly from the module keys.",
+      "piper_input": "Pause, resume or skip to the next track directly from the module keys."
+    },
+    {
+      "plan": 21,
+      "segment": 25,
+      "text": "Available commands depend on the player.",
+      "piper_input": "Available commands depend on the player."
+    },
+    {
+      "plan": 21,
+      "segment": 26,
+      "text": "You can also adjust volume from the keyboard.",
+      "piper_input": "You can also adjust volume from the keyboard."
+    },
+    {
+      "plan": 22,
+      "segment": 27,
+      "text": "On Linux, GalleonCore uses MPRIS-compatible players;",
+      "piper_input": "On Linux, Galleon Core uses M P R I S-compatible players;"
+    },
+    {
+      "plan": 22,
+      "segment": 28,
+      "text": "on Windows, it uses native integrations.",
+      "piper_input": "on Windows, it uses native integrations."
+    },
+    {
+      "plan": 23,
+      "segment": 29,
+      "text": "When it is time to play, find your games in Bosun and organise shortcuts on the LCD keys.",
+      "piper_input": "When it is time to play, find your games in Bosun and organise shortcuts on the L C D keys."
+    },
+    {
+      "plan": 24,
+      "segment": 30,
+      "text": "Automatic game mode displays information for the detected game once performance capture is configured.",
+      "piper_input": "Automatic game mode displays information for the detected game once performance capture is configured."
+    },
+    {
+      "plan": 25,
+      "segment": 31,
+      "text": "The module becomes a dashboard: frames per second, CPU and GPU load, and available temperatures.",
+      "piper_input": "The module becomes a dashboard: frames per second, C P U and G P U load, and available temperatures."
+    },
+    {
+      "plan": 26,
+      "segment": 32,
+      "text": "On Linux, MangoHud and a configured launcher provide measurements.",
+      "piper_input": "On Linux, Mango Hud and a configured launcher provide measurements."
+    },
+    {
+      "plan": 26,
+      "segment": 33,
+      "text": "On Windows, GalleonCore uses PresentMon.",
+      "piper_input": "On Windows, Galleon Core uses Present Mon."
+    },
+    {
+      "plan": 27,
+      "segment": 34,
+      "text": "While a capture is active, the module stays awake.",
+      "piper_input": "While a capture is active, the module stays awake."
+    },
+    {
+      "plan": 27,
+      "segment": 35,
+      "text": "Measurements depend on your hardware and available sensors.",
+      "piper_input": "Measurements depend on your hardware and available sensors."
+    },
+    {
+      "plan": 28,
+      "segment": 36,
+      "text": "The module screen can also become a personal information display.",
+      "piper_input": "The module screen can also become a personal information display."
+    },
+    {
+      "plan": 29,
+      "segment": 37,
+      "text": "See the time, system information or weather, depending on available data.",
+      "piper_input": "See the time, system information or weather, depending on available data."
+    },
+    {
+      "plan": 30,
+      "segment": 38,
+      "text": "Choose a screensaver video and timeout, and optionally enable keyboard following.",
+      "piper_input": "Choose a screensaver video and timeout, and optionally enable keyboard following."
+    },
+    {
+      "plan": 31,
+      "segment": 39,
+      "text": "The same video spans the screen and LCD keys.",
+      "piper_input": "The same video spans the screen and L C D keys."
+    },
+    {
+      "plan": 31,
+      "segment": 40,
+      "text": "Each RGB key picks up a colour from the image.",
+      "piper_input": "Each R G B key picks up a colour from the image."
+    },
+    {
+      "plan": 32,
+      "segment": 41,
+      "text": "When an interaction ends the screensaver, the keyboard returns to its lighting.",
+      "piper_input": "When an interaction ends the screensaver, the keyboard returns to its lighting."
+    },
+    {
+      "plan": 33,
+      "segment": 42,
+      "text": "GalleonCore goes beyond the module. Customise the keyboard lighting live.",
+      "piper_input": "Galleon Core goes beyond the module. Customise the keyboard lighting live."
+    },
+    {
+      "plan": 34,
+      "segment": 43,
+      "text": "Bosun lets you select your colours and preview the keyboard lighting.",
+      "piper_input": "Bosun lets you select your colours and preview the keyboard lighting."
+    },
+    {
+      "plan": 35,
+      "segment": 44,
+      "text": "Create custom animations, such as a softly breathing colour.",
+      "piper_input": "Create custom animations, such as a softly breathing colour."
+    },
+    {
+      "plan": 36,
+      "segment": 45,
+      "text": "A wave of light can travel across the keys, according to your effect settings.",
+      "piper_input": "A wave of light can travel across the keys, according to your effect settings."
+    },
+    {
+      "plan": 37,
+      "segment": 46,
+      "text": "Rainbow mode animates colours across the keyboard and its light bar.",
+      "piper_input": "Rainbow mode animates colours across the keyboard and its light bar."
+    },
+    {
+      "plan": 38,
+      "segment": 47,
+      "text": "Sky mode changes the palette over the day, using the time and, optionally, a chosen location.",
+      "piper_input": "Sky mode changes the palette over the day, using the time and, optionally, a chosen location."
+    },
+    {
+      "plan": 39,
+      "segment": 48,
+      "text": "Lighting can react to typing, with a glow or ripple that gradually fades.",
+      "piper_input": "Lighting can react to typing, with a glow or ripple that gradually fades."
+    },
+    {
+      "plan": 41,
+      "segment": 49,
+      "text": "Reactive lighting raises a question: what happens to information about the keys you use?",
+      "piper_input": "Reactive lighting raises a question: what happens to information about the keys you use?"
+    },
+    {
+      "plan": 42,
+      "segment": 50,
+      "text": "Hardware access is centralised: Bosun configures,",
+      "piper_input": "Hardware access is centralised: Bosun configures,"
+    },
+    {
+      "plan": 42,
+      "segment": 51,
+      "text": "galleond controls, and libgalleon communicates with the keyboard.",
+      "piper_input": "Galleon D controls, and lib Galleon communicates with the keyboard."
+    },
+    {
+      "plan": 43,
+      "segment": 52,
+      "text": "Applications can request lighting effects through a controlled interface,",
+      "piper_input": "Applications can request lighting effects through a controlled interface,"
+    },
+    {
+      "plan": 43,
+      "segment": 53,
+      "text": "without receiving your keystrokes, their order or history.",
+      "piper_input": "without receiving your keystrokes, their order or history."
+    },
+    {
+      "plan": 44,
+      "segment": 54,
+      "text": "GalleonCore began with a personal need: to use this keyboard fully on Linux.",
+      "piper_input": "Galleon Core began with a personal need: to use this keyboard fully on Linux."
+    },
+    {
+      "plan": 45,
+      "segment": 55,
+      "text": "The code, protocol documentation and automated checks are public.",
+      "piper_input": "The code, protocol documentation and automated checks are public."
+    },
+    {
+      "plan": 45,
+      "segment": 56,
+      "text": "The project evolves in the open.",
+      "piper_input": "The project evolves in the open."
+    },
+    {
+      "plan": 46,
+      "segment": 57,
+      "text": "Thanks to community feedback and contributions, the journey continues.",
+      "piper_input": "Thanks to community feedback and contributions, the journey continues."
+    },
+    {
+      "plan": 47,
+      "segment": 58,
+      "text": "GalleonCore is free for Linux and Windows.",
+      "piper_input": "Galleon Core is free for Linux and Windows."
+    },
+    {
+      "plan": 47,
+      "segment": 59,
+      "text": "Find the downloads for your system on the official website.",
+      "piper_input": "Find the downloads for your system on the official website."
+    },
+    {
+      "plan": 48,
+      "segment": 60,
+      "text": "You will also find the user guide there.",
+      "piper_input": "You will also find the user guide there."
+    },
+    {
+      "plan": 48,
+      "segment": 61,
+      "text": "Join the project on GitHub to contribute.",
+      "piper_input": "Join the project on GitHub to contribute."
+    },
+    {
+      "plan": 49,
+      "segment": 62,
+      "text": "GalleonCore. Your keyboard. Your rules.",
+      "piper_input": "Galleon Core. Your keyboard. Your rules."
+    }
+  ]
+}

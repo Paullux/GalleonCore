@@ -86,7 +86,7 @@ Die für 0.2.0 aktualisierten Aufnahmen zeigen die fünf Tastenseiten neben Hint
 
 Die Sensoren hängen von Hardware und Treibern ab: NVML für NVIDIA, AMD-SMI/hwmon unter Linux; ADLX ist unter Windows noch nicht integriert. Downloads werden über die Zahl unvollständiger Dateien erfasst, nicht über die Fortschrittsanzeige des Browsers. Siehe die [Plattformgrenzen](docs/HOME_WIDGETS.md).
 
-[Die Demonstration zu 0.2.0 auf YouTube ansehen](https://youtu.be/eFwru_OMNNI).
+[Das Präsentationsvideo ansehen](https://galleoncore.xyz/#previews) (7 Min. 36 Sek., mit Untertiteln) auf der Projektwebsite: Der Sprechertext folgt der Sprache der Website (Deutsch, Englisch, Französisch oder Spanisch). Die Stimmen sind synthetisch (Piper); Quellenangaben und Herkunft stehen in [ASSETS.md](ASSETS.md#presentation-video) (auf Englisch).
 
 ### Update-Prüfung (0.2.1) und Systembenachrichtigungen (0.2.3)
 

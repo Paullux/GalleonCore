@@ -86,7 +86,7 @@ Les captures actualisées pour la 0.2.0 montrent les cinq pages de touches et le
 
 Les capteurs dépendent du matériel et des pilotes : NVML pour NVIDIA, AMD-SMI/hwmon sous Linux ; ADLX n’est pas encore intégré sous Windows. Les téléchargements sont un compteur de fichiers partiels, pas un pourcentage du navigateur. Voir les [limites par plateforme](docs/HOME_WIDGETS.md).
 
-[Voir la démonstration vidéo de la 0.2.0 sur YouTube](https://youtu.be/eFwru_OMNNI).
+[Voir la vidéo de présentation](https://galleoncore.xyz/#previews) (7 min 36, sous-titrée) sur le site du projet : la narration suit la langue du site (français, anglais, espagnol ou allemand). Les voix sont synthétiques (Piper) ; les crédits et la provenance sont dans [ASSETS.md](ASSETS.md#presentation-video) (en anglais).
 
 ### Vérification des mises à jour (0.2.1) et notifications système (0.2.3)
 
