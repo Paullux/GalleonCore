@@ -158,5 +158,30 @@ class InstalledProgramsFindTheirLibrary(unittest.TestCase):
             self.assertIn('-DCMAKE_INSTALL_PREFIX=/usr', (ROOT / path).read_text(encoding='utf-8'), path)
 
 
+class ThirdPartyNotices(unittest.TestCase):
+    """Each bundled third-party header keeps its notice in every package that ships it."""
+
+    HEADERS = {'third_party/amd_smi_abi.h': 'AMD-SMI-MIT.txt', 'third_party/PresentMonAPI.h': 'PresentMon-API-MIT.txt'}
+
+    def test_the_debian_copyright_names_every_bundled_header_and_the_mit_licence(self):
+        copyright_text = (ROOT / 'tools/packaging/debian/copyright').read_text(encoding='utf-8')
+        for header, notice in self.HEADERS.items():
+            self.assertIn('Files: ' + header, copyright_text)
+            self.assertIn(notice, copyright_text)
+        self.assertIn('\nLicense: MIT\n', copyright_text)
+
+    def test_the_rpm_and_the_arch_package_declare_every_notice_and_the_mit_licence(self):
+        spec = (ROOT / 'tools/packaging/copr/galleoncore.spec').read_text(encoding='utf-8')
+        pkgbuild = (ROOT / 'tools/packaging/aur/PKGBUILD.in').read_text(encoding='utf-8')
+        for notice in self.HEADERS.values():
+            self.assertIn(notice, spec)
+        self.assertIn("'MIT'", pkgbuild)
+
+    def test_cmake_installs_every_notice(self):
+        cmake = (ROOT / 'daemon/CMakeLists.txt').read_text(encoding='utf-8')
+        for notice in self.HEADERS.values():
+            self.assertIn('third_party/notices/' + notice, cmake)
+
+
 if __name__ == '__main__':
     unittest.main()

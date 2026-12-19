@@ -11,10 +11,20 @@ Files: lib/*
 Copyright: 2026 Paul Woisard
 License: LGPL-3.0-or-later
 
-Files: public/wallpaper/* public/Screensavers/*
+Files: public/wallpaper/* public/wallpaper_gaming/* public/Screensavers/*
 Copyright: 2026 Paul Woisard
 License: CC-BY-SA-4.0
 Comment: Provenance is recorded in the corresponding PROVENANCE.md files.
+
+Files: third_party/amd_smi_abi.h
+Copyright: Advanced Micro Devices, Inc.
+License: MIT
+Comment: Notice installed as /usr/share/licenses/galleoncore/AMD-SMI-MIT.txt.
+
+Files: third_party/PresentMonAPI.h
+Copyright: 2017-2024 Intel Corporation
+License: MIT
+Comment: Notice installed as /usr/share/licenses/galleoncore/PresentMon-API-MIT.txt.
 
 License: GPL-3.0-or-later
  See /usr/share/common-licenses/GPL-3 and LICENSES/GPL-3.0-or-later.txt
@@ -26,3 +36,7 @@ License: LGPL-3.0-or-later
 
 License: CC-BY-SA-4.0
  See LICENSES/CC-BY-SA-4.0.txt in /usr/share/doc/galleoncore.
+
+License: MIT
+ See LICENSES/MIT.txt in /usr/share/doc/galleoncore and the notices in
+ /usr/share/licenses/galleoncore.

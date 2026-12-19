@@ -7,7 +7,7 @@ pkgrel=1
 pkgdesc='Corsair Galleon Stream Deck daemon, Bosun settings, widgets and wallpapers'
 arch=('x86_64' 'aarch64')
 url='https://github.com/Paullux/GalleonCore'
-license=('GPL-3.0-or-later' 'LGPL-3.0-or-later' 'CC-BY-SA-4.0')
+license=('GPL-3.0-or-later' 'LGPL-3.0-or-later' 'CC-BY-SA-4.0' 'MIT')
 depends=('qt6-base>=6.4' 'qt6-declarative>=6.4' 'qt6-websockets>=6.4' 'hidapi' 'wayland' 'systemd' 'glib2' 'xdg-utils' 'ttf-dejavu' 'python')
 makedepends=('cmake' 'gcc' 'make' 'pkgconf' 'wayland-protocols')
 checkdepends=('dbus')
