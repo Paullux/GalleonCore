@@ -57,6 +57,12 @@ Styles are free to use: manga, cyberpunk, space western, cinematic lighting. Cha
 
 `site/promo/` holds four transparent PNG overlays for the project's promotional videos (a gold frame and a closing title card, each in 16:9 and 9:16), supplied by the owner on 13 December 2026. Generated with ChatGPT Image Generation; the tool, the date and the exact prompts are in `site/promo/PROVENANCE.md`. CC-BY-SA-4.0 (default), author Paul Woisard. No text other than the project name, its slogan and its address, no existing character, mark or logo, no real person.
 
+## Presentation video
+
+The full presentation video (7 min 36 s, narrated in French, English, Spanish and German, with subtitles) is shown on the website and is hosted outside this repository. Its provenance, the exact Piper voice models, the synthesis settings and texts, the encoding and the blur applied for publication are in [`docs/presentation-video/PROVENANCE.md`](docs/presentation-video/PROVENANCE.md). CC-BY-SA-4.0 (default), author Paul Woisard.
+
+Voice credits (synthetic narration made with Piper): French, SIWIS French Speech Synthesis Database, University of Edinburgh, CC BY 4.0; English, "Jenny (Dioco)"; Spanish, DaveFX, CC0; German, Thorsten-Voice, CC0. Trademarks and third-party material shown in the video remain the property of their owners.
+
 ## Where they go
 
 Wallpapers go in [`public/wallpaper/`](public/wallpaper/), one folder per style, with a `PROVENANCE.md` listing each file. That folder is CC-BY-SA-4.0 as a whole.

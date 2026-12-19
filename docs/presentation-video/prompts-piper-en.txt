@@ -1,0 +1,190 @@
+Piper TTS 1.9.2 | en_GB-jenny_dioco-medium.onnx
+length_scale=1.12 | sentence_silence=0.28 | normalize_audio=True
+
+Textes exacts transmis à Piper, dans l’ordre du montage.
+
+Plan 01 / segment 01
+Twelve L C D keys. Two dials. One screen.
+
+Plan 02 / segment 02
+And millions of colours, on a keyboard built for customisation.
+
+Plan 03 / segment 03
+What if you could unlock its potential on Linux and Windows?
+
+Plan 04 / segment 04
+Welcome to Galleon Core. Your keyboard. Your rules.
+
+Plan 05 / segment 05
+Galleon Core is free and open-source software for customising your Corsair Galleon one hundred S D.
+
+Plan 06 / segment 06
+Bosun runs on Linux and Windows, with a shared core and platform-specific integrations.
+
+Plan 07 / segment 07
+Core features run locally, without an account.
+
+Plan 07 / segment 08
+The project is independent of Corsair and Elgato.
+
+Plan 08 / segment 09
+At the heart of Galleon Core is Bosun, your configuration interface.
+
+Plan 08 / segment 10
+Each tab represents a page of twelve keys.
+
+Plan 09 / segment 11
+Select a key, choose an action or an app, and customise its icon and label.
+
+Plan 10 / segment 12
+Save your configuration.
+
+Plan 10 / segment 13
+When Galleon D is running, your changes reach the module directly.
+
+Plan 11 / segment 14
+Access shortcuts, media controls, or another page with a single key.
+
+Plan 12 / segment 15
+Organise pages and themes around your workflow.
+
+Plan 12 / segment 16
+You can also share a configuration with others.
+
+Plan 13 / segment 17
+Starter themes help you explore the module: control, multimedia and games.
+
+Plan 14 / segment 18
+Find system tools and a numeric keypad, then adapt each theme to your needs.
+
+Plan 15 / segment 19
+Choose a wallpaper from the collection, or import your own image.
+
+Plan 16 / segment 20
+An image can span all twelve L C D keys as a mosaic.
+
+Plan 17 / segment 21
+Two dials complete the module, with controls and independently configurable light rings.
+
+Plan 18 / segment 22
+Your music follows you to the keyboard through compatible system media players.
+
+Plan 19 / segment 23
+The module can show the cover art, title and artist of the track now playing.
+
+Plan 20 / segment 24
+Pause, resume or skip to the next track directly from the module keys.
+
+Plan 21 / segment 25
+Available commands depend on the player.
+
+Plan 21 / segment 26
+You can also adjust volume from the keyboard.
+
+Plan 22 / segment 27
+On Linux, Galleon Core uses M P R I S-compatible players;
+
+Plan 22 / segment 28
+on Windows, it uses native integrations.
+
+Plan 23 / segment 29
+When it is time to play, find your games in Bosun and organise shortcuts on the L C D keys.
+
+Plan 24 / segment 30
+Automatic game mode displays information for the detected game once performance capture is configured.
+
+Plan 25 / segment 31
+The module becomes a dashboard: frames per second, C P U and G P U load, and available temperatures.
+
+Plan 26 / segment 32
+On Linux, Mango Hud and a configured launcher provide measurements.
+
+Plan 26 / segment 33
+On Windows, Galleon Core uses Present Mon.
+
+Plan 27 / segment 34
+While a capture is active, the module stays awake.
+
+Plan 27 / segment 35
+Measurements depend on your hardware and available sensors.
+
+Plan 28 / segment 36
+The module screen can also become a personal information display.
+
+Plan 29 / segment 37
+See the time, system information or weather, depending on available data.
+
+Plan 30 / segment 38
+Choose a screensaver video and timeout, and optionally enable keyboard following.
+
+Plan 31 / segment 39
+The same video spans the screen and L C D keys.
+
+Plan 31 / segment 40
+Each R G B key picks up a colour from the image.
+
+Plan 32 / segment 41
+When an interaction ends the screensaver, the keyboard returns to its lighting.
+
+Plan 33 / segment 42
+Galleon Core goes beyond the module. Customise the keyboard lighting live.
+
+Plan 34 / segment 43
+Bosun lets you select your colours and preview the keyboard lighting.
+
+Plan 35 / segment 44
+Create custom animations, such as a softly breathing colour.
+
+Plan 36 / segment 45
+A wave of light can travel across the keys, according to your effect settings.
+
+Plan 37 / segment 46
+Rainbow mode animates colours across the keyboard and its light bar.
+
+Plan 38 / segment 47
+Sky mode changes the palette over the day, using the time and, optionally, a chosen location.
+
+Plan 39 / segment 48
+Lighting can react to typing, with a glow or ripple that gradually fades.
+
+Plan 41 / segment 49
+Reactive lighting raises a question: what happens to information about the keys you use?
+
+Plan 42 / segment 50
+Hardware access is centralised: Bosun configures,
+
+Plan 42 / segment 51
+Galleon D controls, and lib Galleon communicates with the keyboard.
+
+Plan 43 / segment 52
+Applications can request lighting effects through a controlled interface,
+
+Plan 43 / segment 53
+without receiving your keystrokes, their order or history.
+
+Plan 44 / segment 54
+Galleon Core began with a personal need: to use this keyboard fully on Linux.
+
+Plan 45 / segment 55
+The code, protocol documentation and automated checks are public.
+
+Plan 45 / segment 56
+The project evolves in the open.
+
+Plan 46 / segment 57
+Thanks to community feedback and contributions, the journey continues.
+
+Plan 47 / segment 58
+Galleon Core is free for Linux and Windows.
+
+Plan 47 / segment 59
+Find the downloads for your system on the official website.
+
+Plan 48 / segment 60
+You will also find the user guide there.
+
+Plan 48 / segment 61
+Join the project on GitHub to contribute.
+
+Plan 49 / segment 62
+Galleon Core. Your keyboard. Your rules.

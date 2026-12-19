@@ -86,7 +86,7 @@ The captures refreshed for 0.2.0 show the five key pages alongside Wallpapers, W
 
 Sensors depend on hardware and drivers: NVML for NVIDIA, AMD-SMI/hwmon on Linux; ADLX is not yet integrated on Windows. Downloads are a partial-file count, rather than browser progress percentages. See the [platform limitations](docs/HOME_WIDGETS.md).
 
-[Watch the 0.2.0 demonstration on YouTube](https://youtu.be/eFwru_OMNNI).
+[Watch the presentation video](https://galleoncore.xyz/#previews) (7 min 36, with subtitles) on the project website: the narration follows the language of the site (English, French, Spanish or German). The voices are synthetic (Piper); credits and provenance are in [ASSETS.md](ASSETS.md#presentation-video).
 
 ### Update checks (0.2.1) and system notifications (0.2.3)
 

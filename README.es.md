@@ -86,7 +86,7 @@ Las capturas actualizadas para la 0.2.0 muestran las cinco páginas de teclas ju
 
 Los sensores dependen del hardware y de los controladores: NVML para NVIDIA, AMD-SMI/hwmon en Linux; ADLX aún no está integrado en Windows. Las descargas se detectan contando archivos parciales, no con los porcentajes de progreso del navegador. Consulta las [limitaciones por plataforma](docs/HOME_WIDGETS.md).
 
-[Ver la demostración de la 0.2.0 en YouTube](https://youtu.be/eFwru_OMNNI).
+[Ver el vídeo de presentación](https://galleoncore.xyz/#previews) (7 min 36 s, con subtítulos) en el sitio del proyecto: la narración sigue el idioma del sitio (español, inglés, francés o alemán). Las voces son sintéticas (Piper); los créditos y la procedencia están en [ASSETS.md](ASSETS.md#presentation-video) (en inglés).
 
 ### Comprobación de actualizaciones (0.2.1) y notificaciones del sistema (0.2.3)
 
