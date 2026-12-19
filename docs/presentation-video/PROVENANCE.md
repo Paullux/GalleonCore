@@ -76,6 +76,6 @@ SHA-256 of the published files (second version, with both blurs; the first versi
 
 ## Publication
 
-The MP4 and WebVTT files are public-read objects of the project's Cloudflare R2 bucket, with a CORS rule for `galleoncore.xyz`. The address is a single constant (`data-media-base`) in `site/index.html`. Cloudflare may process ordinary request data when a visitor plays the video; see the [privacy policy](https://galleoncore.xyz/privacy).
+The MP4 and WebVTT files are public-read objects of the project's Cloudflare R2 bucket, served from the custom domain `media.galleoncore.xyz`, with a CORS rule for `galleoncore.xyz`. The address is a single constant (`data-media-base`) in `site/index.html`. Cloudflare may process ordinary request data when a visitor plays the video; see the [privacy policy](https://galleoncore.xyz/privacy).
 
 Any later re-edit or re-encode of the published files must be recorded here.
