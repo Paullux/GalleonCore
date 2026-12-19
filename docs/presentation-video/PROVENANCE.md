@@ -60,18 +60,19 @@ The subtitle files follow the same segments (62 English, 71 French, 73 German an
 Done with Claude Code (Anthropic), at the owner's request, from the French 1080p60 master and the four 48 kHz narration mixes:
 
 1. **Blur of a game's title and character.** In the three shots of the "Gaming mode" card (about 16 to 24 s, 222 to 233 s and 244 to 250.6 s), the footage of the module shows the title of a commercial game and a character's head on the screen. Both are blurred. The frames-per-second counter and the CPU and GPU gauges are left readable. The footage is handheld, so the position of the blurred areas follows the screen frame by frame (feature matching and a homography with OpenCV). The card's caption text still names the game.
-2. **Encoding.** One shared H.264 video (1920 × 1080, 30 images per second, CRF 22, preset slow, no audio), then one MP4 per language with the narration mix encoded as AAC at 128 kbit/s, `faststart`.
-3. **Subtitles.** The four SubRip files from the master were converted to WebVTT (header and decimal separator only; the text and timing are unchanged).
-4. **Site player.** [`site/index.html`](../../site/index.html) plays the file matching the site language, with the matching subtitle track.
+2. **Blur of a music player's cover and title.** In the real-footage shots of the media-control pages (about 157 to 165 s and 182 to 186.9 s), the module screen shows the cover of a track, a still from a video with a real person, with the track title and the name of a broadcaster. The cover and the title are blurred on the module screen (tracked frame by frame, the photos zoom slowly) and in the enlarged "real screen detail" inset of the card (a fixed area). A scan of the whole master found no other shot showing it.
+3. **Encoding.** One shared H.264 video (1920 × 1080, 30 images per second, CRF 22, preset slow, no audio), then one MP4 per language with the narration mix encoded as AAC at 128 kbit/s, `faststart`.
+4. **Subtitles.** The four SubRip files from the master were converted to WebVTT (header and decimal separator only; the text and timing are unchanged).
+5. **Site player.** [`site/index.html`](../../site/index.html) plays the file matching the site language, with the matching subtitle track.
 
-SHA-256 of the published files, checked against the bucket on 19 December 2026:
+SHA-256 of the published files (second version, with both blurs; the first version, which had only the game blur, was replaced in the bucket under the same names):
 
 | File | SHA-256 |
 | --- | --- |
-| `GalleonCore-fr.mp4` | `fa7432b44b1002d449ee2722f5755cf3b7cec39356cb100f02174ffccc6a4f22` |
-| `GalleonCore-en.mp4` | `275422127fb14e50bede076df71701092ff27da4131e3bda4aec73962c105d3e` |
-| `GalleonCore-es.mp4` | `6034976a999d85c92a5625d52ac6be48ed574a49447ab80ebdfc2575b369ee7a` |
-| `GalleonCore-de.mp4` | `7aa07e8f63705253880c987bf9218fe2e275251bf30f3fe33689558f460c424d` |
+| `GalleonCore-fr.mp4` | `ac4d177d0fd75c59b61fa7934b3dd30b7952b7361fc42d449c9dfc1b8d2fc0f8` |
+| `GalleonCore-en.mp4` | `87dd8d137f88a32a94d101577e23a5b1fee2c032104a895341c613bf4f91b887` |
+| `GalleonCore-es.mp4` | `bf58760d40d8afa388e14243834da9dbae9ee6670251a9f2bec6fef257765ba5` |
+| `GalleonCore-de.mp4` | `b880a93b678f73d45129335ac3edf0bb0294425701af5e24652e6539c853f7fe` |
 
 ## Publication
 
