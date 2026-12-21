@@ -47,13 +47,27 @@ private Q_SLOTS:
     void aWholeRequestKeepsEverythingAsAsked()
     {
         QString why;
-        const auto request = makeKeySignalRequest(QStringLiteral("F3"), QStringLiteral("#ff7800"), true, 600, &why);
+        const auto request = makeKeySignalRequest(QStringLiteral("F3"), QStringLiteral("#ff7800"), QStringLiteral("pulse"), 600, &why);
         QVERIFY2(request.has_value(), qPrintable(why));
-        const KeySignalRequest expected{QStringLiteral("F3"), 255, 120, 0, true, 600};
+        const KeySignalRequest expected{QStringLiteral("F3"), 255, 120, 0, QStringLiteral("pulse"), 600};
         QCOMPARE(request.value_or(KeySignalRequest{}), expected);
-        const auto steady = makeKeySignalRequest(QStringLiteral("Left Control"), QStringLiteral("#00AaFF"), false, 1);
-        QCOMPARE(steady.value_or(KeySignalRequest{}), (KeySignalRequest{QStringLiteral("Left Control"), 0, 170, 255, false, 1}));
-        QVERIFY(makeKeySignalRequest(QStringLiteral("F3"), QStringLiteral("#ffffff"), false, LongestSignalSeconds).has_value());
+        const auto steady = makeKeySignalRequest(QStringLiteral("Left Control"), QStringLiteral("#00AaFF"), QStringLiteral("steady"), 1);
+        QCOMPARE(steady.value_or(KeySignalRequest{}), (KeySignalRequest{QStringLiteral("Left Control"), 0, 170, 255, QStringLiteral("steady"), 1}));
+        QVERIFY(makeKeySignalRequest(QStringLiteral("F3"), QStringLiteral("#ffffff"), QStringLiteral("steady"), LongestSignalSeconds).has_value());
+    }
+
+    void theThreeEffectsOfTheClosedListAreAcceptedAndNothingElseIs()
+    {
+        for (const char *effect : {"steady", "pulse", "breathe"}) {
+            const auto request = makeKeySignalRequest(QStringLiteral("F3"), QStringLiteral("#ffffff"), QString::fromLatin1(effect), 60);
+            QVERIFY2(request.has_value(), effect);
+            QCOMPARE(request.value_or(KeySignalRequest{}).effect, QString::fromLatin1(effect));
+        }
+        for (const QString &effect : {QString(), QStringLiteral("Breathe"), QStringLiteral("blink"), QStringLiteral("pulse "), QStringLiteral("pulse;rm")}) {
+            QString why;
+            QVERIFY2(!makeKeySignalRequest(QStringLiteral("F3"), QStringLiteral("#ffffff"), effect, 60, &why).has_value(), qPrintable(effect));
+            QVERIFY(!why.isEmpty());
+        }
     }
 
     void aRequestThatIsNotWholeIsRefusedWithAReason_data()
@@ -78,7 +92,7 @@ private Q_SLOTS:
         QFETCH(const QString, colour);
         QFETCH(const int, seconds);
         QString why;
-        QVERIFY(!makeKeySignalRequest(key, colour, false, seconds, &why).has_value());
+        QVERIFY(!makeKeySignalRequest(key, colour, QStringLiteral("steady"), seconds, &why).has_value());
         QVERIFY(!why.isEmpty());
     }
 };

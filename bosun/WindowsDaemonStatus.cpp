@@ -122,7 +122,7 @@ void DaemonStatus::postKeySignal(const KeySignalRequest &request)
     command.red = request.red;
     command.green = request.green;
     command.blue = request.blue;
-    command.effect = request.pulse ? QStringLiteral("pulse") : QStringLiteral("steady");
+    command.effect = request.effect;
     command.seconds = request.seconds;
     galleond::sendLocalCommand(m_endpoint, command, this);
 }

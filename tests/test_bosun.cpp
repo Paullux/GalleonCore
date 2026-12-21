@@ -3270,6 +3270,18 @@ QtObject {
         QTRY_COMPARE_WITH_TIMEOUT(endpoint.sets.size(), 2, 3000);
         QCOMPARE(endpoint.sets.constLast().effect, QStringLiteral("steady"));
         QCOMPARE(endpoint.sets.constLast().seconds, 10.0);
+        // The slow one: its own button, and only the one chosen is selected.
+        QVERIFY(QMetaObject::invokeMethod(named("keySignalBreathe"), "clicked"));
+        QVERIFY(named("keySignalBreathe")->property("selected").toBool());
+        QVERIFY(!named("keySignalPulse")->property("selected").toBool());
+        QVERIFY(!named("keySignalSteady")->property("selected").toBool());
+        QVERIFY(QMetaObject::invokeMethod(named("keySignalLight"), "clicked"));
+        QTRY_COMPARE_WITH_TIMEOUT(endpoint.sets.size(), 3, 3000);
+        QCOMPARE(endpoint.sets.constLast().effect, QStringLiteral("breathe"));
+        QVERIFY(QMetaObject::invokeMethod(named("keySignalSteady"), "clicked"));
+        QVERIFY(QMetaObject::invokeMethod(named("keySignalLight"), "clicked"));
+        QTRY_COMPARE_WITH_TIMEOUT(endpoint.sets.size(), 4, 3000);
+        QCOMPARE(endpoint.sets.constLast().effect, QStringLiteral("steady"));
         // A refusal of galleond is told in its own words.
         endpoint.answer = QStringLiteral("Other programs are not allowed to light keys: the person allows it in Bosun.");
         QVERIFY(QMetaObject::invokeMethod(named("keySignalLight"), "clicked"));
@@ -3296,10 +3308,10 @@ QtObject {
         });
         bosun::DaemonStatus daemon("/nonexistent/systemctl");
         QTRY_VERIFY_WITH_TIMEOUT(daemon.running(), 3000);
-        QVERIFY(!daemon.lightKey(139, QStringLiteral("#ffffff"), false, 60).isEmpty()); // a section of the strip
-        QVERIFY(!daemon.lightKey(-1, QStringLiteral("#ffffff"), false, 60).isEmpty());
-        QVERIFY(!daemon.lightKey(60, QStringLiteral("white"), false, 60).isEmpty());   // not #rrggbb
-        QVERIFY(!daemon.lightKey(60, QStringLiteral("#ffffff"), false, 0).isEmpty());   // no time
+        QVERIFY(!daemon.lightKey(139, QStringLiteral("#ffffff"), QStringLiteral("steady"), 60).isEmpty()); // a section of the strip
+        QVERIFY(!daemon.lightKey(-1, QStringLiteral("#ffffff"), QStringLiteral("steady"), 60).isEmpty());
+        QVERIFY(!daemon.lightKey(60, QStringLiteral("white"), QStringLiteral("steady"), 60).isEmpty());   // not #rrggbb
+        QVERIFY(!daemon.lightKey(60, QStringLiteral("#ffffff"), QStringLiteral("steady"), 0).isEmpty());   // no time
         QVERIFY(!daemon.clearKey(139).isEmpty());
         QTest::qWait(300);
         QCOMPARE(endpoint.sets.size(), 0);
@@ -3313,7 +3325,7 @@ QtObject {
         // const method needs no daemon: the name of the key of a LED
         QCOMPARE(daemon.keyNameOfLed(60), QStringLiteral("F3"));
         bosun::DaemonStatus asking("/nonexistent/systemctl");
-        QVERIFY(!asking.lightKey(60, QStringLiteral("#ffffff"), false, 60).isEmpty());
+        QVERIFY(!asking.lightKey(60, QStringLiteral("#ffffff"), QStringLiteral("steady"), 60).isEmpty());
         QVERIFY(!asking.clearKey(60).isEmpty());
         QVERIFY(!asking.clearKeys().isEmpty());
     }

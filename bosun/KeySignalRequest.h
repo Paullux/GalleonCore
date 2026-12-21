@@ -19,7 +19,7 @@ struct KeySignalRequest
     int red = 0;
     int green = 0;
     int blue = 0;
-    bool pulse = false;
+    QString effect = QStringLiteral("steady"); // "steady", "pulse" or "breathe" (KeySignals.h): a closed list, checked by makeKeySignalRequest
     int seconds = 0; // 1 to 86400
 
     friend bool operator==(const KeySignalRequest &, const KeySignalRequest &) = default;
@@ -32,7 +32,7 @@ inline constexpr int LongestSignalSeconds = 24 * 60 * 60;
 // in the map or is out of the frame. A key whose light has not been measured has no name here: it cannot be asked for.
 [[nodiscard]] QString keyNameOfLed(const galleon::keyboard::KeyMap &map, int led);
 
-// nullopt, with a short reason in `why`, for a request that is not whole: no key, a colour that is not "#rrggbb", a time out of 1 to 86400 seconds.
-[[nodiscard]] std::optional<KeySignalRequest> makeKeySignalRequest(const QString &key, const QString &colour, bool pulse, int seconds, QString *why = nullptr);
+// nullopt, with a short reason in `why`, for a request that is not whole: no key, a colour that is not "#rrggbb", an effect that is not "steady", "pulse" or "breathe", a time out of 1 to 86400 seconds.
+[[nodiscard]] std::optional<KeySignalRequest> makeKeySignalRequest(const QString &key, const QString &colour, const QString &effect, int seconds, QString *why = nullptr);
 
 } // namespace bosun

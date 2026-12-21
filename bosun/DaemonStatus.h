@@ -116,7 +116,7 @@ public:
     // "" when the request was sent, else why not. galleond's answer (the box "Other programs may light keys" is not ticked, the lighting is off, a limit...) comes back as
     // commandError on Linux; the endpoint of Windows has no reply, so a refusal shows nothing there. On Linux the signal goes when this window closes (it belongs to
     // this window's D-Bus connection); on Windows only its end or a clear takes it away. Output only: no key press is read.
-    Q_INVOKABLE [[nodiscard]] QString lightKey(int led, const QString &colour, bool pulse, int seconds);
+    Q_INVOKABLE [[nodiscard]] QString lightKey(int led, const QString &colour, const QString &effect, int seconds);
     Q_INVOKABLE [[nodiscard]] QString clearKey(int led);
     Q_INVOKABLE [[nodiscard]] QString clearKeys();
     // The name that would be sent for the key of this LED ("F3"), or "" when it has none (a section of the strip, a light that was not measured).

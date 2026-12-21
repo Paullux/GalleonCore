@@ -17,7 +17,7 @@ Column {
     property int led: -1
     // What the person chose.
     property string colour: "#ff9800"
-    property bool pulse: false
+    property string effect: "steady" // "steady", "pulse" (urgent, 1.6 s) or "breathe" (slow, 4 s); the closed list is checked in C++ (KeySignalRequest)
     property int seconds: 60
     // The name that would be sent ("F3"), or "" when the chosen place has none.
     readonly property string keyName: panel.daemon !== null && panel.led >= 0 ? panel.daemon.keyNameOfLed(panel.led) : ""
@@ -75,14 +75,20 @@ Column {
         Pill {
             objectName: "keySignalSteady"
             text: qsTr("Steady")
-            selected: !panel.pulse
-            onClicked: panel.pulse = false
+            selected: panel.effect === "steady"
+            onClicked: panel.effect = "steady"
         }
         Pill {
             objectName: "keySignalPulse"
             text: qsTr("Pulse")
-            selected: panel.pulse
-            onClicked: panel.pulse = true
+            selected: panel.effect === "pulse"
+            onClicked: panel.effect = "pulse"
+        }
+        Pill {
+            objectName: "keySignalBreathe"
+            text: qsTr("Breathe")
+            selected: panel.effect === "breathe"
+            onClicked: panel.effect = "breathe"
         }
     }
     Row {
@@ -106,7 +112,7 @@ Column {
             objectName: "keySignalLight"
             enabledLook: panel.daemon !== null && panel.keyName !== ""
             text: qsTr("Light the key")
-            onClicked: panel.answered(panel.daemon.lightKey(panel.led, panel.colour, panel.pulse, panel.seconds), qsTr("Asked galleond to light %1.").arg(panel.keyName))
+            onClicked: panel.answered(panel.daemon.lightKey(panel.led, panel.colour, panel.effect, panel.seconds), qsTr("Asked galleond to light %1.").arg(panel.keyName))
         }
         Pill {
             objectName: "keySignalClear"
