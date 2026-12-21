@@ -14,7 +14,7 @@ QString DaemonStatus::keyNameOfLed(int led) const // NOLINT(readability-convert-
     return bosun::keyNameOfLed(galleond::builtInKeyMap(), led);
 }
 
-QString DaemonStatus::lightKey(int led, const QString &colour, bool pulse, int seconds)
+QString DaemonStatus::lightKey(int led, const QString &colour, const QString &effect, int seconds)
 {
     if (!running())
         return tr("Start galleond to light a key");
@@ -22,7 +22,7 @@ QString DaemonStatus::lightKey(int led, const QString &colour, bool pulse, int s
     if (key.isEmpty())
         return tr("Choose a key on the drawing: this one has no measured light");
     QString why;
-    const auto request = makeKeySignalRequest(key, colour, pulse, seconds, &why);
+    const auto request = makeKeySignalRequest(key, colour, effect, seconds, &why);
     if (!request)
         return tr("The request is not valid: %1").arg(why);
     postKeySignal(*request);

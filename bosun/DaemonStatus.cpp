@@ -263,7 +263,7 @@ QDBusMessage keySignalsCall(const QString &method)
 void DaemonStatus::postKeySignal(const KeySignalRequest &request)
 {
     auto message = keySignalsCall(QStringLiteral("Set"));
-    message << request.key << request.red << request.green << request.blue << (request.pulse ? QStringLiteral("pulse") : QStringLiteral("steady")) << static_cast<double>(request.seconds);
+    message << request.key << request.red << request.green << request.blue << request.effect << static_cast<double>(request.seconds);
     auto *watcher = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(message, 1500), this);
     connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher] {
         const QDBusPendingReply<QString> reply = *watcher;

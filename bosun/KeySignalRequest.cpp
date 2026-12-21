@@ -20,7 +20,7 @@ QString keyNameOfLed(const galleon::keyboard::KeyMap &map, int led)
     return name ? QString::fromLatin1(*name) : QString();
 }
 
-std::optional<KeySignalRequest> makeKeySignalRequest(const QString &key, const QString &colour, bool pulse, int seconds, QString *why)
+std::optional<KeySignalRequest> makeKeySignalRequest(const QString &key, const QString &colour, const QString &effect, int seconds, QString *why)
 {
     const auto refuse = [why](const QString &reason) -> std::optional<KeySignalRequest> {
         if (why != nullptr)
@@ -32,6 +32,8 @@ std::optional<KeySignalRequest> makeKeySignalRequest(const QString &key, const Q
     static const QRegularExpression hex(QStringLiteral("^#[0-9a-fA-F]{6}$"));
     if (!hex.match(colour).hasMatch())
         return refuse(QStringLiteral("the colour is not #rrggbb"));
+    if (effect != QLatin1String("steady") && effect != QLatin1String("pulse") && effect != QLatin1String("breathe"))
+        return refuse(QStringLiteral("the effect is steady, pulse or breathe"));
     if (seconds < 1 || seconds > LongestSignalSeconds)
         return refuse(QStringLiteral("the time is out of 1 to 86400 seconds"));
     KeySignalRequest request;
@@ -39,7 +41,7 @@ std::optional<KeySignalRequest> makeKeySignalRequest(const QString &key, const Q
     request.red = colour.mid(1, 2).toInt(nullptr, 16);
     request.green = colour.mid(3, 2).toInt(nullptr, 16);
     request.blue = colour.mid(5, 2).toInt(nullptr, 16);
-    request.pulse = pulse;
+    request.effect = effect;
     request.seconds = seconds;
     return request;
 }
