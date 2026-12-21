@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Paul Woisard
 # SPDX-License-Identifier: GPL-3.0-or-later
 Name:           galleoncore
-Version:        1.0.0
+Version:        1.0.1
 Release:        1%{?dist}
 Summary:        Corsair Galleon Stream Deck support and settings
 License:        GPL-3.0-or-later AND LGPL-3.0-or-later AND CC-BY-SA-4.0
@@ -73,6 +73,12 @@ if command -v udevadm >/dev/null 2>&1; then udevadm control --reload-rules || :;
 %{_docdir}/galleoncore/
 
 %changelog
+* Mon Dec 21 2026 Paul Woisard <paulwoisard@gmail.com> - 1.0.1-1
+- Add galleond --keyboard-only and a Keyboard only switch in Bosun, to leave the Stream Deck module to another program
+- Add the slow "breathe" effect for key signals
+- Recognise the Stream Deck module under 1b1c:2b4b as well as 1b1c:2b18
+- Declare the bundled MIT headers in the Debian copyright and the Arch licence list
+
 * Fri Dec 11 2026 Paul Woisard <paulwoisard@gmail.com> - 1.0.0-1
 - Add live keyboard lighting, brightness and 24 h curve, lights off until morning
 - Add keyboard effects (*.keys-fx), an effect per game and the keys glow under the fingers
