@@ -119,6 +119,13 @@ class TestKeyboardOnlyNeverOpensTheModule(unittest.TestCase):
                 self.assertTrue("usePages" in guard or "pages" in guard, f"line {index + 1}: {line.strip()} is under {guard.strip()}")
         self.assertGreaterEqual(found, 3, "pages, screensaver and the rain on the module")
 
+    def test_the_refusal_of_incompatible_options_comes_before_anything_is_looked_up(self):
+        # The package builds (RPM) have no widgets in the tree: when the widgets were looked up first, the program stopped there with
+        # "WallpaperClock.qml not found" and the refusal was never reached. A test that runs the program cannot see it, a build tree always has them.
+        refusal = self.text.index("--keyboard-only never opens the module")
+        self.assertLess(refusal, self.text.index("const QString widgetFile = defaultWidgetFile("))
+        self.assertLess(refusal, self.text.index("galleon::StreamDeck deck;"))
+
     def test_the_screen_and_the_night_are_given_no_deck_in_the_mode(self):
         self.assertIn("moduleDeck = keyboardOnly ? nullptr : &deck;", self.text)
         self.assertIn("galleond::ScreenController controller(moduleDeck,", self.text)

@@ -628,6 +628,16 @@ int main(int argc, char *argv[])
         return output.write(bytes) == bytes.size() && output.flush() ? 0 : 1;
     }
 
+    // The keyboard-only mode never touches the module, so it cannot be mixed with what exists to draw on it. Said as soon as the command line is
+    // read, before anything is looked up, the instance lock or the name on the bus are taken, so a refused start changes nothing (and does not
+    // depend on the widgets being installed).
+    const bool keyboardOnly = parser.isSet(keyboardOnlyOption);
+    if (keyboardOnly && (parser.isSet(testKeysOption) || parser.isSet(calibrationOption) || parser.isSet(displayLagOption)
+                         || parser.isSet(ringWalkOption) || parser.isSet(measureOption))) {
+        qCritical() << "galleond: --keyboard-only never opens the module: it cannot be used with --test-keys, --show-calibration, --measure-display-lag, --ring-walk or --measure-throughput";
+        return 1;
+    }
+
     const QStringList wallpaperRoots = defaultWallpaperRoots(parser.value(wallpapersOption));
     const QString widgetFile = defaultWidgetFile(parser.value(widgetsOption));
     // ---- applications on the keys: no deck, no daemon, only the pages file.
@@ -750,15 +760,6 @@ int main(int argc, char *argv[])
         }
         qInfo() << "galleond: wrote" << parser.value(renderOption);
         return 0;
-    }
-
-    // The keyboard-only mode never touches the module, so it cannot be mixed with what exists to draw on it. Said before the instance lock and
-    // the name on the bus are taken, so a refused start changes nothing.
-    const bool keyboardOnly = parser.isSet(keyboardOnlyOption);
-    if (keyboardOnly && (parser.isSet(testKeysOption) || parser.isSet(calibrationOption) || parser.isSet(displayLagOption)
-                         || parser.isSet(ringWalkOption) || parser.isSet(measureOption))) {
-        qCritical() << "galleond: --keyboard-only never opens the module: it cannot be used with --test-keys, --show-calibration, --measure-display-lag, --ring-walk or --measure-throughput";
-        return 1;
     }
 
     // One galleond at a time: two would both write the module. The name is
