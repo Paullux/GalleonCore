@@ -364,6 +364,7 @@ Pour laisser l'application Elgato Stream Deck (Windows) garder le module pendant
 
 - **Tests (code et tests, pas essayé sur le matériel)** : `NightController` sans module (début, fin, reprise, aucun octet vers un module factice), `ScreenController` sans module (jamais d'ouverture, fond d'écran refusé et non enregistré, contrôle : avec un module il le cherche), nuit reliée à l'éclairage sans module (`test_lightingcontroller`), `--help` et refus des options incompatibles (`test_daemoncommandline`). Rien ne teste le `main()` réel en fonctionnement normal.
 - **Limite connue** : le bouton Démarrer de Bosun lance `galleond.exe` sans argument, donc le `galleond` complet. Voir [docs/WINDOWS.md](docs/WINDOWS.md).
+- **À faire ensuite (demande du propriétaire, 21 décembre 2026)** : un bouton dans l'onglet « + » de Bosun qui s'appuie sur cette option pour se passer du module (réglage enregistré lu par `galleond` au démarrage, pour que Démarrer, l'entrée de démarrage Windows et systemd se comportent pareil ; Bosun ne fait que démarrer `galleond`, jamais ouvrir l'appareil). Quand ce bouton existera, **en parler à Aaryush1** (c'est son option) ; pas de relance d'ici là.
 
 ### Calibration touche par touche — PR #113 fusionnée dans `main`, 15 novembre 2026
 
