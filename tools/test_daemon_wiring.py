@@ -88,5 +88,49 @@ class TestDaemonWiring(unittest.TestCase):
         self.assertTrue(any("lightingTrace" in line for line in self.lines[paused[0] - 2 : paused[0] + 1]))
 
 
+class TestKeyboardOnlyNeverOpensTheModule(unittest.TestCase):
+    """`galleond --keyboard-only` must leave the Stream Deck module alone (it belongs to another program, such as the Elgato app).
+
+    No unit test runs main(), so these checks read its text: the module is opened only when the mode is off, the controllers that
+    draw on it are built only behind `usePages` (false in this mode) and the two always-built ones are given no deck.
+    """
+
+    def setUp(self):
+        self.text = MAIN.read_text(encoding="utf-8")
+        self.lines = self.text.splitlines()
+
+    def test_the_pages_are_off_in_the_keyboard_only_mode(self):
+        self.assertRegex(self.text, r"const bool usePages = [^;]*!keyboardOnly;")
+
+    def test_the_module_is_opened_at_start_only_when_the_mode_is_off_on_every_platform(self):
+        opens = re.findall(r"(?:const bool|constexpr bool) openImmediately = ([^;]*);", self.text, flags=re.S)
+        self.assertEqual(len(opens), 2, "one definition for Windows, one for the other systems")
+        for expression in opens:
+            self.assertIn("!keyboardOnly", expression)
+
+    def test_the_controllers_that_draw_on_the_module_are_built_only_behind_the_pages(self):
+        found = 0
+        for index, line in enumerate(self.lines):
+            if "make_unique<galleond::" in line and "(&deck" in line:
+                found += 1
+                indent = len(line) - len(line.lstrip())
+                guard = next(l for l in reversed(self.lines[:index])
+                             if l.strip().startswith("if (") and len(l) - len(l.lstrip()) < indent)
+                self.assertTrue("usePages" in guard or "pages" in guard, f"line {index + 1}: {line.strip()} is under {guard.strip()}")
+        self.assertGreaterEqual(found, 3, "pages, screensaver and the rain on the module")
+
+    def test_the_refusal_of_incompatible_options_comes_before_anything_is_looked_up(self):
+        # The package builds (RPM) have no widgets in the tree: when the widgets were looked up first, the program stopped there with
+        # "WallpaperClock.qml not found" and the refusal was never reached. A test that runs the program cannot see it, a build tree always has them.
+        refusal = self.text.index("--keyboard-only never opens the module")
+        self.assertLess(refusal, self.text.index("const QString widgetFile = defaultWidgetFile("))
+        self.assertLess(refusal, self.text.index("galleon::StreamDeck deck;"))
+
+    def test_the_screen_and_the_night_are_given_no_deck_in_the_mode(self):
+        self.assertIn("moduleDeck = keyboardOnly ? nullptr : &deck;", self.text)
+        self.assertIn("galleond::ScreenController controller(moduleDeck,", self.text)
+        self.assertIn("galleond::NightController nightMode(moduleDeck,", self.text)
+
+
 if __name__ == "__main__":
     unittest.main()

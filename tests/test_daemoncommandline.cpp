@@ -29,6 +29,10 @@ Run runDaemon(const QStringList &arguments, const QString &runtimeDir)
     environment.insert(QStringLiteral("QT_QPA_PLATFORM"), QStringLiteral("offscreen"));
     environment.insert(QStringLiteral("XDG_RUNTIME_DIR"), runtimeDir);
     environment.insert(QStringLiteral("LC_ALL"), QStringLiteral("C.UTF-8")); // no notice about the locale of the build machine
+    // Qt built with journald support (Fedora) may send qCritical/qWarning to the journal instead of stderr when stderr is not a terminal: the test
+    // reads stderr, so it forces stderr logging and hides the journal stream.
+    environment.insert(QStringLiteral("QT_FORCE_STDERR_LOGGING"), QStringLiteral("1"));
+    environment.remove(QStringLiteral("JOURNAL_STREAM"));
     process.setProcessEnvironment(environment);
     process.start(QStringLiteral(GALLEON_TEST_DAEMON), arguments);
     if (!process.waitForFinished(20000)) {
@@ -63,6 +67,29 @@ private Q_SLOTS:
         QCOMPARE(run.code, 0);
         QVERIFY2(run.out.contains(QStringLiteral("Usage:")) && run.out.contains(QStringLiteral("--version")), qPrintable(run.out));
         QVERIFY2(!run.err.contains(QStringLiteral("QThreadStorage")), qPrintable(run.err));
+    }
+
+    void helpListsTheKeyboardOnlyOption()
+    {
+        const QTemporaryDir runtime;
+        const Run run = runDaemon({QStringLiteral("--help")}, runtime.path());
+        QCOMPARE(run.code, 0);
+        QVERIFY2(run.out.contains(QStringLiteral("--keyboard-only")), qPrintable(run.out));
+    }
+
+    // The keyboard-only mode never opens the module, so it is refused with every option that exists to draw on it. The refusal comes before the instance
+    // lock and the name on the bus: without it these would fail later, on "no Galleon 100 SD found", or never end.
+    void keyboardOnlyIsRefusedWithTheOptionsThatDrawOnTheModule()
+    {
+        const QStringList others = {QStringLiteral("--test-keys"), QStringLiteral("--show-calibration"), QStringLiteral("--measure-display-lag"),
+                                    QStringLiteral("--ring-walk"), QStringLiteral("--measure-throughput")};
+        for (const QString &other : others) {
+            const QTemporaryDir runtime;
+            const Run run = runDaemon({QStringLiteral("--keyboard-only"), other}, runtime.path());
+            QCOMPARE(run.status, QProcess::NormalExit);
+            QVERIFY2(run.code != 0, qPrintable(other));
+            QVERIFY2(run.err.contains(QStringLiteral("--keyboard-only never opens the module")), qPrintable(other + QStringLiteral(": ") + run.err));
+        }
     }
 
     void anUnknownOptionStillFailsAndNamesIt()
