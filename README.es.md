@@ -14,7 +14,7 @@ Bosun incluye inglés, francés, alemán y español. El menú del globo permite 
 [![Ubuntu PPA](https://img.shields.io/badge/Ubuntu-PPA-E95420?logo=ubuntu&logoColor=white)](https://launchpad.net/~paulwoisard/+archive/ubuntu/galleoncore)
 [![Fedora COPR](https://img.shields.io/badge/Fedora-COPR-51A2DA?logo=fedora&logoColor=white)](https://copr.fedorainfracloud.org/coprs/paullux/GalleonCore/)
 [![Arch AUR](https://img.shields.io/badge/Arch-AUR-1793D1?logo=archlinux&logoColor=white)](https://aur.archlinux.org/packages/galleoncore)
-[![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-8E6BBF?logo=linux&logoColor=white)](https://github.com/Paullux/GalleonCore/releases/download/v1.0.0/GalleonCore-1.0.0-x86_64.AppImage)
+[![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-8E6BBF?logo=linux&logoColor=white)](https://github.com/Paullux/GalleonCore/releases/download/v1.0.1/GalleonCore-1.0.1-x86_64.AppImage)
 [![Licenses](https://img.shields.io/badge/license-GPL%20%2F%20LGPL%20%2F%20CC--BY--SA-blue)](LICENSE.md)
 [![Security policy](https://img.shields.io/badge/security-report%20privately-46505E)](SECURITY.md)
 
@@ -33,6 +33,8 @@ El Galleon 100 SD es un teclado mecánico de tamaño completo cuyo teclado numé
 > GalleonCore no está afiliado a Corsair ni a Elgato.
 
 > La mayor parte del código se escribe con agentes de programación con IA, bajo la dirección del mantenedor. Las reglas que siguen son públicas y cada cambio pasa por comprobaciones automáticas públicas: véase [Cómo se hace este proyecto](#cómo-se-hace-este-proyecto).
+
+> **1.0.1:** un interruptor «Solo teclado» (dejar el módulo Stream Deck a otro programa), un efecto lento «breathe» para las señales de teclas y un identificador de producto más para el módulo. [Notas de la versión](docs/RELEASE_1.0.1.md).
 
 > **1.0.0:** iluminación del teclado en directo (color, arcoíris, cielo, apagado hasta la mañana), efectos de teclado y un efecto por juego, teclas que se iluminan bajo los dedos, señales de teclas para otros programas (desactivadas por defecto), perfiles, una guía en línea con un botón de Ayuda en Bosun. [Notas de la versión](docs/RELEASE_1.0.0.md).
 

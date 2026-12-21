@@ -14,7 +14,7 @@ Bosun includes English, French, German and Spanish. Use the globe menu to follow
 [![Ubuntu PPA](https://img.shields.io/badge/Ubuntu-PPA-E95420?logo=ubuntu&logoColor=white)](https://launchpad.net/~paulwoisard/+archive/ubuntu/galleoncore)
 [![Fedora COPR](https://img.shields.io/badge/Fedora-COPR-51A2DA?logo=fedora&logoColor=white)](https://copr.fedorainfracloud.org/coprs/paullux/GalleonCore/)
 [![Arch AUR](https://img.shields.io/badge/Arch-AUR-1793D1?logo=archlinux&logoColor=white)](https://aur.archlinux.org/packages/galleoncore)
-[![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-8E6BBF?logo=linux&logoColor=white)](https://github.com/Paullux/GalleonCore/releases/download/v1.0.0/GalleonCore-1.0.0-x86_64.AppImage)
+[![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-8E6BBF?logo=linux&logoColor=white)](https://github.com/Paullux/GalleonCore/releases/download/v1.0.1/GalleonCore-1.0.1-x86_64.AppImage)
 [![Licenses](https://img.shields.io/badge/license-GPL%20%2F%20LGPL%20%2F%20CC--BY--SA-blue)](LICENSE.md)
 [![Security policy](https://img.shields.io/badge/security-report%20privately-46505E)](SECURITY.md)
 
@@ -33,6 +33,8 @@ The Galleon 100 SD is a full-size mechanical keyboard whose numpad is replaced b
 > GalleonCore is not affiliated with Corsair or Elgato.
 
 > Most of the code is written with AI coding agents under the maintainer's direction. The rules they follow are public and every change goes through public automated checks: see [How this project is made](#how-this-project-is-made).
+
+> **1.0.1:** a Keyboard only switch (leave the Stream Deck module to another program), a slow "breathe" key-signal effect and one more product id for the module. [Release notes](docs/RELEASE_1.0.1.md).
 
 > **1.0.0:** live keyboard lighting (colour, rainbow, sky, lights off until morning), keyboard effects and an effect per game, the keys glow under your fingers, key signals for other programs (off by default), profiles, an online user guide with a Help button in Bosun. [Release notes](docs/RELEASE_1.0.0.md).
 

@@ -14,7 +14,7 @@ Bosun enthält Englisch, Französisch, Deutsch und Spanisch. Über das Globus-Me
 [![Ubuntu PPA](https://img.shields.io/badge/Ubuntu-PPA-E95420?logo=ubuntu&logoColor=white)](https://launchpad.net/~paulwoisard/+archive/ubuntu/galleoncore)
 [![Fedora COPR](https://img.shields.io/badge/Fedora-COPR-51A2DA?logo=fedora&logoColor=white)](https://copr.fedorainfracloud.org/coprs/paullux/GalleonCore/)
 [![Arch AUR](https://img.shields.io/badge/Arch-AUR-1793D1?logo=archlinux&logoColor=white)](https://aur.archlinux.org/packages/galleoncore)
-[![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-8E6BBF?logo=linux&logoColor=white)](https://github.com/Paullux/GalleonCore/releases/download/v1.0.0/GalleonCore-1.0.0-x86_64.AppImage)
+[![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-8E6BBF?logo=linux&logoColor=white)](https://github.com/Paullux/GalleonCore/releases/download/v1.0.1/GalleonCore-1.0.1-x86_64.AppImage)
 [![Licenses](https://img.shields.io/badge/license-GPL%20%2F%20LGPL%20%2F%20CC--BY--SA-blue)](LICENSE.md)
 [![Security policy](https://img.shields.io/badge/security-report%20privately-46505E)](SECURITY.md)
 
@@ -33,6 +33,8 @@ Das Galleon 100 SD ist eine mechanische Tastatur in voller Größe, deren Ziffer
 > GalleonCore steht in keiner Verbindung zu Corsair oder Elgato.
 
 > Der größte Teil des Codes wird mit KI-Coding-Agenten unter Anleitung des Maintainers geschrieben. Die Regeln, die sie befolgen, sind öffentlich, und jede Änderung durchläuft öffentliche automatische Prüfungen: siehe [Wie dieses Projekt entsteht](#wie-dieses-projekt-entsteht).
+
+> **1.0.1:** ein Schalter „Nur Tastatur“ (das Stream-Deck-Modul einem anderen Programm überlassen), ein langsamer „breathe“-Effekt für Tastensignale und eine weitere Produkt-ID für das Modul. [Versionshinweise](docs/RELEASE_1.0.1.md).
 
 > **1.0.0:** Live-Tastaturbeleuchtung (Farbe, Regenbogen, Himmel, aus bis zum Morgen), Tastatureffekte und ein Effekt pro Spiel, Tasten, die unter den Fingern aufleuchten, Tastensignale für andere Programme (standardmäßig aus), Profile, eine Online-Anleitung mit Hilfe-Schaltfläche in Bosun. [Versionshinweise](docs/RELEASE_1.0.0.md).
 

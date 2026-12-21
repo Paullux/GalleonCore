@@ -1,3 +1,12 @@
+galleoncore (1.0.1-1) unstable; urgency=medium
+
+  * Add galleond --keyboard-only and a Keyboard only switch in Bosun, to leave the Stream Deck module to another program.
+  * Add the slow "breathe" effect for key signals.
+  * Recognise the Stream Deck module under 1b1c:2b4b as well as 1b1c:2b18.
+  * Declare the bundled MIT headers in the Debian copyright.
+
+ -- Paul Woisard <paulwoisard@gmail.com>  Mon, 21 Dec 2026 09:00:00 +0100
+
 galleoncore (1.0.0-1) unstable; urgency=medium
 
   * Add live keyboard lighting: one colour, rainbow and sky modes, brightness and 24 h curve, lights off until morning.
