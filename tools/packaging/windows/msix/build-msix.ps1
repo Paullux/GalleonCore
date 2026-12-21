@@ -33,7 +33,7 @@ function Find-SdkTool([string]$Name) {
 $makeappx = Find-SdkTool 'makeappx.exe'
 $signtool = Find-SdkTool 'signtool.exe'
 
-foreach ($required in 'bin\galleon-bosun.exe', 'bin\galleond.exe') {
+foreach ($required in 'bin\galleon-bosun.exe', 'bin\galleond.exe', 'bin\galleon-key-signal.exe') {
     if (-not (Test-Path (Join-Path $staging $required))) { throw "The payload has no $required." }
 }
 

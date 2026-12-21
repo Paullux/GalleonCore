@@ -5,6 +5,8 @@ Unicode true
 !include "LogicLib.nsh"
 !include "x64.nsh"
 !include "WinVer.nsh"
+!include "Sections.nsh"
+!include "FileFunc.nsh"
 
 !ifndef VERSION
 !error "VERSION must be supplied"
@@ -69,21 +71,14 @@ LangString KeysFxLabel ${LANG_ENGLISH} "GalleonCore keyboard effect"
 LangString KeysFxLabel ${LANG_FRENCH} "Effet de clavier GalleonCore"
 LangString OpenLabel ${LANG_ENGLISH} "Open with Galleon Bosun"
 LangString OpenLabel ${LANG_FRENCH} "Ouvrir avec Galleon Bosun"
+LangString CliPathLabel ${LANG_ENGLISH} "Add the command-line tools to the PATH (current user)"
+LangString CliPathLabel ${LANG_FRENCH} "Ajouter les outils en ligne de commande au PATH (utilisateur courant)"
+LangString CliPathWarning ${LANG_ENGLISH} "The command-line tools could not be added to or removed from your PATH. GalleonCore is installed; the tools stay usable by their full path."
+LangString CliPathWarning ${LANG_FRENCH} "Les outils en ligne de commande n'ont pas pu être ajoutés au PATH ou retirés du PATH. GalleonCore est installé ; les outils restent utilisables par leur chemin complet."
 LangString StopError ${LANG_ENGLISH} "GalleonCore could not stop cleanly. Close Bosun and galleond, then retry."
 LangString StopError ${LANG_FRENCH} "GalleonCore n'a pas pu s'arrêter proprement. Fermez Bosun et galleond, puis réessayez."
 
 
-Function .onInit
-    ${IfNot} ${RunningX64}
-        MessageBox MB_ICONSTOP "GalleonCore requires Windows x64."
-        Abort
-    ${EndIf}
-    ${IfNot} ${AtLeastWin10}
-        MessageBox MB_ICONSTOP "GalleonCore requires Windows 10 or later."
-        Abort
-    ${EndIf}
-    SetShellVarContext current
-FunctionEnd
 Function un.onInit
     SetShellVarContext current
 FunctionEnd
@@ -107,6 +102,25 @@ FunctionEnd
 !macroend
 !insertmacro StopApplications "" "Prepare"
 !insertmacro StopApplications "un." "Stop"
+
+; Adds (MODE Add) or removes (MODE Remove) the folder of the command-line launchers in the PATH of the current user, never in the PATH of the machine.
+; The helper changes that one entry only (tools/packaging/windows/cli-path.ps1). A failure is reported and does not stop the installation.
+Var PathMode
+!macro UpdatePath PREFIX
+Function ${PREFIX}UpdatePath
+    InitPluginsDir
+    File /oname=$PLUGINSDIR\cli-path.ps1 "${__FILEDIR__}\cli-path.ps1"
+    ClearErrors
+    ExecWait '"$WINDIR\Sysnative\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "$PLUGINSDIR\cli-path.ps1" -Mode $PathMode -Folder "$INSTDIR\cli"' $0
+    ${If} ${Errors}
+    ${OrIf} $0 != 0
+        IfSilent +2
+        MessageBox MB_ICONEXCLAMATION "$(CliPathWarning)"
+    ${EndIf}
+FunctionEnd
+!macroend
+!insertmacro UpdatePath ""
+!insertmacro UpdatePath "un."
 
 Section "$(CoreLabel)" Core
     SectionIn RO
@@ -159,12 +173,29 @@ SectionEnd
 Section /o "$(DesktopLabel)" Desktop
     CreateShortCut "$DESKTOP\Galleon Bosun.lnk" "$INSTDIR\bin\galleon-bosun.exe"
 SectionEnd
+; Optional, unticked by default: the folder $INSTDIR\cli (a launcher cli\galleon-key-signal.cmd that starts bin\galleon-key-signal.exe) joins the PATH of the
+; current user. Only that folder: bin\ holds the Qt libraries and the programs, and stays out of the PATH.
+Section /o "$(CliPathLabel)" CliPath
+    StrCpy $PathMode "Add"
+    Call UpdatePath
+    WriteRegDWORD HKCU "Software\GalleonCore\Installer" "CliPath" 1
+SectionEnd
 Section "$(StartupLabel)" Startup
     WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "GalleonCore" '$\"$INSTDIR\bin\galleond.exe$\"'
     WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "GalleonBosun" '$\"$INSTDIR\bin\galleon-bosun.exe$\" --minimized'
 SectionEnd
+Section "-CliPathOff"
+    ; The box is unticked (a first install, or the user took it off at an upgrade): the folder leaves the PATH, which is a no-op when it was never there.
+    ${IfNot} ${SectionIsSelected} ${CliPath}
+        StrCpy $PathMode "Remove"
+        Call UpdatePath
+        DeleteRegValue HKCU "Software\GalleonCore\Installer" "CliPath"
+    ${EndIf}
+SectionEnd
 Section "Uninstall"
     Call un.StopApplications
+    StrCpy $PathMode "Remove"
+    Call un.UpdatePath
     !include "${UNINSTALL_MANIFEST}"
     Delete "$SMPROGRAMS\GalleonCore\Galleon Bosun.lnk"
     Delete "$SMPROGRAMS\GalleonCore\Uninstall.lnk"
@@ -194,3 +225,27 @@ Section "Uninstall"
     Delete "$INSTDIR\Uninstall.exe"
     RMDir "$INSTDIR"
 SectionEnd
+; Defined after the sections: it refers to the index of the command-line section.
+Function .onInit
+    ${IfNot} ${RunningX64}
+        MessageBox MB_ICONSTOP "GalleonCore requires Windows x64."
+        Abort
+    ${EndIf}
+    ${IfNot} ${AtLeastWin10}
+        MessageBox MB_ICONSTOP "GalleonCore requires Windows 10 or later."
+        Abort
+    ${EndIf}
+    SetShellVarContext current
+    ; The command-line choice is kept across upgrades: it starts ticked when the previous installation had it. A silent
+    ; install, which cannot tick a box, asks for it with /CLIPATH; without either the box stays unticked (the default).
+    ReadRegDWORD $0 HKCU "Software\GalleonCore\Installer" "CliPath"
+    ${GetParameters} $1
+    ClearErrors
+    ${GetOptions} $1 "/CLIPATH" $2
+    ${IfNot} ${Errors}
+        StrCpy $0 1
+    ${EndIf}
+    ${If} $0 == 1
+        !insertmacro SelectSection ${CliPath}
+    ${EndIf}
+FunctionEnd

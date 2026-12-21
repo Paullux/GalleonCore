@@ -45,6 +45,10 @@ channel, not a replacement, and its certification must never hold back the relea
 | Signature | none yet (SmartScreen warning) | Store: signed by Microsoft; test package: self-signed, must be trusted by hand | Store signature only at submission |
 | Capabilities | all of the user's | `runFullTrust` only | in the manifest |
 
+## Command-line tool in the PATH
+
+The package declares a hidden application, `KeySignal`, with an app execution alias (`galleon-key-signal.exe`): once installed, `galleon-key-signal` is found in any new terminal (Windows puts the alias in `%LOCALAPPDATA%\Microsoft\WindowsApps`), like the optional PATH entry of the classic Setup (`docs/KEY_SIGNALS.md`). `build-msix.ps1` refuses a payload without `bin\galleon-key-signal.exe`. **Not tried yet**: whether the alias of a full-trust package starts a console program with its output in the terminal is to be checked with the test package.
+
 ## Order of work
 
 1. (this change) the test package, its artifact, its tests, this page.

@@ -134,6 +134,9 @@ jobs:
           Copy-Item docs/WINDOWS.md staging/WINDOWS.md
           Copy-Item docs/GAMING_RECORDING.md staging/GAMING_RECORDING.md
           Copy-Item docs/HOME_WIDGETS.md staging/HOME_WIDGETS.md
+          # The folder that Setup can put in the PATH (and the ZIP offers): a launcher of the command-line tool, not the Qt libraries of bin\.
+          New-Item -ItemType Directory -Force staging/cli | Out-Null
+          Copy-Item tools/packaging/windows/cli/galleon-key-signal.cmd staging/cli/
       - name: Build NSIS Setup
         shell: pwsh
         run: |
