@@ -19,7 +19,8 @@ concurrency:
 jobs:
   core:
     runs-on: windows-2022
-    timeout-minutes: 25
+    # Normally about 16 minutes (21 December 2026); 25 left too little room for a slow runner, and the release builds use this workflow.
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: jurplel/install-qt-action@v4
