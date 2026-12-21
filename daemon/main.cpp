@@ -4,6 +4,7 @@
 #include <InitialPages.h>
 
 #include "AppsBackend.h"
+#include "DaemonMode.h"
 #include "DesktopEntries.h"
 #include "PlatformBackends.h"
 #include "PagesConfig.h"
@@ -631,12 +632,16 @@ int main(int argc, char *argv[])
     // The keyboard-only mode never touches the module, so it cannot be mixed with what exists to draw on it. Said as soon as the command line is
     // read, before anything is looked up, the instance lock or the name on the bus are taken, so a refused start changes nothing (and does not
     // depend on the widgets being installed).
-    const bool keyboardOnly = parser.isSet(keyboardOnlyOption);
-    if (keyboardOnly && (parser.isSet(testKeysOption) || parser.isSet(calibrationOption) || parser.isSet(displayLagOption)
-                         || parser.isSet(ringWalkOption) || parser.isSet(measureOption))) {
+    const bool keyboardOnlyOptionGiven = parser.isSet(keyboardOnlyOption);
+    const bool moduleToolAsked = parser.isSet(testKeysOption) || parser.isSet(calibrationOption) || parser.isSet(displayLagOption)
+        || parser.isSet(ringWalkOption) || parser.isSet(measureOption);
+    if (keyboardOnlyOptionGiven && moduleToolAsked) {
         qCritical() << "galleond: --keyboard-only never opens the module: it cannot be used with --test-keys, --show-calibration, --measure-display-lag, --ring-walk or --measure-throughput";
         return 1;
     }
+    // The same mode as a saved choice (Bosun, keyboard-only.json), so that every way of starting galleond behaves alike: the option wins, and the
+    // saved choice never applies to a one-shot tool of the module.
+    const bool keyboardOnly = galleond::keyboardOnlyChosen(keyboardOnlyOptionGiven, moduleToolAsked, galleond::readKeyboardOnly(galleond::keyboardOnlyPath()));
 
     const QStringList wallpaperRoots = defaultWallpaperRoots(parser.value(wallpapersOption));
     const QString widgetFile = defaultWidgetFile(parser.value(widgetsOption));
@@ -920,7 +925,7 @@ int main(int argc, char *argv[])
 #endif
 
     if (keyboardOnly)
-        qInfo() << "galleond: keyboard only: the Stream Deck module is never opened, no pages, no screen, no screensaver";
+        qInfo() << "galleond: keyboard only" << (keyboardOnlyOptionGiven ? "(option)" : "(saved choice)") << ": the Stream Deck module is never opened, no pages, no screen, no screensaver";
     else if (!usePages)
         qInfo() << "galleond: no music player control (--no-pages or --test-keys): the screen keeps the wallpaper";
     else if (!nowPlayingRenderer.isValid())

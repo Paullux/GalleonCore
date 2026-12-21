@@ -18,6 +18,7 @@ add_library(bosun_core STATIC
     RingStore.h RingStore.cpp
     NightStateStore.h NightStateStore.cpp
     LightingRestoreStore.h LightingRestoreStore.cpp
+    KeyboardOnlyStore.h KeyboardOnlyStore.cpp
     KeySignalsStore.h KeySignalsStore.cpp
     KeyGlowStore.h KeyGlowStore.cpp
     ScreensaverFollowStore.h ScreensaverFollowStore.cpp

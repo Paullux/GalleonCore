@@ -1018,5 +1018,10 @@
   "This is not available on this system.": "Cela n’est pas disponible sur ce système.",
   "Windows did not change the startup task.": "Windows n’a pas modifié la tâche de démarrage.",
   "Help": "Aide",
-  "Opens the guide for this tab in your browser": "Ouvre le guide de cet onglet dans votre navigateur"
+  "Opens the guide for this tab in your browser": "Ouvre le guide de cet onglet dans votre navigateur",
+  "Keyboard only: on": "Clavier seul : activé",
+  "Keyboard only: off": "Clavier seul : désactivé",
+  "Keyboard only is on: the tabs of the module are hidden, and galleond leaves the module alone the next time it starts.": "Clavier seul est activé : les onglets du module sont masqués, et galleond laissera le module tranquille au prochain démarrage.",
+  "Keyboard only is off: galleond uses the module again the next time it starts.": "Clavier seul est désactivé : galleond utilisera de nouveau le module au prochain démarrage.",
+  "Off by default. When on, galleond never opens, writes to or keeps alive the Stream Deck module, so another program (for example the Elgato app) can keep it, and the tabs that are only about the module are hidden. The choice is read when galleond starts, whether it is started from this window, at login or as a service: stop galleond and start it again to apply it.": "Désactivé par défaut. Activé, galleond n’ouvre, n’écrit et ne maintient jamais le module Stream Deck, pour qu’un autre programme (par exemple l’application Elgato) puisse le garder, et les onglets qui ne concernent que le module sont masqués. Le choix est lu au démarrage de galleond, qu’il soit lancé depuis cette fenêtre, à l’ouverture de session ou comme service : arrêtez galleond puis relancez-le pour l’appliquer."
 }

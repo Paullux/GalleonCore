@@ -461,11 +461,16 @@ profiles, screensaver test) are refused, and a wallpaper request saves nothing.
 
 Things to know:
 
-- Bosun's **Start** button (and anything else that starts `galleond.exe`
-  without arguments) starts the full galleond, which takes the module back. To
-  stay in this mode, start galleond yourself with the option, from a shortcut or
-  your own startup entry. Bosun's pages, wallpaper and screensaver tabs do
-  nothing useful in this mode.
+- You can also turn the mode on from Bosun: the **Keyboard only** switch at the
+  top of the Keyboard tab. It is off by default. It writes a small file,
+  `keyboard-only.json`, beside the other galleond settings, and galleond reads it
+  when it starts, so **Start**, the Windows startup entry and a service all
+  behave the same. The choice applies at the next start of galleond: stop it and
+  start it again. While the switch is on, Bosun hides the tabs that are only
+  about the module (themes, wallpapers, widgets, screensavers, dial rings).
+  Bosun never opens the module itself. The `--keyboard-only` option still forces
+  the mode whatever the file says; a tool of the module (`--test-keys` and the
+  others above) ignores the saved choice instead of failing.
 - The Stream Deck module firmware update still needs galleond stopped, as
   described above.
 - This mode was written and tested with a fake module only. It has not been tried
