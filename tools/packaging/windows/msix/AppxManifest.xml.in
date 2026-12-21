@@ -70,6 +70,19 @@ reserves for the application, and Microsoft signs the package.
       <uap:VisualElements DisplayName="galleond" Description="The GalleonCore daemon: drives the keyboard and the Stream Deck module"
                           BackgroundColor="transparent" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" AppListEntry="none" />
     </Application>
+    <!-- The command-line tool that lights keys for other programs. Hidden from the Start menu; the execution alias puts "galleon-key-signal" in the
+         PATH of the person (%LOCALAPPDATA%\Microsoft\WindowsApps) as soon as the package is installed, the way the Setup's optional PATH entry does. -->
+    <Application Id="KeySignal" Executable="bin\galleon-key-signal.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="galleon-key-signal" Description="Command-line tool that lights keys of the Corsair Galleon 100 SD keyboard for other programs"
+                          BackgroundColor="transparent" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" AppListEntry="none" />
+      <Extensions>
+        <uap3:Extension Category="windows.appExecutionAlias" Executable="bin\galleon-key-signal.exe" EntryPoint="Windows.FullTrustApplication">
+          <uap3:AppExecutionAlias>
+            <desktop:ExecutionAlias Alias="galleon-key-signal.exe" />
+          </uap3:AppExecutionAlias>
+        </uap3:Extension>
+      </Extensions>
+    </Application>
   </Applications>
   <Capabilities>
     <!-- A classic desktop program, packaged: it opens the keyboard and the module through HID like the installed one. The only capability. -->

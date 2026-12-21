@@ -19,6 +19,30 @@ $sentinel = Join-Path $sentinelRoot 'setup-preservation-test.txt'
 $settingsKey = 'HKCU:\Software\galleoncore\galleond'
 New-Item -Path $settingsKey -Force | Out-Null
 New-ItemProperty -Path $settingsKey -Name SetupPreservationTest -Value 'Keep settings' -PropertyType String -Force | Out-Null
+# The PATH of the test user is set to a known one (with a %VARIABLE%, which must stay one) and put back at the end: the command-line option of Setup edits it.
+$environmentKey = [Microsoft.Win32.Registry]::CurrentUser.CreateSubKey('Environment')
+$hadUserPath = $null -ne $environmentKey.GetValue('Path', $null)
+$originalUserPath = [string]$environmentKey.GetValue('Path', '', [Microsoft.Win32.RegistryValueOptions]::DoNotExpandEnvironmentNames)
+$originalUserPathKind = if ($hadUserPath) { $environmentKey.GetValueKind('Path') } else { [Microsoft.Win32.RegistryValueKind]::ExpandString }
+$personalPath = '%USERPROFILE%\galleon-path-test;C:\galleon-path-test-other'
+$environmentKey.SetValue('Path', $personalPath, [Microsoft.Win32.RegistryValueKind]::ExpandString)
+$cliFolder = Join-Path $root 'cli'
+function Get-UserPath { return [string]$environmentKey.GetValue('Path', '', [Microsoft.Win32.RegistryValueOptions]::DoNotExpandEnvironmentNames) }
+# The user PATH is the personal one, plus the command-line folder exactly once when it is asked for, and still an expandable string (the %VARIABLE% is not expanded).
+function Assert-UserPath([bool]$WithCli) {
+    $entries = @((Get-UserPath).Split(';') | Where-Object { $_ -ne '' })
+    $expected = @($personalPath.Split(';'))
+    if ($WithCli) { $expected += $cliFolder }
+    if (($entries -join '|') -ne ($expected -join '|')) { throw "The user PATH is '$($entries -join ';')', expected '$($expected -join ';')'." }
+    if ($environmentKey.GetValueKind('Path') -ne [Microsoft.Win32.RegistryValueKind]::ExpandString) { throw 'The user PATH is no longer an expandable string.' }
+}
+# The launcher in the PATH folder starts the real tool in bin\: --help is not an error.
+function Assert-CliLauncher {
+    $launcher = Join-Path $cliFolder 'galleon-key-signal.cmd'
+    if (-not (Test-Path -LiteralPath $launcher)) { throw 'The command-line launcher is not installed.' }
+    $help = Start-Process -FilePath "$env:SystemRoot/System32/cmd.exe" -ArgumentList "/c `"`"$launcher`" --help`"" -PassThru -Wait -NoNewWindow
+    if ($help.ExitCode -ne 0) { throw "The installed launcher exited with $($help.ExitCode) for --help, not 0." }
+}
 $processes = @()
 $launchNumber = 0
 $env:QT_FORCE_STDERR_LOGGING = '1'
@@ -165,6 +189,8 @@ try {
     Assert-KeysFxFileType
     Assert-Watchdog
     Assert-KeySignalTool
+    # The command-line option is off by default: the PATH has not been touched.
+    Assert-UserPath $false
     # Launch Bosun alone, as from the Start menu: it must start its missing daemon.
     $bosun = Start-LoggedApplication 'galleon-bosun' '--minimized'
     $script:processes = @($bosun)
@@ -178,13 +204,19 @@ try {
     }
     # Get-Process returns a snapshot; retain its native handle before exit so ExitCode remains readable.
     $null = $daemon[0].Handle
-    Run-Installer (Resolve-Path $Setup).Path "/S /D=$root"
+    # The upgrade asks for the command-line option (a silent install cannot tick a box).
+    Run-Installer (Resolve-Path $Setup).Path "/S /CLIPATH /D=$root"
     Assert-Closed
     if (-not (Test-Path $sentinel)) { throw 'Upgrade removed personal data.' }
     Assert-ThemeFileType
     Assert-KeysFxFileType
     Assert-Watchdog
     Assert-KeySignalTool
+    Assert-UserPath $true
+    Assert-CliLauncher
+    # A later upgrade without the switch keeps the choice, and does not add the folder a second time.
+    Run-Installer (Resolve-Path $Setup).Path "/S /D=$root"
+    Assert-UserPath $true
     # Uninstall has the same lifecycle guarantee and keeps personal data.
     Start-Applications
     Run-Installer (Join-Path $root 'Uninstall.exe') '/S'
@@ -203,6 +235,9 @@ try {
         if ($null -ne (Get-ItemProperty $runKey -Name $name -ErrorAction SilentlyContinue)) { throw 'Uninstall left a sign-in command.' }
     }
     Assert-ThemeFileTypeRemoved
+    # Uninstall takes the command-line folder out of the PATH, and only that one.
+    Assert-UserPath $false
+    if (Test-Path -LiteralPath $cliFolder) { throw 'Uninstall left the command-line folder.' }
     if (-not (Test-Path $sentinel)) { throw 'Uninstall removed personal data.' }
     if ((Get-ItemPropertyValue $settingsKey SetupPreservationTest) -ne 'Keep settings') { throw 'Uninstall removed settings.' }
 } catch {
@@ -211,6 +246,8 @@ try {
 } finally {
     # Only CI-owned processes created by this script may be terminated on failure.
     foreach ($child in $processes) { if (-not $child.HasExited) { $child.Kill() } }
+    if ($hadUserPath) { $environmentKey.SetValue('Path', $originalUserPath, $originalUserPathKind) } else { $environmentKey.DeleteValue('Path', $false) }
+    $environmentKey.Close()
     Remove-Item $sentinel -ErrorAction SilentlyContinue
     Remove-ItemProperty $settingsKey SetupPreservationTest -ErrorAction SilentlyContinue
 }

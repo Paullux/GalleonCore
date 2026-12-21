@@ -39,6 +39,21 @@ class Manifest(unittest.TestCase):
             self.assertIn(executable.split("/")[-1], nsis, executable)
             self.assertIn(f"'{executable.replace('/', chr(92))}'", SCRIPT, executable)
 
+    def test_the_key_signal_tool_has_an_execution_alias_so_it_is_in_the_path_once_the_package_is_installed(self):
+        apps = {a.get("Id"): a for a in TREE.findall(".//m:Application", NS)}
+        tool = apps["KeySignal"]
+        self.assertEqual(tool.get("Executable"), "bin\\galleon-key-signal.exe")
+        self.assertEqual(tool.find("uap:VisualElements", NS).get("AppListEntry"), "none")
+        aliases = tool.findall(".//desktop:ExecutionAlias", NS)
+        self.assertEqual([a.get("Alias") for a in aliases], ["galleon-key-signal.exe"])
+        extension = tool.find(".//uap3:Extension", NS)
+        self.assertEqual(extension.get("Category"), "windows.appExecutionAlias")
+        # The alias points at the executable of the application that declares it.
+        self.assertEqual(extension.get("Executable"), tool.get("Executable"))
+
+    def test_the_build_refuses_a_payload_that_has_no_key_signal_tool(self):
+        self.assertRegex(SCRIPT, r"foreach \(\$required in [^)]*'bin\\galleon-key-signal\.exe'")
+
     def test_the_daemon_starts_at_sign_in_only_if_the_person_turns_it_on(self):
         tasks = TREE.findall(".//desktop:StartupTask", NS)
         self.assertEqual([t.get("TaskId") for t in tasks], ["GalleonCoreDaemon", "GalleonCoreBosun"])

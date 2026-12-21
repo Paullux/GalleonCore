@@ -52,12 +52,15 @@ Installed with the other programs (`bin/`), on Linux and Windows. It lights one 
 | Installation | Where | Run it as |
 | --- | --- | --- |
 | Ubuntu / Debian package (`.deb`, PPA), Fedora package (RPM, COPR), Arch package (AUR) | `/usr/bin/galleon-key-signal` | `galleon-key-signal ...` (it is in the `PATH`) |
-| Windows Setup | `%LOCALAPPDATA%\Programs\GalleonCore\bin\galleon-key-signal.exe` (or the folder chosen at installation, beside `galleond.exe`) | `& "$env:LOCALAPPDATA\Programs\GalleonCore\bin\galleon-key-signal.exe" ...` in PowerShell: it is **not** in the `PATH` |
-| Windows ZIP (portable) | `bin\galleon-key-signal.exe` in the folder where the ZIP was extracted | `.\bin\galleon-key-signal.exe ...` from that folder |
+| Windows Setup | `%LOCALAPPDATA%\Programs\GalleonCore\bin\galleon-key-signal.exe` (or the folder chosen at installation, beside `galleond.exe`) | `& "$env:LOCALAPPDATA\Programs\GalleonCore\bin\galleon-key-signal.exe" ...` in PowerShell; by default it is **not** in the `PATH`: give the full path. Tick **"Add the command-line tools to the PATH (current user)"** in Setup (or install with `/CLIPATH`) and `galleon-key-signal ...` works in every new terminal |
+| Windows ZIP (portable) | `bin\galleon-key-signal.exe` in the folder where the ZIP was extracted | `.\bin\galleon-key-signal.exe ...` from that folder (the ZIP changes no setting: nothing is added to the `PATH`) |
+| Windows MSIX (test package, not published) | the package declares an execution alias for it | `galleon-key-signal ...` in any terminal once the package is installed; **not tried on Windows yet** |
 | Built from source | `tools/key-signal/galleon-key-signal` in your build folder (built with the desktop; option `GALLEON_BUILD_KEY_SIGNAL_TOOL`, on by default there) | `./build/tools/key-signal/galleon-key-signal ...` (replace `build` by your build folder) |
 | AppImage | inside the image (`usr/bin/`), but the launcher of the AppImage does not expose it | use the "Try a signal" panel of Bosun, or a system package; extracting the image to run the tool is not tested |
 
-To find it when unsure: `find / -name galleon-key-signal -type f 2>/dev/null` on Linux, or beside `galleond.exe` on Windows (`Get-Command` does not find it, it is not in the `PATH`).
+To find it when unsure: `find / -name galleon-key-signal -type f 2>/dev/null` on Linux, or beside `galleond.exe` on Windows (`Get-Command` finds it only if the Setup option below was ticked).
+
+**The Setup option "Add the command-line tools to the PATH (current user)"** (unticked by default) adds one folder, `<installation>\cli`, to the `PATH` of the current user only, never the machine's. It holds a small launcher, `galleon-key-signal.cmd`, that starts `bin\galleon-key-signal.exe`; `bin\` itself (the Qt libraries and the programs) is never put in the `PATH`. The choice is kept at an upgrade; uninstalling removes that one entry and leaves the rest of the `PATH` as it was. Open a new terminal after installing: programs already running do not see the change. A silent installation asks for it with `/CLIPATH`.
 
 
 ```
