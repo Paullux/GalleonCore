@@ -47,6 +47,19 @@ To try a signal by hand there is the command-line tool below, and Bosun has a **
 
 Installed with the other programs (`bin/`), on Linux and Windows. It lights one key, or several given together, through the interface above, as another program would. It reads no key press and no state of the keyboard.
 
+**Where it is**, by way of installation (it is in the `bin/` folder of the installation, next to `galleond`):
+
+| Installation | Where | Run it as |
+| --- | --- | --- |
+| Ubuntu / Debian package (`.deb`, PPA), Fedora package (RPM, COPR), Arch package (AUR) | `/usr/bin/galleon-key-signal` | `galleon-key-signal ...` (it is in the `PATH`) |
+| Windows Setup | `%LOCALAPPDATA%\Programs\GalleonCore\bin\galleon-key-signal.exe` (or the folder chosen at installation, beside `galleond.exe`) | `& "$env:LOCALAPPDATA\Programs\GalleonCore\bin\galleon-key-signal.exe" ...` in PowerShell: it is **not** in the `PATH` |
+| Windows ZIP (portable) | `bin\galleon-key-signal.exe` in the folder where the ZIP was extracted | `.\bin\galleon-key-signal.exe ...` from that folder |
+| Built from source | `tools/key-signal/galleon-key-signal` in your build folder (built with the desktop; option `GALLEON_BUILD_KEY_SIGNAL_TOOL`, on by default there) | `./build/tools/key-signal/galleon-key-signal ...` (replace `build` by your build folder) |
+| AppImage | inside the image (`usr/bin/`), but the launcher of the AppImage does not expose it | use the "Try a signal" panel of Bosun, or a system package; extracting the image to run the tool is not tested |
+
+To find it when unsure: `find / -name galleon-key-signal -type f 2>/dev/null` on Linux, or beside `galleond.exe` on Windows (`Get-Command` does not find it, it is not in the `PATH`).
+
+
 ```
 galleon-key-signal --key F3 --color "#ff7800" --effect pulse --seconds 600
 galleon-key-signal --key F3 --red 255 --green 120 --blue 0 --seconds 60
