@@ -20,9 +20,11 @@ jobs:
   build-test:
     name: ${{ matrix.name }}
     runs-on: ubuntu-24.04
-    # Normally 8 to 15 minutes. The runner has several times been cut or left stuck in the middle of the build (always at about 80 %, when the last
-    # files of Bosun and many tests are compiled together); a limit makes a stuck job fail sooner, and a re-run of the failed job is then enough.
-    timeout-minutes: 30
+    # Normally 12 to 17 minutes (measured on 21 December 2026: GCC 12, Clang + ASan/UBSan 17). On a slow runner the same job was cut at 30 minutes and
+    # passed in 17 on the re-run, so 30 was too tight. The runner has also been left stuck in the middle of the build (always at about 80 %, when the last
+    # files of Bosun and many tests are compiled together); a limit still makes a stuck job fail sooner than the 6 hours of the default, and a re-run of
+    # the failed job is then enough.
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
@@ -71,9 +73,10 @@ jobs:
   clang-tidy:
     name: clang-tidy (${{ matrix.shard }}/${{ strategy.job-total }})
     runs-on: ubuntu-24.04
-    # A part is normally about 10 minutes. The build step has twice stayed "in progress" for 47 minutes before the job was cut (a runner that
-    # stopped answering); a limit makes it fail sooner, and a re-run of the failed job is then enough.
-    timeout-minutes: 45
+    # A part is normally 13 to 18 minutes, and one took 36 on 21 December 2026 (limit 45 then). The build step has twice stayed "in progress" for 47
+    # minutes before the job was cut (a runner that stopped answering); a limit well above the slowest normal part still fails such a job sooner than
+    # the 6 hours of the default, and a re-run of the failed job is then enough.
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
