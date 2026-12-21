@@ -29,6 +29,10 @@ Run runDaemon(const QStringList &arguments, const QString &runtimeDir)
     environment.insert(QStringLiteral("QT_QPA_PLATFORM"), QStringLiteral("offscreen"));
     environment.insert(QStringLiteral("XDG_RUNTIME_DIR"), runtimeDir);
     environment.insert(QStringLiteral("LC_ALL"), QStringLiteral("C.UTF-8")); // no notice about the locale of the build machine
+    // Qt built with journald support (Fedora) may send qCritical/qWarning to the journal instead of stderr when stderr is not a terminal: the test
+    // reads stderr, so it asks for the console (QT_LOGGING_TO_CONSOLE) and hides the journal stream.
+    environment.insert(QStringLiteral("QT_LOGGING_TO_CONSOLE"), QStringLiteral("1"));
+    environment.remove(QStringLiteral("JOURNAL_STREAM"));
     process.setProcessEnvironment(environment);
     process.start(QStringLiteral(GALLEON_TEST_DAEMON), arguments);
     if (!process.waitForFinished(20000)) {
