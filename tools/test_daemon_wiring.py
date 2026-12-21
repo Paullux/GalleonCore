@@ -99,6 +99,11 @@ class TestKeyboardOnlyNeverOpensTheModule(unittest.TestCase):
         self.text = MAIN.read_text(encoding="utf-8")
         self.lines = self.text.splitlines()
 
+    def test_the_saved_choice_is_read_when_galleond_starts_before_the_widgets_are_looked_up(self):
+        match = re.search(r"const bool keyboardOnly = galleond::keyboardOnlyChosen\([^;]*readKeyboardOnly\(galleond::keyboardOnlyPath\(\)\)\);", self.text)
+        self.assertIsNotNone(match, "the decision uses the file Bosun writes")
+        self.assertLess(match.start(), self.text.index("const QString widgetFile = defaultWidgetFile("))
+
     def test_the_pages_are_off_in_the_keyboard_only_mode(self):
         self.assertRegex(self.text, r"const bool usePages = [^;]*!keyboardOnly;")
 

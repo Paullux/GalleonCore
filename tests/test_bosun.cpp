@@ -17,6 +17,7 @@
 #include "KeysFxStore.h"
 #include "ThemeOffer.h"
 #include "KeySignalsStore.h"
+#include "KeyboardOnlyStore.h"
 #include "LightingRestoreStore.h"
 #include "NightStateStore.h"
 #include <NightMode.h>
@@ -35,6 +36,7 @@
 #include <LedPositions.h>
 #include <BrightnessCurve.h>
 
+#include <DaemonMode.h>
 #include <QDBusConnection>
 #include <QDir>
 #include <QFile>
@@ -3117,6 +3119,70 @@ QtObject {
         QVERIFY(!QFile::exists(dir.filePath("lighting-memory.json"))); // the window never writes what galleond remembers
         QVERIFY(QMetaObject::invokeMethod(toggle, "clicked"));
         QVERIFY(!restore.restore());
+    }
+
+    // "Keyboard only": off until chosen, written to the file galleond reads, and the tabs that are only about the module go away with it (the tab in view
+    // is left if it was one of them). The list of tabs is not cut: the keyboard keeps its index.
+    void keyboardOnlyIsOffUntilChosenWritesTheFileGalleondReadsAndHidesTheTabsOfTheModule()
+    {
+        const QTemporaryDir dir;
+        const QString file = dir.filePath("pages.json");
+        QVERIFY(writeFile(file, twoThemes()));
+        const bosun::BosunBackend backend(file);
+        QQmlApplicationEngine engine;
+        engine.addImageProvider(QStringLiteral("tiles"), new bosun::TileProvider(&backend));
+        const bosun::DaemonStatus daemon("/nonexistent/systemctl");
+        const bosun::WallpaperLibrary library({.roots = {}, .userRoot = dir.filePath("own"), .settingsFile = dir.filePath("galleond.conf")});
+        engine.addImageProvider(QStringLiteral("wallpapers"), new bosun::WallpaperThumbnails(&library));
+        engine.addImageProvider(QStringLiteral("wallpaperpreview"), new bosun::WallpaperPreview(&library));
+        engine.addImageProvider(QStringLiteral("themeicon"), new galleond::ThemeIconProvider);
+        const bosun::AppearanceStore appearance{QString()};
+        bosun::KeyboardOnlyStore only(dir.filePath("keyboard-only.json")); // NOLINT(misc-const-correctness): the QML calls its non-const methods
+        engine.setInitialProperties({{QStringLiteral("backend"), QVariant::fromValue(&backend)}, {QStringLiteral("daemon"), QVariant::fromValue(&daemon)},
+                                     {QStringLiteral("library"), QVariant::fromValue(&library)}, {QStringLiteral("padFollowsTabs"), false},
+                                     {QStringLiteral("keyboardOnly"), QVariant::fromValue(&only)},
+                                     {QStringLiteral("appearance"), QVariant::fromValue(&appearance)}});
+        engine.load(QUrl(QStringLiteral("qrc:/bosun/qml/Bosun.qml")));
+        QVERIFY(!engine.rootObjects().isEmpty());
+        QObject *root = engine.rootObjects().constFirst();
+        QVERIFY(root->setProperty("currentTab", 3)); // the keyboard
+        auto *window = qobject_cast<QQuickWindow *>(root);
+        QVERIFY(window);
+        window->show();
+        QVERIFY(QTest::qWaitForWindowExposed(window));
+        const auto shown = [root](const char *name) {
+            const auto found = namedItems(root, QString::fromLatin1(name));
+            return found.size() == 1 && found.constFirst()->isVisible();
+        };
+        QTRY_VERIFY_WITH_TIMEOUT(shown("keyboardOnlyToggle"), 3000);
+        QVERIFY(shown("keyboardOnlyNote"));
+        QQuickItem *toggle = namedItems(root, QStringLiteral("keyboardOnlyToggle")).constFirst();
+        const auto visibleTab = [root](const QString &kind) {
+            QVariant answer;
+            const QVariant entry = QVariantMap{{QStringLiteral("kind"), kind}};
+            QMetaObject::invokeMethod(root, "tabShown", Q_RETURN_ARG(QVariant, answer), Q_ARG(QVariant, entry));
+            return answer.toBool();
+        };
+        QVERIFY(!toggle->property("selected").toBool()); // off until chosen
+        QVERIFY(!QFile::exists(dir.filePath("keyboard-only.json"))); // looking at the tab writes nothing
+        for (const QString &kind : {QStringLiteral("theme"), QStringLiteral("newtab"), QStringLiteral("screensavers"), QStringLiteral("dials"), QStringLiteral("keyboard")})
+            QVERIFY2(visibleTab(kind), qPrintable(kind));
+        QVERIFY(QMetaObject::invokeMethod(toggle, "clicked"));
+        QVERIFY(only.keyboardOnly());
+        QCOMPARE(galleond::readKeyboardOnly(dir.filePath("keyboard-only.json")).value_or(false), true); // what galleond reads
+        for (const QString &kind : {QStringLiteral("theme"), QStringLiteral("newtab"), QStringLiteral("wallpapers"), QStringLiteral("widgets"),
+                                    QStringLiteral("screensavers"), QStringLiteral("dials")})
+            QVERIFY2(!visibleTab(kind), qPrintable(kind));
+        for (const QString &kind : {QStringLiteral("keyboard"), QStringLiteral("gaming")})
+            QVERIFY2(visibleTab(kind), qPrintable(kind));
+        QCOMPARE(root->property("currentTab").toInt(), 3); // already on the keyboard: it stays
+        QVERIFY(QMetaObject::invokeMethod(toggle, "clicked"));
+        QVERIFY(!only.keyboardOnly());
+        QVERIFY(visibleTab(QStringLiteral("theme")));
+        // On a tab of the module, turning it on moves to the keyboard.
+        QVERIFY(root->setProperty("currentTab", 0));
+        QVERIFY(only.setKeyboardOnly(true).isEmpty());
+        QTRY_COMPARE(root->property("currentTab").toInt(), 3);
     }
 
     // "Other programs may light keys": a choice that is off until it is made, written to the file galleond reads, and shown either way.

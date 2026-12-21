@@ -1018,5 +1018,10 @@
   "This is not available on this system.": "This is not available on this system.",
   "Windows did not change the startup task.": "Windows did not change the startup task.",
   "Help": "Help",
-  "Opens the guide for this tab in your browser": "Opens the guide for this tab in your browser"
+  "Opens the guide for this tab in your browser": "Opens the guide for this tab in your browser",
+  "Keyboard only: on": "Keyboard only: on",
+  "Keyboard only: off": "Keyboard only: off",
+  "Keyboard only is on: the tabs of the module are hidden, and galleond leaves the module alone the next time it starts.": "Keyboard only is on: the tabs of the module are hidden, and galleond leaves the module alone the next time it starts.",
+  "Keyboard only is off: galleond uses the module again the next time it starts.": "Keyboard only is off: galleond uses the module again the next time it starts.",
+  "Off by default. When on, galleond never opens, writes to or keeps alive the Stream Deck module, so another program (for example the Elgato app) can keep it, and the tabs that are only about the module are hidden. The choice is read when galleond starts, whether it is started from this window, at login or as a service: stop galleond and start it again to apply it.": "Off by default. When on, galleond never opens, writes to or keeps alive the Stream Deck module, so another program (for example the Elgato app) can keep it, and the tabs that are only about the module are hidden. The choice is read when galleond starts, whether it is started from this window, at login or as a service: stop galleond and start it again to apply it."
 }

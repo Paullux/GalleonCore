@@ -6,6 +6,7 @@
 #include "DaemonCalibrationLights.h"
 #include "DaemonStatus.h"
 #include "AppearanceStore.h"
+#include "KeyboardOnlyStore.h"
 #include "RingStore.h"
 #include "KeyCalibration.h"
 #include "KeyGlowStore.h"
@@ -24,6 +25,7 @@
 #include <KeyGlowAccess.h>
 #include <ScreensaverFollowAccess.h>
 #include <KeySignalsAccess.h>
+#include <DaemonMode.h>
 #include <LightingRestore.h>
 #include <NightMode.h>
 #include <AppearanceFile.h>
@@ -165,6 +167,8 @@ int main(int argc, char *argv[])
     bosun::RingStore rings(preview ? QString() : galleond::ringSettingsPath()); // NOLINT(misc-const-correctness): the QML calls its non-const methods
     // Whether the live lighting is put back when galleond starts: off unless chosen; read from its file at the start, written at each change (nothing in a preview run).
     bosun::LightingRestoreStore lightingRestore(preview ? QString() : galleond::lightingRestorePath()); // NOLINT(misc-const-correctness): the QML calls its non-const methods
+    // "Keyboard only" (galleond never uses the Stream Deck module): off unless chosen; read from its file at the start, written at each change (nothing in a preview run).
+    bosun::KeyboardOnlyStore keyboardOnly(preview ? QString() : galleond::keyboardOnlyPath()); // NOLINT(misc-const-correctness): the QML calls its non-const methods
     // Whether other programs may light single keys: off unless chosen; read from its file at the start, written at each change (nothing in a preview run).
     bosun::KeySignalsStore keySignals(preview ? QString() : galleond::keySignalsAccessPath()); // NOLINT(misc-const-correctness): the QML calls its non-const methods
     // Whether the keys glow under the fingers (it reads the key presses inside galleond): off unless chosen, with its state always shown; read from its file at the start, written at each change (nothing in a preview run).
@@ -246,6 +250,7 @@ int main(int argc, char *argv[])
                                  {QStringLiteral("appearance"), QVariant::fromValue(&appearance)},
                                  {QStringLiteral("rings"), QVariant::fromValue(&rings)},
                                  {QStringLiteral("lightingRestore"), QVariant::fromValue(&lightingRestore)},
+                                 {QStringLiteral("keyboardOnly"), QVariant::fromValue(&keyboardOnly)}, // read by galleond when it starts
                                  {QStringLiteral("keySignals"), QVariant::fromValue(&keySignals)}, // on Windows through the local endpoint, on Linux through D-Bus
                                  {QStringLiteral("keyGlow"), QVariant::fromValue(&keyGlow)}, // read by galleond on Linux only for now
                                  {QStringLiteral("screensaverFollow"), QVariant::fromValue(&screensaverFollow)}, // read by galleond: colours only

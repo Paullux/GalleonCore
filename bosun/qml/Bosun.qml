@@ -38,6 +38,7 @@ Window {
     property var keyGlow: null // the choice "the keys glow under your fingers" (KeyGlowStore); null in a test without it
     property var keySignals: null // the choice "other programs may light single keys" (KeySignalsStore); null in a test without it
     property var lightingRestore: null // the choice "put the live lighting back when galleond starts" (LightingRestoreStore); null in a test without it
+    property var keyboardOnly: null // the choice "keyboard only: galleond never uses the module" (KeyboardOnlyStore); null in a test without it
     property var keyCalibration: null // the calibration of the key map (KeyCalibration): off until the person starts it
     property bool updatesOpen: false
 
@@ -124,6 +125,19 @@ Window {
         {title: qsTr("Dials"), kind: "dials", page: "", color: "#ffb74d"}
     ])
     readonly property var tab: tabs[Math.min(currentTab, tabs.length - 1)]
+    // "Keyboard only" hides the tabs that are only about the Stream Deck module (its pages, screen, widgets, screensavers and dial rings); the keyboard and
+    // the games stay (a game also chooses a keyboard effect). The list of tabs itself is not cut, so that the index of a tab is the one it always had.
+    readonly property bool moduleHidden: keyboardOnly !== null && keyboardOnly.keyboardOnly
+    readonly property var moduleOnlyKinds: ["theme", "newtab", "wallpapers", "widgets", "screensavers", "dials"]
+    function tabShown(entry) { return !moduleHidden || moduleOnlyKinds.indexOf(entry.kind) < 0 }
+    function keyboardTabIndex() { return tabs.findIndex(entry => entry.kind === "keyboard") }
+    // The tab in view is one of the hidden ones (the choice was just made, or Bosun starts with it on): go to the keyboard.
+    function leaveHiddenTab() {
+        if (moduleHidden && !tabShown(tab))
+            currentTab = keyboardTabIndex()
+    }
+    onModuleHiddenChanged: leaveHiddenTab()
+    Component.onCompleted: leaveHiddenTab()
     // The page of the online guide that explains the tab in view (bosun/GuideLinks.cpp).
     readonly property string helpTopic: tab.kind
     readonly property string page: tab.kind === "theme" ? (shownPage !== "" && backend.pageNames.indexOf(shownPage) >= 0 ? shownPage : tab.page) : ""
@@ -257,7 +271,7 @@ Window {
         objectName: "tabViewport"
         // The width each title would like, measured on the title of the language in use. When they do not all fit, the unselected tabs are
         // shortened (their titles elided) rather than pushed out of view: the last tab must stay reachable in every language.
-        readonly property var preferredWidths: win.tabs.map(tab => Math.ceil(tabFont.advanceWidth(tab.title)) + 24)
+        readonly property var preferredWidths: win.tabs.map(tab => win.tabShown(tab) ? Math.ceil(tabFont.advanceWidth(tab.title)) + 24 : 0)
         readonly property real minimumWidth: TabWidths.fitMinimum(preferredWidths, win.currentTab, width, bar.spacing, 70, 40)
         readonly property var tabWidths: TabWidths.distribute(preferredWidths, win.currentTab, width, bar.spacing, minimumWidth)
         function revealSelected() {
@@ -296,6 +310,7 @@ Window {
                 id: tabButton
                 required property var modelData
                 required property int index
+                visible: win.tabShown(modelData)
                 readonly property bool current: tabButton.index === win.currentTab
                 readonly property bool resizing: resizeAnimation.running
                 readonly property color accent: modelData.kind === "keyboard" && win.lastTheme < win.backend.themes.length
@@ -620,6 +635,25 @@ Window {
                 width: Math.min(keyboardScroll.width, 2600)
                 spacing: 12
 
+                // Keyboard only: galleond leaves the Stream Deck module to another program (the Elgato app). Off unless chosen here; it takes effect when galleond starts.
+                Pill {
+                    objectName: "keyboardOnlyToggle"
+                    visible: win.keyboardOnly !== null
+                    selected: win.keyboardOnly !== null && win.keyboardOnly.keyboardOnly
+                    text: win.keyboardOnly !== null && win.keyboardOnly.keyboardOnly ? qsTr("Keyboard only: on") : qsTr("Keyboard only: off")
+                    onClicked: win.answered(win.keyboardOnly.setKeyboardOnly(!win.keyboardOnly.keyboardOnly),
+                                            win.keyboardOnly.keyboardOnly ? qsTr("Keyboard only is on: the tabs of the module are hidden, and galleond leaves the module alone the next time it starts.")
+                                                                          : qsTr("Keyboard only is off: galleond uses the module again the next time it starts."))
+                }
+                Text {
+                    objectName: "keyboardOnlyNote"
+                    visible: win.keyboardOnly !== null
+                    width: parent.width
+                    wrapMode: Text.Wrap
+                    color: "#9aa0a6"
+                    font.pixelSize: 13
+                    text: qsTr("Off by default. When on, galleond never opens, writes to or keeps alive the Stream Deck module, so another program (for example the Elgato app) can keep it, and the tabs that are only about the module are hidden. The choice is read when galleond starts, whether it is started from this window, at login or as a service: stop galleond and start it again to apply it.")
+                }
                 // The modes, on the left: who drives the keys. Choosing one shows its page and switches nothing; the one in force carries a dot.
                 Row {
                     id: modeRow
