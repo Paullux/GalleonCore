@@ -7,6 +7,7 @@
 #include "LightingController.h"
 
 #include <QDebug>
+#include <QFileInfo>
 
 #include <utility>
 
@@ -21,6 +22,7 @@ LightingAppearanceApplier::LightingAppearanceApplier(LightingController &control
 
 bool LightingAppearanceApplier::applyFile()
 {
+    m_read = fileStamp(); // before the read: a write in between is seen next time. Kept for a refused file too, so that it is reported once
     QString why;
     const auto appearance = readAppearance(m_path, &why);
     if (!appearance) {
@@ -43,6 +45,12 @@ bool LightingAppearanceApplier::applyFile()
     return applied;
 }
 
+LightingAppearanceApplier::FileStamp LightingAppearanceApplier::fileStamp() const
+{
+    const QFileInfo info(m_path); // a new object: nothing cached
+    return {info.lastModified(), info.size()};
+}
+
 void LightingAppearanceApplier::onActiveChanged(bool active)
 {
     if (!active)
@@ -56,6 +64,8 @@ void LightingAppearanceApplier::onFileMaybeChanged()
 {
     if (!m_controller.active())
         return; // read when the lighting is switched on
+    if (m_read == fileStamp())
+        return; // another file of the folder changed
     static_cast<void>(applyFile()); // an invalid file leaves what is shown as it is
 }
 

@@ -5,8 +5,12 @@
 
 #include "ReplacedFileWatcher.h"
 
+#include <QDateTime>
 #include <QObject>
 #include <QString>
+
+#include <optional>
+#include <utility>
 
 namespace galleond {
 
@@ -37,8 +41,14 @@ private:
     // True when a valid appearance was read from the file and applied.
     bool applyFile();
 
+    // When the file was written and how long it is: the folder also holds files that are written every two seconds, and applying an
+    // appearance again starts its animation again.
+    using FileStamp = std::pair<QDateTime, qint64>;
+    [[nodiscard]] FileStamp fileStamp() const;
+
     LightingController &m_controller;
     QString m_path;
+    std::optional<FileStamp> m_read; // the file that was read last
     ReplacedFileWatcher m_watcher;
 };
 
