@@ -29,6 +29,6 @@ The Keyboard only switch and the `breathe` effect were checked by automated test
 UBSan, fuzzing, clang-tidy), not yet on a physical keyboard or module. The Keyboard only mode does not yet cover the screensavers:
 the screensaver tab is hidden while it is on, because galleond plays no screensaver without the module.
 
-The command-line PATH option was installed and used on one Windows machine and passes the automated Setup test; its uninstall has not been tried by hand yet. The MSIX test package is not published.
+The command-line PATH option was installed, used and uninstalled by hand on one Windows machine (the other PATH entries were left unchanged), and passes the automated Setup test; keeping the choice across an upgrade is only covered by that automated test so far. The MSIX test package is not published.
 
 [Full changelog](https://github.com/Paullux/GalleonCore/compare/v1.0.0...v1.0.1)
