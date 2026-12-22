@@ -2620,6 +2620,33 @@ private Q_SLOTS:
         QCOMPARE(ledColour(rig.frame(), 58), (std::vector<std::uint8_t>{7, 8, 9}));
     }
 
+    void anotherFileOfTheFolderThatChangesDoesNotApplyTheAppearanceAgain()
+    {
+        // widgets.json.runtime.json is written in the same folder every two seconds: applying the appearance each time started the sky again.
+        const QTemporaryDir dir;
+        const QString path = dir.filePath("lighting-appearance.json");
+        galleon::keyboard::Appearance appearance;
+        appearance.colour = {1, 2, 3};
+        QVERIFY(writeAppearance(path, appearance));
+        Rig rig;
+        LightingAppearanceApplier applier(*rig.controller, path);
+        const QSignalSpy applied(&rig.controller->announcer(), &AppearanceAnnouncer::appearanceSet);
+        rig.hold();
+        QTRY_COMPARE_WITH_TIMEOUT(applied.count(), 1, 3000);
+        QFile other(dir.filePath("widgets.json.runtime.json"));
+        QVERIFY(other.open(QIODevice::WriteOnly));
+        other.write("{}");
+        other.close();
+        applier.onFileMaybeChanged();
+        QTest::qWait(300); // and what the watcher of the folder says by itself
+        QCOMPARE(applied.count(), 1);
+        appearance.level = 350;
+        QVERIFY(writeAppearance(path, appearance));
+        applier.onFileMaybeChanged();
+        QCOMPARE(applied.count(), 2); // the file itself is still followed
+        QCOMPARE(rig.controller->appearance().level, 350);
+    }
+
     void aFileThatBecomesInvalidWhileTheLightingIsOnIsIgnoredAndWhatIsShownStays()
     {
         const QTemporaryDir dir;
