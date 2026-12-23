@@ -61,12 +61,12 @@
       <p class="download-stats-note" id="download-stats-note"><span lang="en">Loading download counts…</span><span lang="fr">Chargement des compteurs…</span><span lang="de">Download-Zahlen werden geladen …</span><span lang="es">Cargando los contadores de descargas…</span></p>
     </div>
     <div class="download-grid">
-      <article class="download-card">
+      <article class="download-card" id="install-windows">
         <h3>Windows x86_64</h3>
         <p><span lang="en">The Setup installs Bosun and galleond for your user. The ZIP is a portable alternative.</span><span lang="fr">Le Setup installe Bosun et galleond pour ta session. Le ZIP est une variante portable.</span><span lang="de">Das Setup installiert Bosun und galleond für deinen Benutzer. Das ZIP ist eine portable Alternative.</span><span lang="es">El instalador instala Bosun y galleond para tu usuario. El ZIP es una alternativa portátil.</span></p>
         <div class="actions"><a class="btn btn-primary" href="https://github.com/Paullux/GalleonCore/releases/download/v1.0.1/GalleonCore-1.0.1-Windows-x86_64-Setup.exe">Setup .exe</a><a class="btn btn-secondary" href="https://github.com/Paullux/GalleonCore/releases/download/v1.0.1/GalleonCore-Windows-x86_64.zip">ZIP</a></div>
       </article>
-      <article class="download-card">
+      <article class="download-card" id="install-ubuntu">
         <h3>Ubuntu 24.04 / 26.04</h3>
         <p><span lang="en">Use the PPA for automatic updates, or install the .deb matching your Ubuntu release.</span><span lang="fr">Utilise le PPA pour les mises à jour, ou installe le .deb correspondant à ta version d’Ubuntu.</span><span lang="de">Nutze das PPA für automatische Updates oder installiere die .deb-Datei passend zu deiner Ubuntu-Version.</span><span lang="es">Usa el PPA para recibir actualizaciones automáticas, o instala el .deb que corresponda a tu versión de Ubuntu.</span></p>
         <pre><code>sudo add-apt-repository ppa:paulwoisard/galleoncore
@@ -74,20 +74,20 @@ sudo apt update
 sudo apt install galleoncore</code></pre>
         <div class="actions"><a class="btn btn-primary" href="https://github.com/Paullux/GalleonCore/releases/download/v1.0.1/galleoncore_1.0.1-1.noble_amd64.deb">.deb 24.04</a><a class="btn btn-secondary" href="https://github.com/Paullux/GalleonCore/releases/download/v1.0.1/galleoncore_1.0.1-1.resolute_amd64.deb">.deb 26.04</a><a href="https://launchpad.net/~paulwoisard/+archive/ubuntu/galleoncore">PPA</a></div>
       </article>
-      <article class="download-card">
+      <article class="download-card" id="install-fedora">
         <h3>Fedora 43 / 44 / 45</h3>
         <p><span lang="en">Use COPR for updates, or download the RPM built for your Fedora release.</span><span lang="fr">Utilise COPR pour les mises à jour, ou télécharge le RPM construit pour ta version de Fedora.</span><span lang="de">Nutze COPR für Updates oder lade das für deine Fedora-Version gebaute RPM herunter.</span><span lang="es">Usa COPR para las actualizaciones, o descarga el RPM compilado para tu versión de Fedora.</span></p>
         <pre><code>sudo dnf copr enable paullux/GalleonCore
 sudo dnf install galleoncore</code></pre>
         <div class="actions"><a class="btn btn-primary" href="https://github.com/Paullux/GalleonCore/releases/download/v1.0.1/galleoncore-1.0.1-1.fc43.x86_64.rpm">RPM 43</a><a class="btn btn-secondary" href="https://github.com/Paullux/GalleonCore/releases/download/v1.0.1/galleoncore-1.0.1-1.fc44.x86_64.rpm">RPM 44</a><a class="btn btn-secondary" href="https://github.com/Paullux/GalleonCore/releases/download/v1.0.1/galleoncore-1.0.1-1.fc45.x86_64.rpm">RPM 45</a><a href="https://copr.fedorainfracloud.org/coprs/paullux/GalleonCore/">COPR</a></div>
       </article>
-      <article class="download-card">
+      <article class="download-card" id="install-arch">
         <h3>Arch Linux</h3>
         <p><span lang="en">AUR builds the package on your machine. The release also offers a binary package and its PKGBUILD recipe.</span><span lang="fr">L’AUR construit le paquet sur ta machine. La release propose aussi un paquet binaire et sa recette PKGBUILD.</span><span lang="de">Der AUR baut das Paket auf deinem Rechner. Die Release bietet außerdem ein Binärpaket und sein PKGBUILD-Rezept.</span><span lang="es">El AUR compila el paquete en tu equipo. La versión también ofrece un paquete binario y su receta PKGBUILD.</span></p>
         <pre><code>yay -S galleoncore</code></pre>
         <div class="actions"><a class="btn btn-primary" href="https://aur.archlinux.org/packages/galleoncore">AUR</a><a class="btn btn-secondary" href="https://github.com/Paullux/GalleonCore/releases/download/v1.0.1/galleoncore-1.0.1-1-x86_64.pkg.tar.zst"><span lang="en">Arch package</span><span lang="fr">Paquet Arch</span><span lang="de">Arch-Paket</span><span lang="es">Paquete de Arch</span></a><a href="https://github.com/Paullux/GalleonCore/releases/download/v1.0.1/PKGBUILD">PKGBUILD</a></div>
       </article>
-      <article class="download-card">
+      <article class="download-card" id="install-appimage">
         <h3><span lang="en">Other Linux x86_64</span><span lang="fr">Autres Linux x86_64</span><span lang="de">Andere Linux-Systeme (x86_64)</span><span lang="es">Otras distribuciones Linux x86_64</span></h3>
         <p><span lang="en">Run the AppImage directly. Its separate host-integration archive installs the hardware rules and an optional user service; follow its instructions before using the keyboard.</span><span lang="fr">Lance directement l’AppImage. L’archive d’intégration séparée installe les règles matérielles et un service utilisateur facultatif ; suis ses instructions avant d’utiliser le clavier.</span><span lang="de">Starte das AppImage direkt. Das separate Host-Integrationsarchiv installiert die Hardware-Regeln und einen optionalen Benutzerdienst; befolge die Anleitung, bevor du die Tastatur benutzt.</span><span lang="es">Ejecuta el AppImage directamente. Su archivo de integración con el sistema, aparte, instala las reglas de hardware y un servicio de usuario opcional; sigue sus instrucciones antes de usar el teclado.</span></p>
         <div class="actions"><a class="btn btn-primary" href="https://github.com/Paullux/GalleonCore/releases/download/v1.0.1/GalleonCore-1.0.1-x86_64.AppImage">AppImage</a><a class="btn btn-secondary" href="https://github.com/Paullux/GalleonCore/releases/download/v1.0.1/GalleonCore-host-integration.tar.gz"><span lang="en">Host integration</span><span lang="fr">Intégration système</span><span lang="de">Host-Integration</span><span lang="es">Integración con el sistema</span></a></div>

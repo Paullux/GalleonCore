@@ -76,5 +76,45 @@ class SitePagesTests(unittest.TestCase):
         self.assertNotIn('demo-video-player', read('index'))
 
 
+class HomeHeroTests(unittest.TestCase):
+    def keys(self):
+        return re.findall(r'<a class="hx-key" data-k="(\d+)" href="([^"]+)"', read('index'))
+
+    def test_the_photo_has_twelve_clickable_keys_with_a_description_each(self):
+        keys = self.keys()
+        self.assertEqual([k for k, _ in keys], [str(n) for n in range(12)])
+        bodies = re.findall(r'<div class="hx-tipbody" data-k="(\d+)">', read('index'))
+        self.assertEqual(bodies, [k for k, _ in keys])
+
+    def test_every_key_leads_to_a_page_or_a_section_that_exists(self):
+        for _, href in self.keys():
+            if href.startswith('https://'):
+                self.assertTrue(href.startswith('https://github.com/Paullux/GalleonCore/'), href)
+                continue
+            page, _, fragment = href.partition('#')
+            target = page[:-5] if page.endswith('.html') else 'index'
+            self.assertTrue((SITE / f'{target}.html').exists() or page.startswith('guide'), href)
+            if fragment:
+                self.assertIn(fragment, ids(read(target)), href)
+
+    def test_every_key_and_description_is_written_in_four_languages(self):
+        for key in re.findall(r'<a class="hx-key".*?</a>', read('index'), re.S):
+            for lang in chrome.LANGUAGES:
+                self.assertIn(f'data-{lang}="', key)
+        for body in re.findall(r'<div class="hx-tipbody".*?</div>', read('index'), re.S):
+            for lang in chrome.LANGUAGES:
+                self.assertIn(f'<span lang="{lang}">', body)
+
+    def test_the_install_cards_lead_to_cards_of_the_install_page(self):
+        for target in re.findall(r'class="hx-os" href="install.html#([\w-]+)"', read('index')):
+            self.assertIn(f'id="{target}"', read('install'), target)
+
+    def test_the_picture_is_kept_with_its_provenance(self):
+        self.assertTrue((SITE / 'hero-keyboard.webp').exists())
+        assets = (SITE.parent / 'ASSETS.md').read_text(encoding='utf-8')
+        self.assertIn('site/hero-keyboard.webp', assets)
+        self.assertIn('Ultra-photorealistic commercial product photography', assets)
+
+
 if __name__ == '__main__':
     unittest.main()
