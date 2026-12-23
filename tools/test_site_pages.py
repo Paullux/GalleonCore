@@ -76,6 +76,34 @@ class SitePagesTests(unittest.TestCase):
         self.assertNotIn('demo-video-player', read('index'))
 
 
+class CrawlersTests(unittest.TestCase):
+    def sitemap_urls(self):
+        return re.findall(r'<loc>https://galleoncore\.xyz/([^<]*)</loc>', (SITE / 'sitemap.xml').read_text(encoding='utf-8'))
+
+    def test_every_page_of_the_site_is_in_the_sitemap(self):
+        listed = set(self.sitemap_urls())
+        for path in SITE.rglob('*.html'):
+            name = path.relative_to(SITE).with_suffix('').as_posix()
+            self.assertIn('' if name == 'index' else name, listed, name)
+
+    def test_every_address_of_the_sitemap_is_a_page_of_the_site(self):
+        for name in self.sitemap_urls():
+            self.assertTrue((SITE / f'{name or "index"}.html').exists(), name)
+
+    def test_the_sitemap_lists_no_address_twice(self):
+        urls = self.sitemap_urls()
+        self.assertEqual(len(urls), len(set(urls)))
+
+    def test_robots_txt_lets_every_crawler_in_search_engines_and_ai_alike_and_names_the_sitemap(self):
+        robots = (SITE / 'robots.txt').read_text(encoding='utf-8')
+        lines = [line.strip() for line in robots.splitlines() if line.strip() and not line.startswith('#')]
+        self.assertEqual(lines, ['User-agent: *', 'Allow: /', 'Sitemap: https://galleoncore.xyz/sitemap.xml'])
+
+    def test_no_page_asks_crawlers_to_stay_away(self):
+        for path in SITE.rglob('*.html'):
+            self.assertNotRegex(path.read_text(encoding='utf-8'), r'(?i)<meta[^>]+name="(robots|googlebot)"', path.name)
+
+
 class HomeHeroTests(unittest.TestCase):
     def keys(self):
         return re.findall(r'<a class="hx-key" data-k="(\d+)" href="([^"]+)"', read('index'))
