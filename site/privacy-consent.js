@@ -51,7 +51,8 @@
   }
   document.addEventListener("galleoncore:language-change", localizePage);
 
-  if (document.body.classList.contains("legal-page")) {
+  // Legal and guide pages (class legal-page) and the project pages (they carry the language select of the top bar) switch language here.
+  if (document.body.classList.contains("legal-page") || document.querySelector("[data-legal-lang-select]")) {
     var languages = ["en", "fr", "de", "es"];
     var savedLanguage = null;
     try { savedLanguage = localStorage.getItem("galleoncore-lang"); } catch (error) {}

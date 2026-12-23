@@ -109,6 +109,13 @@ class HomeHeroTests(unittest.TestCase):
         for target in re.findall(r'class="hx-os" href="install.html#([\w-]+)"', read('index')):
             self.assertIn(f'id="{target}"', read('install'), target)
 
+    def test_the_language_select_of_every_page_that_has_one_is_handled_by_the_shared_script(self):
+        script = (SITE / 'privacy-consent.js').read_text(encoding='utf-8')
+        condition = re.search(r'if \((document\.body\.classList\.contains\("legal-page"\).*?)\) \{\n    var languages', script, re.S).group(1)
+        self.assertIn('[data-legal-lang-select]', condition)
+        for page in SPLIT:
+            self.assertIn('data-legal-lang-select', read(page), page)
+
     def test_the_home_page_offers_the_video_since_it_moved_to_its_own_page(self):
         self.assertIn('<a class="hx-btn secondary" href="presentation.html">', read('index'))
 
