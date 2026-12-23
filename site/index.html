@@ -88,7 +88,7 @@
   <button type="button" class="sc-burger" aria-expanded="false" aria-controls="sc-nav"><span lang="en">Menu</span><span lang="fr">Menu</span><span lang="de">Menü</span><span lang="es">Menú</span></button>
   <nav class="sc-nav" id="sc-nav" aria-label="Main navigation" data-localized="aria-label" data-en="Main navigation" data-fr="Navigation principale" data-de="Hauptnavigation" data-es="Navegación principal"><a class="sc-link" href="index.html" aria-current="page"><span lang="en">Home</span><span lang="fr">Accueil</span><span lang="de">Startseite</span><span lang="es">Inicio</span></a><a class="sc-link" href="install.html"><span lang="en">Install</span><span lang="fr">Installer</span><span lang="de">Installieren</span><span lang="es">Instalar</span></a><a class="sc-link" href="news.html"><span lang="en">What’s new</span><span lang="fr">Nouveautés</span><span lang="de">Neuigkeiten</span><span lang="es">Novedades</span></a><div class="sc-drop"><button type="button" class="sc-link sc-drop-button" aria-expanded="false" aria-haspopup="true" aria-label="Discover: more pages" data-localized="aria-label" data-en="Discover: more pages" data-fr="Découvrir : autres pages" data-de="Entdecken: weitere Seiten" data-es="Descubrir: más páginas"><span lang="en">Discover</span><span lang="fr">Découvrir</span><span lang="de">Entdecken</span><span lang="es">Descubrir</span><svg aria-hidden="true" viewBox="0 0 10 6" width="10" height="6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m1 1 4 4 4-4"/></svg></button><div class="sc-menu"><a href="presentation.html"><span lang="en">Presentation</span><span lang="fr">Présentation</span><span lang="de">Präsentation</span><span lang="es">Presentación</span></a><a href="keys-fx.html"><span lang="en">Keyboard effects</span><span lang="fr">Effets de clavier</span><span lang="de">Tastatureffekte</span><span lang="es">Efectos de teclado</span></a><a href="themes.html"><span lang="en">Themes</span><span lang="fr">Thèmes</span><span lang="de">Themen</span><span lang="es">Temas</span></a><a href="openrgb.html"><span lang="en">OpenRGB</span><span lang="fr">OpenRGB</span><span lang="de">OpenRGB</span><span lang="es">OpenRGB</span></a><a href="key-signals.html"><span lang="en">The pipe</span><span lang="fr">Le tuyau</span><span lang="de">Die Leitung</span><span lang="es">La tubería</span></a><a href="guide.html"><span lang="en">Guide</span><span lang="fr">Guide</span><span lang="de">Anleitung</span><span lang="es">Guía</span></a></div></div><a class="sc-link" href="status.html"><span lang="en">Status &amp; tech</span><span lang="fr">Statut &amp; technique</span><span lang="de">Status &amp; Technik</span><span lang="es">Estado y técnica</span></a><a class="sc-link" href="about.html"><span lang="en">About</span><span lang="fr">À propos</span><span lang="de">Über uns</span><span lang="es">Acerca de</span></a></nav>
   <div class="sc-tools"><a class="sc-github" href="https://github.com/Paullux/GalleonCore/" aria-label="GitHub (opens the source code)" data-localized="aria-label" data-en="GitHub (opens the source code)" data-fr="GitHub (ouvre le code source)" data-de="GitHub (öffnet den Quellcode)" data-es="GitHub (abre el código fuente)">GitHub<svg class="sc-ext" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h5v5M14 2 7.5 8.5M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5"/></svg></a>
-  <select class="lang-toggle" id="lang-select" aria-label="Language / Langue / Sprache / Idioma"><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="es">Español</option></select></div>
+  <select class="lang-toggle" data-legal-lang-select aria-label="Language / Langue / Sprache / Idioma"><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="es">Español</option></select></div>
 </div></header>
 <!-- /chrome:header -->
 
@@ -206,30 +206,6 @@
 </footer>
 <!-- /chrome:dock -->
 
-<script>
-(function () {
-  var root = document.documentElement;
-  var languages = ["en", "fr", "de", "es"];
-  var select = document.getElementById("lang-select");
-
-  function setLang(value) {
-    root.setAttribute("data-lang", value);
-    root.setAttribute("lang", value);
-    select.value = value;
-    try { localStorage.setItem("galleoncore-lang", value); } catch (e) {}
-    document.dispatchEvent(new CustomEvent("galleoncore:language-change"));
-  }
-
-  var saved = null;
-  try { saved = localStorage.getItem("galleoncore-lang"); } catch (e) {}
-  var browser = (navigator.language || "en").toLowerCase().slice(0, 2);
-  setLang(languages.indexOf(saved) >= 0 ? saved : (languages.indexOf(browser) >= 0 ? browser : "en"));
-
-  select.addEventListener("change", function () {
-    if (languages.indexOf(select.value) >= 0) setLang(select.value);
-  });
-})();
-</script>
 <script src="hero-keys.js" defer></script>
 <script>
 (function () {

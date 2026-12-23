@@ -54,15 +54,22 @@
   // Legal and guide pages (class legal-page) and the project pages (they carry the language select of the top bar) switch language here.
   if (document.body.classList.contains("legal-page") || document.querySelector("[data-legal-lang-select]")) {
     var languages = ["en", "fr", "de", "es"];
-    var savedLanguage = null;
-    try { savedLanguage = localStorage.getItem("galleoncore-lang"); } catch (error) {}
-    var browserLanguage = (navigator.language || "en").toLowerCase().slice(0, 2);
-    // A link from the Bosun application carries ?lang=xx: it wins for this view only (it is not saved).
+    // Priority: a ?lang=xx link (from Bosun) > the language of that link kept for the rest of this tab > the language
+    // saved on the site > the browser's > English. The link's language is kept in sessionStorage, not in localStorage:
+    // the pages the visitor then opens in this tab stay in Bosun's language, and the choice saved on the site, which
+    // other tabs use, is not overwritten. Picking a language in the select is a deliberate choice: it is saved and
+    // ends the link's language.
+    var tabKey = "galleoncore-lang-tab";
+    function stored(storage, name) {
+      try { var value = storage.getItem(name); return languages.indexOf(value) >= 0 ? value : null; } catch (error) { return null; }
+    }
     var requestedLanguage = null;
     try { requestedLanguage = new URLSearchParams(window.location.search).get("lang"); } catch (error) {}
-    var language = languages.indexOf(requestedLanguage) >= 0 ? requestedLanguage
-      : languages.indexOf(savedLanguage) >= 0 ? savedLanguage
-      : (languages.indexOf(browserLanguage) >= 0 ? browserLanguage : "en");
+    if (languages.indexOf(requestedLanguage) < 0) requestedLanguage = null;
+    if (requestedLanguage) { try { sessionStorage.setItem(tabKey, requestedLanguage); } catch (error) {} }
+    var browserLanguage = (navigator.language || "en").toLowerCase().slice(0, 2);
+    var language = requestedLanguage || stored(sessionStorage, tabKey) || stored(localStorage, "galleoncore-lang")
+      || (languages.indexOf(browserLanguage) >= 0 ? browserLanguage : "en");
     var select = document.querySelector("[data-legal-lang-select]");
     function setLegalLanguage(value) {
       root.setAttribute("data-lang", value);
@@ -75,6 +82,7 @@
       if (languages.indexOf(select.value) < 0) return;
       setLegalLanguage(select.value);
       try { localStorage.setItem("galleoncore-lang", select.value); } catch (error) {}
+      try { sessionStorage.removeItem(tabKey); } catch (error) {}
     });
   }
 

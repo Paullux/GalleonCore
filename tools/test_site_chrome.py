@@ -124,12 +124,10 @@ class SiteChromeTests(unittest.TestCase):
                     target = (SITE / name).parent / href.split('#')[0]
                     self.assertTrue(target.exists(), (name, href))
 
-    def test_the_language_selector_has_one_hook_only(self):
-        self.assertIn('id="lang-select"', read('index.html'))
-        self.assertNotIn('data-legal-lang-select', read('index.html'))
-        for name in ALL_PAGES[1:]:
+    def test_the_language_selector_has_one_hook_only_and_it_is_the_shared_one_on_every_page(self):
+        for name in ALL_PAGES:
             source = read(name)
-            self.assertIn('data-legal-lang-select', source, name)
+            self.assertEqual(source.count('data-legal-lang-select'), 1, name)
             self.assertNotIn('id="lang-select"', source, name)
 
     def test_the_committed_pages_are_what_the_generator_writes(self):
