@@ -113,11 +113,16 @@ class LanguageTests(unittest.TestCase):
         self.assertNotIn('galleoncore-lang', read('index'))
         self.assertNotIn('id="lang-select"', read('index'))
 
-    def test_the_language_of_a_link_from_bosun_is_kept_for_the_tab_and_not_saved_on_the_site(self):
+    def test_the_language_of_a_link_from_bosun_is_kept_for_the_guide_pages_of_the_tab_and_not_saved_on_the_site(self):
         self.assertIn('sessionStorage.setItem(tabKey, requestedLanguage)', self.script)
         self.assertNotRegex(self.script, r'localStorage\.setItem\([^)]*requestedLanguage')
+        self.assertIn('document.body.classList.contains("guide-page")', self.script)
+        self.assertIn('inGuide ? stored(sessionStorage, tabKey) : null', self.script)
 
-    def test_the_priority_is_link_then_tab_then_saved_then_browser(self):
+    def test_a_page_that_is_not_part_of_the_guide_ends_the_language_of_the_link(self):
+        self.assertRegex(self.script, r'if \(!inGuide\) \{\s*try \{ sessionStorage\.removeItem\(tabKey\)')
+
+    def test_the_priority_is_address_then_guide_tab_then_saved_then_browser(self):
         order = [self.script.index(part) for part in ('requestedLanguage ||', 'stored(sessionStorage, tabKey)', 'stored(localStorage, "galleoncore-lang")', '? browserLanguage')]
         self.assertEqual(order, sorted(order))
 

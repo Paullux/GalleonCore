@@ -54,21 +54,28 @@
   // Legal and guide pages (class legal-page) and the project pages (they carry the language select of the top bar) switch language here.
   if (document.body.classList.contains("legal-page") || document.querySelector("[data-legal-lang-select]")) {
     var languages = ["en", "fr", "de", "es"];
-    // Priority: a ?lang=xx link (from Bosun) > the language of that link kept for the rest of this tab > the language
-    // saved on the site > the browser's > English. The link's language is kept in sessionStorage, not in localStorage:
-    // the pages the visitor then opens in this tab stay in Bosun's language, and the choice saved on the site, which
-    // other tabs use, is not overwritten. Picking a language in the select is a deliberate choice: it is saved and
-    // ends the link's language.
+    // The guide follows Bosun, the rest of the site follows the visitor: the guide quotes the labels of Bosun's window, so a
+    // guide opened from Bosun (?lang=xx) stays in Bosun's language for the guide pages of this tab, kept in sessionStorage.
+    // Any page that is not part of the guide ends it, and the site then shows the language saved on the site (localStorage),
+    // which the link never overwrites. Picking a language in the select is a deliberate choice for the whole site, guide
+    // included: it is saved and ends the link's language.
+    // Priority: ?lang=xx of this address > (guide pages) the language of the link kept for this tab > the language saved on
+    // the site > the browser's > English.
     var tabKey = "galleoncore-lang-tab";
+    var inGuide = document.body.classList.contains("guide-page");
     function stored(storage, name) {
       try { var value = storage.getItem(name); return languages.indexOf(value) >= 0 ? value : null; } catch (error) { return null; }
     }
     var requestedLanguage = null;
     try { requestedLanguage = new URLSearchParams(window.location.search).get("lang"); } catch (error) {}
     if (languages.indexOf(requestedLanguage) < 0) requestedLanguage = null;
-    if (requestedLanguage) { try { sessionStorage.setItem(tabKey, requestedLanguage); } catch (error) {} }
+    if (!inGuide) {
+      try { sessionStorage.removeItem(tabKey); } catch (error) {}
+    } else if (requestedLanguage) {
+      try { sessionStorage.setItem(tabKey, requestedLanguage); } catch (error) {}
+    }
     var browserLanguage = (navigator.language || "en").toLowerCase().slice(0, 2);
-    var language = requestedLanguage || stored(sessionStorage, tabKey) || stored(localStorage, "galleoncore-lang")
+    var language = requestedLanguage || (inGuide ? stored(sessionStorage, tabKey) : null) || stored(localStorage, "galleoncore-lang")
       || (languages.indexOf(browserLanguage) >= 0 ? browserLanguage : "en");
     var select = document.querySelector("[data-legal-lang-select]");
     function setLegalLanguage(value) {
