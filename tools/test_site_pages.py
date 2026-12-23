@@ -84,6 +84,8 @@ class CrawlersTests(unittest.TestCase):
         listed = set(self.sitemap_urls())
         for path in SITE.rglob('*.html'):
             name = path.relative_to(SITE).with_suffix('').as_posix()
+            if name == '404':  # the answer to unknown addresses, not a page to index
+                continue
             self.assertIn('' if name == 'index' else name, listed, name)
 
     def test_every_address_of_the_sitemap_is_a_page_of_the_site(self):
@@ -102,6 +104,30 @@ class CrawlersTests(unittest.TestCase):
     def test_no_page_asks_crawlers_to_stay_away(self):
         for path in SITE.rglob('*.html'):
             self.assertNotRegex(path.read_text(encoding='utf-8'), r'(?i)<meta[^>]+name="(robots|googlebot)"', path.name)
+
+
+class NotFoundPageTests(unittest.TestCase):
+    def test_the_page_is_the_output_of_the_generator(self):
+        source = read('404')
+        self.assertEqual(chrome.apply_to_not_found(source), source)
+
+    def test_every_address_in_it_starts_at_the_root_because_it_is_served_at_any_depth(self):
+        source = read('404')
+        for attribute in re.findall(r'\b(?:href|src)="([^"]*)"', source):
+            self.assertTrue(attribute.startswith(('/', 'https://')), attribute)
+
+    def test_the_addresses_it_gives_exist(self):
+        for target in re.findall(r'href="/([\w-]+\.html)"', read('404')):
+            self.assertTrue((SITE / target).exists(), target)
+
+    def test_it_has_a_title_and_a_heading_in_four_languages_and_the_shared_bars(self):
+        source = read('404')
+        self.assertEqual(source.count('<h1'), 1)
+        for lang in chrome.LANGUAGES:
+            self.assertIn(f'data-{lang}="', source[source.index('<title'):].split('>', 1)[0])
+        self.assertIn('class="site-bar"', source)
+        self.assertIn('class="site-dock"', source)
+        self.assertIn('data-legal-lang-select', source)
 
 
 class HomeHeroTests(unittest.TestCase):

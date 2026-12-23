@@ -79,7 +79,9 @@ class GuidePageTests(unittest.TestCase):
             self.assertIn(f'<loc>https://galleoncore.xyz/{name.removesuffix(".html")}</loc>', sitemap, name)
         for other in SITE.glob('*.html'):
             if other.name != 'guide.html':
-                self.assertIn('href="guide.html"', other.read_text(encoding='utf-8'), other.name)
+                # 404.html is served at any depth, so it links the guide from the root: href="/guide.html".
+                link = 'href="/guide.html"' if other.name == '404.html' else 'href="guide.html"'
+                self.assertIn(link, other.read_text(encoding='utf-8'), other.name)
 
     def test_the_guide_pages_load_nothing_from_another_site(self):
         for name, html in PAGES.items():

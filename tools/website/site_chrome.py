@@ -187,6 +187,15 @@ def apply_to_page(name, source):
     return out
 
 
+# Cloudflare Pages serves 404.html for any unknown address, at any depth (/a/b/c), so it can only use addresses from the root.
+NOT_FOUND = 'site/404.html'
+
+
+def apply_to_not_found(source):
+    out = replace_block(source, 'header', header('/', None, None, 'legal'), LEGACY_HEADER)
+    return replace_block(out, 'dock', dock('/', None), LEGACY_FOOTER)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true', help='fail when a committed page differs')
@@ -200,6 +209,13 @@ def main(argv=None):
             stale.append(name)
             if not args.check:
                 path.write_text(out, encoding='utf-8')
+    not_found = SITE / '404.html'
+    source = not_found.read_text(encoding='utf-8')
+    out = apply_to_not_found(source)
+    if out != source:
+        stale.append('404.html')
+        if not args.check:
+            not_found.write_text(out, encoding='utf-8')
     if stale and args.check:
         print('out of date (run tools/website/site_chrome.py):', *stale, sep='\n  ', file=sys.stderr)
         return 1
