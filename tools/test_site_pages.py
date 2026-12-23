@@ -106,6 +106,31 @@ class CrawlersTests(unittest.TestCase):
             self.assertNotRegex(path.read_text(encoding='utf-8'), r'(?i)<meta[^>]+name="(robots|googlebot)"', path.name)
 
 
+class LanguageTests(unittest.TestCase):
+    script = (SITE / 'privacy-consent.js').read_text(encoding='utf-8')
+
+    def test_the_home_page_has_no_language_code_of_its_own(self):
+        self.assertNotIn('galleoncore-lang', read('index'))
+        self.assertNotIn('id="lang-select"', read('index'))
+
+    def test_the_language_of_a_link_from_bosun_is_kept_for_the_guide_pages_of_the_tab_and_not_saved_on_the_site(self):
+        self.assertIn('sessionStorage.setItem(tabKey, requestedLanguage)', self.script)
+        self.assertNotRegex(self.script, r'localStorage\.setItem\([^)]*requestedLanguage')
+        self.assertIn('document.body.classList.contains("guide-page")', self.script)
+        self.assertIn('inGuide ? stored(sessionStorage, tabKey) : null', self.script)
+
+    def test_a_page_that_is_not_part_of_the_guide_ends_the_language_of_the_link(self):
+        self.assertRegex(self.script, r'if \(!inGuide\) \{\s*try \{ sessionStorage\.removeItem\(tabKey\)')
+
+    def test_the_priority_is_address_then_guide_tab_then_saved_then_browser(self):
+        order = [self.script.index(part) for part in ('requestedLanguage ||', 'stored(sessionStorage, tabKey)', 'stored(localStorage, "galleoncore-lang")', '? browserLanguage')]
+        self.assertEqual(order, sorted(order))
+
+    def test_choosing_a_language_in_the_select_saves_it_and_ends_the_language_of_the_link(self):
+        change = self.script[self.script.index('select.addEventListener("change"'):]
+        self.assertLess(change.index('localStorage.setItem("galleoncore-lang"'), change.index('sessionStorage.removeItem(tabKey)'))
+
+
 class NotFoundPageTests(unittest.TestCase):
     def test_the_page_is_the_output_of_the_generator(self):
         source = read('404')

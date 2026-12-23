@@ -74,7 +74,6 @@ SELECT_OPTIONS = ('<option value="en">English</option><option value="fr">França
 LANGUAGE_LABEL = 'Language / Langue / Sprache / Idioma'
 # The home page's own script finds its selector by id, the other pages' by attribute: never both on one element.
 SELECT = {
-    'home': f'<select class="lang-toggle" id="lang-select" aria-label="{LANGUAGE_LABEL}">{SELECT_OPTIONS}</select>',
     'legal': f'<select class="lang-toggle" data-legal-lang-select aria-label="{LANGUAGE_LABEL}">{SELECT_OPTIONS}</select>',
 }
 EXTERNAL = ('<svg class="sc-ext" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" '
@@ -143,7 +142,7 @@ def dock(root, current=None):
 
 # The static pages: file -> (root, header arguments, dock key).
 PAGES = {
-    'index.html': dict(select='home', nav='home', page=None, dock=None, brand_id=True, brand_href='#top'),
+    'index.html': dict(select='legal', nav='home', page=None, dock=None, brand_id=True, brand_href='#top'),
     'install.html': dict(select='legal', nav='install', page=None, dock=None),
     'news.html': dict(select='legal', nav='news', page=None, dock=None),
     'presentation.html': dict(select='legal', nav='discover', page='presentation', dock=None),
