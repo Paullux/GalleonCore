@@ -21,6 +21,7 @@ Window {
     required property var daemon
     required property var library
     property var languages: null
+    readonly property string languageCode: languages !== null ? languages.language : "en"
     property var guide: null // GuideLinks: opens the online guide in the browser
     property var filePicker: null
     property var updates: null
@@ -560,6 +561,8 @@ Window {
         width: Math.min(win.width - 60, 560)
         backend: win.backend
         filePicker: win.filePicker
+        guide: win.guide
+        language: win.languageCode
         onAnswered: (error, done) => win.answered(error, done)
         onCreated: win.currentTab = win.backend.themes.length - 1
     }
@@ -1559,6 +1562,8 @@ Window {
                     module: win.moduleShown
                     editor: win.keysFxEditor
                     filePicker: win.filePicker
+                    guide: win.guide
+                    language: win.languageCode
                     columns: modePages.columns
                     columnWidth: modePages.sectionWidth
                     onAnswered: (error, done) => win.answered(error, done)
@@ -1786,7 +1791,7 @@ Window {
             height: 26
             text: qsTr("Help")
             Accessible.description: qsTr("Opens the guide for this tab in your browser")
-            onClicked: win.guide.open(win.helpTopic, win.languages !== null ? win.languages.language : "en")
+            onClicked: win.guide.open(win.helpTopic, win.languageCode)
         }
         Pill {
             id: updateButton
@@ -1917,6 +1922,8 @@ Window {
         anchors.fill: parent
         visible: win.updatesOpen && win.updates !== null
         updates: win.updates
+        guide: win.guide
+        language: win.languageCode
         onClosed: win.updatesOpen = false
     }
 }

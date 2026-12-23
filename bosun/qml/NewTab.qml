@@ -9,6 +9,8 @@ Column {
 
     required property var backend
     property var filePicker: null
+    property var guide: null // GuideLinks: opens the site in the browser, in Bosun's language
+    property string language: "en"
     property bool useDials: false
     property string name: ""
     property string color: "#00acc1"
@@ -106,7 +108,8 @@ Column {
     Pill {
         objectName: "openThemesPage"
         text: qsTr("Find themes on the website")
-        onClicked: Qt.openUrlExternally("https://galleoncore.xyz/themes.html")
+        enabledLook: form.guide !== null
+        onClicked: if (form.guide !== null) form.guide.openSite("themes", form.language)
     }
     Row {
         spacing: 10
