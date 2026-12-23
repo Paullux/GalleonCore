@@ -20,6 +20,8 @@ import re
 import sys
 from pathlib import Path
 
+import site_chrome as chrome  # the top bar and the bottom tabs shared with every page of the site
+
 LANGUAGES = ('en', 'fr', 'de', 'es')
 HERE = Path(__file__).resolve().parent
 SOURCES = HERE / 'guide'
@@ -50,14 +52,6 @@ STRINGS = {
     'screenshot': dict(en='Screenshot, enlarged', fr='Capture d’écran agrandie', de='Vergrößerter Screenshot', es='Captura de pantalla ampliada'),
     'home': dict(en='Home', fr='Accueil', de='Startseite', es='Inicio'),
 }
-FOOTER = '''    <footer class="legal-links">
-      <a href="{root}index.html"><span lang="en">Home</span><span lang="fr">Accueil</span><span lang="de">Startseite</span><span lang="es">Inicio</span></a>
-      <a href="{root}privacy.html"><span lang="en">Privacy</span><span lang="fr">Confidentialité</span><span lang="de">Datenschutz</span><span lang="es">Privacidad</span></a>
-      <a href="{root}terms.html"><span lang="en">Terms of use</span><span lang="fr">CGU</span><span lang="de">Nutzungsbedingungen</span><span lang="es">Condiciones de uso</span></a>
-      <button type="button" data-open-privacy-choices><span lang="en">Privacy choices</span><span lang="fr">Choix de confidentialité</span><span lang="de">Datenschutzeinstellungen</span><span lang="es">Opciones de privacidad</span></button>
-    </footer>'''
-
-
 CURRENT = ' aria-current="page"'
 
 
@@ -147,16 +141,14 @@ def head(lang_titles, description, canonical, root):
   <link rel="apple-touch-icon" href="{root}apple-touch-icon.png" sizes="180x180">
   <link rel="stylesheet" href="{root}legal.css">
   <link rel="stylesheet" href="{root}guide/guide.css">
+  <link rel="stylesheet" href="{root}chrome.css">
   <script src="{root}privacy-consent.js" defer></script>
+  <script src="{root}chrome.js" defer></script>
   <script src="{root}guide/guide.js" defer></script>
 </head>
 <body class="legal-page guide-page">
   <a class="guide-skip" href="#guide-main">{'<span lang="en">'+s('skip','en')+'</span><span lang="fr">'+s('skip','fr')+'</span><span lang="de">'+s('skip','de')+'</span><span lang="es">'+s('skip','es')+'</span>'}</a>
-  <div class="legal-wrap guide-wrap">
-    <header class="legal-head">
-      <a href="{root}index.html"><img src="{root}logo.svg" alt=""> GalleonCore</a>
-      <select class="lang-toggle" data-legal-lang-select aria-label="Language / Langue / Sprache / Idioma"><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="es">Español</option></select>
-    </header>
+  {chrome.header(root, 'discover', 'guide', 'legal')}  <div class="legal-wrap guide-wrap">
 '''
 
 
@@ -226,7 +218,7 @@ def render_page(config, parcours, page, sources=SOURCES):
         </div>
       </article>
 ''')
-    out.append('    </main>\n' + FOOTER.format(root=root) + '\n  </div>\n' + lightbox() + '</body>\n</html>\n')
+    out.append('    </main>\n  </div>\n' + chrome.dock(root, 'guide') + lightbox() + '</body>\n</html>\n')
     return ''.join(out)
 
 
@@ -249,7 +241,7 @@ def render_hub(config, sources=SOURCES):
       </article>
 ''')
     legacy = {f'{page}-{lang}': page_url(parcours, page) for parcours, page in page_order(config) for lang in LANGUAGES}
-    out.append('    </main>\n' + FOOTER.format(root=root) + '\n  </div>\n')
+    out.append('    </main>\n  </div>\n' + chrome.dock(root, 'guide'))
     out.append(f'  <script type="application/json" id="guide-legacy-anchors">{json.dumps(legacy, sort_keys=True)}</script>\n</body>\n</html>\n')
     return ''.join(out)
 
