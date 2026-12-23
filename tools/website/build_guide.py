@@ -205,9 +205,8 @@ def render_page(config, parcours, page, sources=SOURCES):
             after = order[index + 1]
             pager.append(f'<a class="guide-next" rel="next" href="{root}{page_url(*after)}"><span>{esc(s("next", lang))}</span> {esc(config["pages"][after[1]]["title"][lang])}</a>')
         out.append(f'''      <article lang="{lang}">
-        {search_box(lang, root)}
         <div class="guide-layout">
-          <aside>{sidebar(config, page, root, lang)}</aside>
+          <aside>{search_box(lang, root)}{sidebar(config, page, root, lang)}</aside>
           <div class="guide-content">
             {crumbs}
             <h1>{esc(titles[lang])}</h1>
