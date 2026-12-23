@@ -1,0 +1,144 @@
+<!doctype html>
+<!-- SPDX-FileCopyrightText: 2026 Paul Woisard -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-localized="text" data-en="Status and technical details · GalleonCore" data-fr="Statut et détails techniques · GalleonCore" data-de="Status und Technik · GalleonCore" data-es="Estado y detalles técnicos · GalleonCore">Status and technical details · GalleonCore</title>
+<meta name="description" content="Where each part of GalleonCore stands, how it fits together, how to build it and how it is checked." data-localized="content" data-en="Where each part of GalleonCore stands, how it fits together, how to build it and how it is checked." data-fr="Où en est chaque partie de GalleonCore, comment tout s’articule, comment le compiler et comment il est vérifié." data-de="Wo die einzelnen Teile von GalleonCore stehen, wie alles zusammenhängt, wie man es baut und wie es geprüft wird." data-es="En qué punto está cada parte de GalleonCore, cómo encaja todo, cómo compilarlo y cómo se comprueba.">
+<link rel="canonical" href="https://galleoncore.xyz/status">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GalleonCore">
+<meta property="og:title" content="Status and technical details · GalleonCore">
+<meta property="og:description" content="Where each part of GalleonCore stands, how it fits together, how to build it and how it is checked.">
+<meta property="og:url" content="https://galleoncore.xyz/status">
+<meta property="og:image" content="https://galleoncore.xyz/screenshots/control.png">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="favicon-16x16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#2A2F36">
+<link rel="stylesheet" href="legal.css">
+<link rel="stylesheet" data-external-href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Chakra+Petch:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="home.css">
+<script src="privacy-consent.js" defer></script>
+<link rel="stylesheet" href="chrome.css">
+<script src="chrome.js" defer></script>
+</head>
+<body>
+<!-- chrome:header -->
+<header class="site-bar"><div class="site-bar-in">
+  <a class="sc-brand" href="index.html"><img src="logo.svg" alt="" width="32" height="32">GalleonCore</a>
+  <button type="button" class="sc-burger" aria-expanded="false" aria-controls="sc-nav"><span lang="en">Menu</span><span lang="fr">Menu</span><span lang="de">Menü</span><span lang="es">Menú</span></button>
+  <nav class="sc-nav" id="sc-nav" aria-label="Main navigation" data-localized="aria-label" data-en="Main navigation" data-fr="Navigation principale" data-de="Hauptnavigation" data-es="Navegación principal"><a class="sc-link" href="index.html"><span lang="en">Home</span><span lang="fr">Accueil</span><span lang="de">Startseite</span><span lang="es">Inicio</span></a><a class="sc-link" href="install.html"><span lang="en">Install</span><span lang="fr">Installer</span><span lang="de">Installieren</span><span lang="es">Instalar</span></a><a class="sc-link" href="news.html"><span lang="en">What’s new</span><span lang="fr">Nouveautés</span><span lang="de">Neuigkeiten</span><span lang="es">Novedades</span></a><div class="sc-drop"><button type="button" class="sc-link sc-drop-button" aria-expanded="false" aria-haspopup="true" aria-label="Discover: more pages" data-localized="aria-label" data-en="Discover: more pages" data-fr="Découvrir : autres pages" data-de="Entdecken: weitere Seiten" data-es="Descubrir: más páginas"><span lang="en">Discover</span><span lang="fr">Découvrir</span><span lang="de">Entdecken</span><span lang="es">Descubrir</span><svg aria-hidden="true" viewBox="0 0 10 6" width="10" height="6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m1 1 4 4 4-4"/></svg></button><div class="sc-menu"><a href="presentation.html"><span lang="en">Presentation</span><span lang="fr">Présentation</span><span lang="de">Präsentation</span><span lang="es">Presentación</span></a><a href="keys-fx.html"><span lang="en">Keyboard effects</span><span lang="fr">Effets de clavier</span><span lang="de">Tastatureffekte</span><span lang="es">Efectos de teclado</span></a><a href="themes.html"><span lang="en">Themes</span><span lang="fr">Thèmes</span><span lang="de">Themen</span><span lang="es">Temas</span></a><a href="openrgb.html"><span lang="en">OpenRGB</span><span lang="fr">OpenRGB</span><span lang="de">OpenRGB</span><span lang="es">OpenRGB</span></a><a href="key-signals.html"><span lang="en">The pipe</span><span lang="fr">Le tuyau</span><span lang="de">Die Leitung</span><span lang="es">La tubería</span></a><a href="guide.html"><span lang="en">Guide</span><span lang="fr">Guide</span><span lang="de">Anleitung</span><span lang="es">Guía</span></a></div></div><a class="sc-link" href="status.html" aria-current="page"><span lang="en">Status &amp; tech</span><span lang="fr">Statut &amp; technique</span><span lang="de">Status &amp; Technik</span><span lang="es">Estado y técnica</span></a><a class="sc-link" href="about.html"><span lang="en">About</span><span lang="fr">À propos</span><span lang="de">Über uns</span><span lang="es">Acerca de</span></a></nav>
+  <div class="sc-tools"><a class="sc-github" href="https://github.com/Paullux/GalleonCore/" aria-label="GitHub (opens the source code)" data-localized="aria-label" data-en="GitHub (opens the source code)" data-fr="GitHub (ouvre le code source)" data-de="GitHub (öffnet den Quellcode)" data-es="GitHub (abre el código fuente)">GitHub<svg class="sc-ext" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h5v5M14 2 7.5 8.5M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5"/></svg></a>
+  <select class="lang-toggle" data-legal-lang-select aria-label="Language / Langue / Sprache / Idioma"><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="es">Español</option></select></div>
+</div></header>
+<!-- /chrome:header -->
+
+<main>
+  <div class="wrap page-head">
+    <h1><span lang="en">Status and technical details</span><span lang="fr">Statut et détails techniques</span><span lang="de">Status und Technik</span><span lang="es">Estado y detalles técnicos</span></h1>
+    <p class="lead"><span lang="en">Where each part stands, how it fits together, how to build it and how it is checked.</span><span lang="fr">Où en est chaque partie, comment tout s’articule, comment compiler et comment c’est vérifié.</span><span lang="de">Wo die Teile stehen, wie alles zusammenhängt, wie man es baut und wie es geprüft wird.</span><span lang="es">En qué punto está cada parte, cómo encaja todo, cómo compilarlo y cómo se comprueba.</span></p>
+  </div>
+
+  <section class="wrap" id="status">
+    <h2><span lang="en">Status</span><span lang="fr">Avancement</span><span lang="de">Status</span><span lang="es">Estado</span></h2>
+    <ul class="status">
+      <li><span><span lang="en">Stream Deck: LCD keys, screen and dials</span><span lang="fr">Stream Deck : touches LCD, écran et molettes</span><span lang="de">Stream Deck: LCD-Tasten, Bildschirm und Drehregler</span><span lang="es">Stream Deck: teclas LCD, pantalla y diales</span></span><span class="state state-active"><span lang="en">Confirmed on Linux and in initial Windows tests</span><span lang="fr">Confirmé sous Linux et lors des premiers essais Windows</span><span lang="de">Unter Linux und in ersten Windows-Tests bestätigt</span><span lang="es">Confirmado en Linux y en las primeras pruebas en Windows</span></span></li>
+      <li><span><span lang="en">Rendering QML widgets to the keyboard screen</span><span lang="fr">Rendu des widgets QML sur l'écran du clavier</span><span lang="de">QML-Widgets auf dem Tastaturbildschirm darstellen</span><span lang="es">Renderizado de widgets QML en la pantalla del teclado</span></span><span class="state state-active"><span lang="en">Implemented</span><span lang="fr">Implémenté</span><span lang="de">Implementiert</span><span lang="es">Implementado</span></span></li>
+      <li><span><span lang="en">galleond: Linux D-Bus and Windows local control</span><span lang="fr">galleond : D-Bus Linux et contrôle local Windows</span><span lang="de">galleond: Linux-D-Bus und lokale Windows-Steuerung</span><span lang="es">galleond: D-Bus en Linux y control local en Windows</span></span><span class="state state-active"><span lang="en">Implemented</span><span lang="fr">Implémenté</span><span lang="de">Implementiert</span><span lang="es">Implementado</span></span></li>
+      <li><span><span lang="en">Bosun settings and five initial pages</span><span lang="fr">Réglages Bosun et cinq pages initiales</span><span lang="de">Bosun-Einstellungen und fünf Startseiten</span><span lang="es">Ajustes de Bosun y cinco páginas iniciales</span></span><span class="state state-active"><span lang="en">Available on Linux and Windows</span><span lang="fr">Disponibles sous Linux et Windows</span><span lang="de">Unter Linux und Windows verfügbar</span><span lang="es">Disponible en Linux y Windows</span></span></li>
+      <li><span><span lang="en">KDE Plasma widgets</span><span lang="fr">Widgets KDE Plasma</span><span lang="de">KDE-Plasma-Widgets</span><span lang="es">Widgets de KDE Plasma</span></span><span class="state state-skeleton"><span lang="en">Skeleton</span><span lang="fr">Squelette</span><span lang="de">Grundgerüst</span><span lang="es">Esqueleto</span></span></li>
+      <li><span><span lang="en">Dial-ring lighting by galleond</span><span lang="fr">Éclairage des anneaux par galleond</span><span lang="de">Beleuchtung der Drehregler-Ringe durch galleond</span><span lang="es">Iluminación de los anillos de los diales con galleond</span></span><span class="state state-active"><span lang="en">Hardware confirmed</span><span lang="fr">Confirmé sur le module</span><span lang="de">Auf der Hardware bestätigt</span><span lang="es">Confirmado en el hardware</span></span></li>
+      <li><span><span lang="en">Per-key RGB on the main keyboard</span><span lang="fr">RVB par touche du clavier principal</span><span lang="de">RGB pro Taste auf der Haupttastatur</span><span lang="es">RGB por tecla en el teclado principal</span></span><span class="state state-active"><span lang="en">Available in 1.0.0, off by default</span><span lang="fr">Disponible en 1.0.0, désactivé par défaut</span><span lang="de">In 1.0.0 verfügbar, standardmäßig aus</span><span lang="es">Disponible en 1.0.0, desactivado por defecto</span></span></li>
+      <li><span><span lang="en">Windows Setup and distribution packages</span><span lang="fr">Setup Windows et paquets de distribution</span><span lang="de">Windows-Setup und Distributionspakete</span><span lang="es">Instalador de Windows y paquetes de distribución</span></span><span class="state state-active"><span lang="en">v1.0.1 released</span><span lang="fr">v1.0.1 publiée</span><span lang="de">v1.0.1 veröffentlicht</span><span lang="es">v1.0.1 publicada</span></span></li>
+      <li><span><span lang="en">Extended Windows hardware checks</span><span lang="fr">Essais matériels prolongés sous Windows</span><span lang="de">Erweiterte Windows-Hardwaretests</span><span lang="es">Pruebas de hardware ampliadas en Windows</span></span><span class="state state-research"><span lang="en">Still to confirm</span><span lang="fr">Encore à confirmer</span><span lang="de">Noch zu bestätigen</span><span lang="es">Pendiente de confirmar</span></span></li>
+    </ul>
+    <p class="status-legend">
+      <span lang="en">galleond drives the dial rings; the OpenRGB plugin is kept for documentation only. A contributor documented non-persistent per-key RGB on one Windows 11 keyboard (keyboard firmware 2.3.88); since 1.0.0 GalleonCore lights the keys with its own code, off by default, and never writes to the keyboard's own memory. Invalid writes can freeze typing, so a small watchdog gives the keys back if galleond stops. Windows Stream Deck input worked after the owner's firmware update; longer-term stability still needs confirmation.</span>
+      <span lang="fr">galleond pilote les anneaux des molettes ; le plugin OpenRGB n'est conservé qu'à titre documentaire. Un contributeur a documenté un flux RVB non persistant par touche sur un clavier Windows 11 (firmware clavier 2.3.88) ; depuis la 1.0.0, GalleonCore allume les touches avec son propre code, désactivé par défaut, et n'écrit jamais dans la mémoire propre du clavier. Des écritures incorrectes peuvent bloquer la frappe : un petit programme de surveillance rend les touches si galleond s'arrête. Les commandes Stream Deck sous Windows ont fonctionné après la mise à jour du firmware ; la stabilité prolongée reste à confirmer.</span><span lang="de">galleond steuert die Drehregler-Ringe; das OpenRGB-Plugin wird nur zu Dokumentationszwecken behalten. Ein Mitwirkender hat nicht persistentes RGB pro Taste auf einer Windows-11-Tastatur dokumentiert (Tastatur-Firmware 2.3.88); seit 1.0.0 beleuchtet GalleonCore die Tasten mit eigenem Code, standardmäßig aus, und schreibt nie in den eigenen Speicher der Tastatur. Ungültige Schreibzugriffe können das Tippen blockieren, deshalb gibt ein kleines Überwachungsprogramm die Tasten zurück, wenn galleond stoppt. Die Stream-Deck-Eingabe unter Windows funktionierte nach dem Firmware-Update des Eigentümers; die Langzeitstabilität muss noch bestätigt werden.</span><span lang="es">galleond controla los anillos de los diales; el complemento de OpenRGB se conserva solo como documentación. Un colaborador documentó un RGB por tecla no persistente en un teclado con Windows 11 (firmware del teclado 2.3.88); desde la 1.0.0, GalleonCore ilumina las teclas con código propio, desactivado por defecto, y nunca escribe en la memoria propia del teclado. Las escrituras no válidas pueden dejar el teclado sin responder, por eso un pequeño programa de vigilancia devuelve las teclas si galleond se detiene. La entrada del Stream Deck en Windows funcionó tras la actualización de firmware del propietario; falta confirmar la estabilidad a largo plazo.</span>
+    </p>
+  </section>
+  <section class="wrap" id="architecture">
+    <h2><span lang="en">How it fits together</span><span lang="fr">Comment tout s'articule</span><span lang="de">Wie alles zusammenspielt</span><span lang="es">Cómo encaja todo</span></h2>
+    <dl class="map">
+      <div>
+        <dt>libgalleon</dt>
+        <dd>
+          <span lang="en">The C++20 / Qt 6 library that talks to the keyboard.</span>
+          <span lang="fr">La bibliothèque C++20 / Qt 6 qui dialogue avec le clavier.</span><span lang="de">Die C++20/Qt-6-Bibliothek, die mit der Tastatur spricht.</span><span lang="es">La biblioteca C++20 / Qt 6 que habla con el teclado.</span>
+          <span class="sub">
+            <span lang="en">Split in three layers: the protocol (pure functions, no I/O), the transport (HID access), and the deck logic. The protocol can be tested and fuzzed without the keyboard. LGPL-3.0, so other projects can reuse it.</span>
+            <span lang="fr">Découpée en trois couches : le protocole (fonctions pures, sans entrées/sorties), le transport (accès HID) et la logique du deck. Le protocole se teste et se fuzze sans le clavier. Sous LGPL-3.0, pour que d'autres projets puissent la réutiliser.</span><span lang="de">In drei Schichten aufgeteilt: das Protokoll (reine Funktionen, keine E/A), der Transport (HID-Zugriff) und die Deck-Logik. Das Protokoll lässt sich ohne Tastatur testen und fuzzen. LGPL-3.0, damit andere Projekte es wiederverwenden können.</span><span lang="es">Dividida en tres capas: el protocolo (funciones puras, sin E/S), el transporte (acceso HID) y la lógica del deck. El protocolo se puede probar y someter a fuzzing sin el teclado. LGPL-3.0, para que otros proyectos puedan reutilizarla.</span>
+          </span>
+        </dd>
+      </div>
+      <div>
+        <dt>galleond</dt>
+        <dd>
+          <span lang="en">The daemon holds exclusive access to the device, renders widgets for its screen and offers a D-Bus interface to the desktop on Linux and a per-user local channel on Windows.</span>
+          <span lang="fr">Le démon assure l’accès exclusif au périphérique, rend les widgets pour son écran et offre une interface D-Bus au bureau sous Linux et un canal local par utilisateur sous Windows.</span><span lang="de">Der Daemon hält den exklusiven Zugriff auf das Gerät, rendert Widgets für dessen Bildschirm und stellt unter Linux eine D-Bus-Schnittstelle für den Desktop und unter Windows einen lokalen Kanal pro Benutzer bereit.</span><span lang="es">El daemon mantiene el acceso exclusivo al dispositivo, renderiza los widgets de su pantalla y ofrece una interfaz D-Bus al escritorio en Linux.</span>
+        </dd>
+      </div>
+      <div>
+        <dt><span lang="en">Widgets</span><span lang="fr">Widgets</span><span lang="de">Widgets</span><span lang="es">Widgets</span></dt>
+        <dd>
+          <span lang="en">Plain QML, with no Plasma dependency, so the same file runs inside galleond and inside a Plasma widget.</span>
+          <span lang="fr">Du QML pur, sans dépendance à Plasma : le même fichier tourne dans galleond et dans un widget Plasma.</span><span lang="de">Reines QML ohne Plasma-Abhängigkeit, sodass dieselbe Datei in galleond und in einem Plasma-Widget läuft.</span><span lang="es">QML puro, sin dependencia de Plasma, de modo que el mismo archivo funciona dentro de galleond y dentro de un widget de Plasma.</span>
+        </dd>
+      </div>
+      <div>
+        <dt><span lang="en">RGB controller</span><span lang="fr">Contrôleur RVB</span><span lang="de">RGB-Controller</span><span lang="es">Controlador RGB</span></dt>
+        <dd>
+          <span lang="en">Written in galleond and libgalleon, in this repository, with GalleonCore's own code. Not an OpenRGB fork.</span>
+          <span lang="fr">Écrit dans galleond et libgalleon, dans ce dépôt, avec le code propre de GalleonCore. Pas un fork d'OpenRGB.</span><span lang="de">In galleond und libgalleon geschrieben, in diesem Repository, mit dem eigenen Code von GalleonCore. Kein OpenRGB-Fork.</span><span lang="es">Escrito en galleond y libgalleon, en este repositorio, con el código propio de GalleonCore. No es un fork de OpenRGB.</span>
+        </dd>
+      </div>
+    </dl>
+  </section>
+  <section class="wrap" id="build">
+    <h2><span lang="en">Build it</span><span lang="fr">Compiler</span><span lang="de">Selbst kompilieren</span><span lang="es">Compílalo</span></h2>
+    <div class="prose">
+      <p><span lang="en">On Debian, Ubuntu or Kubuntu:</span><span lang="fr">Sous Debian, Ubuntu ou Kubuntu :</span><span lang="de">Unter Debian, Ubuntu oder Kubuntu:</span><span lang="es">En Debian, Ubuntu o Kubuntu:</span></p>
+    </div>
+<pre><code>sudo apt install cmake g++ qt6-base-dev qt6-declarative-dev libhidapi-dev pkg-config
+git clone https://github.com/Paullux/GalleonCore
+cd GalleonCore
+cmake -B build
+cmake --build build
+ctest --test-dir build</code></pre>
+    <div class="prose">
+      <p><span lang="en">To use the keyboard without root, install the udev rule:</span><span lang="fr">Pour utiliser le clavier sans root, installe la règle udev :</span><span lang="de">Um die Tastatur ohne Root zu benutzen, installiere die udev-Regel:</span><span lang="es">Para usar el teclado sin root, instala la regla udev:</span></p>
+    </div>
+<pre><code>sudo cp tools/udev/70-galleon.rules /etc/udev/rules.d/
+sudo udevadm control --reload &amp;&amp; sudo udevadm trigger</code></pre>
+  </section>
+  <section class="wrap" id="quality">
+    <h2><span lang="en">Checked on every change</span><span lang="fr">Vérifié à chaque modification</span><span lang="de">Bei jeder Änderung geprüft</span><span lang="es">Comprobado en cada cambio</span></h2>
+    <div class="prose">
+      <p>
+        <span lang="en">A tool that controls hardware reads bytes sent by the device, which is where memory bugs hide. Every pull request has to pass these checks before it can land:</span>
+        <span lang="fr">Un outil de contrôle du matériel lit des octets envoyés par le périphérique, et c'est là que se cachent les bugs mémoire. Chaque pull request doit passer ces vérifications avant d'être fusionnée :</span><span lang="de">Ein Werkzeug zur Gerätesteuerung liest Bytes vom Gerät, und genau dort verstecken sich Speicherfehler. Jeder Pull Request muss diese Prüfungen bestehen, bevor er übernommen wird:</span><span lang="es">Una herramienta de control de hardware lee bytes del dispositivo, y es ahí donde se esconden los errores de memoria. Cada pull request debe pasar estas comprobaciones antes de integrarse:</span>
+      </p>
+    </div>
+    <ul class="checks">
+      <li><span lang="en">a build with GCC and Clang, strict warnings treated as errors;</span><span lang="fr">une compilation avec GCC et Clang, avertissements stricts traités en erreurs ;</span><span lang="de">ein Build mit GCC und Clang, strenge Warnungen werden als Fehler behandelt;</span><span lang="es">una compilación con GCC y Clang, con las advertencias estrictas tratadas como errores;</span></li>
+      <li><span lang="en">the unit tests, also under AddressSanitizer and UndefinedBehaviorSanitizer;</span><span lang="fr">les tests unitaires, aussi sous AddressSanitizer et UndefinedBehaviorSanitizer ;</span><span lang="de">die Unit-Tests, auch unter AddressSanitizer und UndefinedBehaviorSanitizer;</span><span lang="es">las pruebas unitarias, también con AddressSanitizer y UndefinedBehaviorSanitizer;</span></li>
+      <li><span lang="en">a minute of fuzzing on the input report parser;</span><span lang="fr">une minute de fuzzing sur le parseur des rapports d'entrée ;</span><span lang="de">eine Minute Fuzzing des Parsers für Eingabeberichte;</span><span lang="es">un minuto de fuzzing sobre el analizador de informes de entrada;</span></li>
+      <li><span lang="en">clang-tidy, qmllint, and a REUSE licensing check.</span><span lang="fr">clang-tidy, qmllint, et une vérification des licences REUSE.</span><span lang="de">clang-tidy, qmllint und eine REUSE-Lizenzprüfung.</span><span lang="es">clang-tidy, qmllint y una comprobación de licencias con REUSE.</span></li>
+    </ul>
+  </section>
+</main>
+
+<!-- chrome:dock -->
+<footer class="site-dock">
+  <nav class="dock-tabs" aria-label="Site" data-localized="aria-label" data-en="Site" data-fr="Site" data-de="Website" data-es="Sitio"><a href="https://github.com/Paullux/GalleonCore/"><span lang="en">Source code</span><span lang="fr">Code source</span><span lang="de">Quellcode</span><span lang="es">Código fuente</span></a><a href="keys-fx.html"><span lang="en">Keyboard effects</span><span lang="fr">Effets de clavier</span><span lang="de">Tastatureffekte</span><span lang="es">Efectos de teclado</span></a><a href="themes.html"><span lang="en">Themes</span><span lang="fr">Thèmes</span><span lang="de">Themen</span><span lang="es">Temas</span></a><a href="openrgb.html"><span lang="en">OpenRGB</span><span lang="fr">OpenRGB</span><span lang="de">OpenRGB</span><span lang="es">OpenRGB</span></a><a href="key-signals.html"><span lang="en">The pipe</span><span lang="fr">Le tuyau</span><span lang="de">Die Leitung</span><span lang="es">La tubería</span></a><a href="guide.html"><span lang="en">Guide</span><span lang="fr">Guide</span><span lang="de">Anleitung</span><span lang="es">Guía</span></a><a href="about.html#how-made"><span lang="en">How it’s made</span><span lang="fr">Comment c’est fait</span><span lang="de">So entsteht es</span><span lang="es">Cómo está hecho</span></a><a href="privacy.html"><span lang="en">Privacy</span><span lang="fr">Confidentialité</span><span lang="de">Datenschutz</span><span lang="es">Privacidad</span></a><a href="terms.html"><span lang="en">Terms of use</span><span lang="fr">CGU</span><span lang="de">Nutzungsbedingungen</span><span lang="es">Condiciones de uso</span></a><button type="button" data-open-privacy-choices><span lang="en">Privacy choices</span><span lang="fr">Choix de confidentialité</span><span lang="de">Datenschutzeinstellungen</span><span lang="es">Opciones de privacidad</span></button></nav>
+  <p class="dock-note"><span lang="en">GalleonCore is not affiliated with Corsair or Elgato. Corsair, Galleon and Stream Deck are trademarks of their respective owners.</span><span lang="fr">GalleonCore n&#x27;est affilié ni à Corsair ni à Elgato. Corsair, Galleon et Stream Deck sont des marques de leurs propriétaires respectifs.</span><span lang="de">GalleonCore steht in keiner Verbindung zu Corsair oder Elgato. Corsair, Galleon und Stream Deck sind Marken ihrer jeweiligen Inhaber.</span><span lang="es">GalleonCore no está afiliado a Corsair ni a Elgato. Corsair, Galleon y Stream Deck son marcas de sus respectivos propietarios.</span> <span lang="en">Made by Paul Woisard and contributors.</span><span lang="fr">Réalisé par Paul Woisard et les contributeurs.</span><span lang="de">Entwickelt von Paul Woisard und Mitwirkenden.</span><span lang="es">Creado por Paul Woisard y colaboradores.</span></p>
+</footer>
+<!-- /chrome:dock -->
+</body>
+</html>

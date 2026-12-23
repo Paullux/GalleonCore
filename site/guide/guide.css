@@ -73,3 +73,41 @@
 
 /* Links keep the colour of the text (readable in both themes) and stay underlined. */
 .guide-content a, .guide-card a, .guide-results a { color: inherit; text-decoration: underline; text-underline-offset: .18em; }
+
+/* ---- Look of the redesigned site: panels, amber accents (the palette is chrome.css). ---- */
+.guide-wrap { max-width: 1240px; padding-top: 24px; }
+.guide-layout { grid-template-columns: 290px minmax(0, 1fr); gap: 40px; }
+.guide-layout > aside { top: calc(var(--bar-h) + 16px); padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+.guide-layout > aside .guide-search { margin: 0 0 12px; }
+.guide-layout > aside .guide-search label { font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.guide-layout > aside .guide-search input { max-width: none; border: 1px solid var(--line); background: var(--page); }
+.guide-layout > aside .guide-search input:focus { border-color: var(--amber); outline: none; }
+.guide-layout > aside .guide-results { max-width: none; }
+.guide-nav summary { color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; }
+.guide-nav > nav > ol > li { margin-block: 12px; }
+.guide-nav-title { display: block; color: var(--amber); font-size: .9rem; }
+.guide-nav ul { border-left-color: var(--line); }
+.guide-nav a { color: var(--ink); text-decoration: none; font-size: .95rem; border-left: 3px solid transparent; border-radius: 0 6px 6px 0; }
+.guide-nav a:hover { background: var(--code-bg); }
+.guide-nav a[aria-current="page"] { background: var(--code-bg); border-left-color: var(--amber); color: var(--amber-hover); }
+.guide-content h1 { margin: 8px 0 20px; font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1.1; }
+.guide-content h2 { margin-top: 2.2rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+.guide-breadcrumb ol { margin-top: 0; color: var(--muted); }
+.guide-breadcrumb [aria-current="page"] { color: var(--ink); }
+.guide-toc { border-color: var(--line); border-radius: 12px; background: var(--panel); }
+.guide-toc-title { color: var(--amber); font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; }
+.guide-content a, .guide-card a, .guide-results a { color: var(--amber-hover); text-decoration-color: rgba(255,209,102,.45); }
+.guide-content a:hover, .guide-card a:hover, .guide-results a:hover { text-decoration-color: currentColor; }
+.guide-content img.guide-shot, .guide-content .guide-zoom { border-radius: 10px; box-shadow: 0 8px 28px rgba(0,0,0,.45); }
+.guide-pager a { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--ink); text-decoration: none; }
+.guide-pager a span { color: var(--muted); }
+.guide-pager a:hover, .guide-pager a:focus-visible { border-color: var(--amber); background: var(--panel); color: var(--amber-hover); }
+.callout { background: var(--panel); border-radius: 10px; }
+.guide-card { border-radius: 14px; background: var(--panel); }
+.guide-card:hover, .guide-card:focus-within { border-color: var(--amber); }
+.guide-letter { border-color: var(--amber); color: var(--amber); }
+@media (max-width: 800px) {
+  .guide-layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .guide-layout > aside { position: static; max-height: none; padding: 10px; }
+  .guide-nav { border: 0; padding: 0; }
+}

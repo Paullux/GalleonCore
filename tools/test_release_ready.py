@@ -20,7 +20,7 @@ class ReleaseWebsiteTests(unittest.TestCase):
     def test_debian_website_links_match_github_asset_normalization(self):
         root = Path(__file__).resolve().parents[1]
         version = re.search(r'project\(GalleonCore VERSION ([0-9.]+)', (root / 'CMakeLists.txt').read_text()).group(1)
-        html = (root / 'site/index.html').read_text()
+        html = (root / 'site/install.html').read_text()
         for series in ('noble', 'resolute'):
             # GitHub's published v0.2.2 assets use a dot where dpkg's local
             # filenames have a tilde. Download links must use the published name.

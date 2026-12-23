@@ -64,7 +64,7 @@ Un mode Jeu automatique affiche une image locale du jeu, les FPS et les tempéra
 
 ### Captures de Galleon Bosun
 
-Les captures actualisées pour la 0.2.0 montrent les cinq pages de touches et les onglets Fonds d’écran, Widgets, Gaming et Écrans de veille. Les applications et leurs icônes varient selon l’ordinateur ; les mesures dépendent du poste de capture. [Voir la galerie sur le site](https://galleoncore.xyz/#previews).
+Les captures actualisées pour la 0.2.0 montrent les cinq pages de touches et les onglets Fonds d’écran, Widgets, Gaming et Écrans de veille. Les applications et leurs icônes varient selon l’ordinateur ; les mesures dépendent du poste de capture. [Voir la galerie sur le site](https://galleoncore.xyz/presentation).
 
 | Contrôle | Multimédia |
 |---|---|
@@ -88,7 +88,7 @@ Les captures actualisées pour la 0.2.0 montrent les cinq pages de touches et le
 
 Les capteurs dépendent du matériel et des pilotes : NVML pour NVIDIA, AMD-SMI/hwmon sous Linux ; ADLX n’est pas encore intégré sous Windows. Les téléchargements sont un compteur de fichiers partiels, pas un pourcentage du navigateur. Voir les [limites par plateforme](docs/HOME_WIDGETS.md).
 
-[Voir la vidéo de présentation](https://galleoncore.xyz/#previews) (7 min 36, sous-titrée) sur le site du projet : la narration suit la langue du site (français, anglais, espagnol ou allemand). Les voix sont synthétiques (Piper) ; les crédits et la provenance sont dans [ASSETS.md](ASSETS.md#presentation-video) (en anglais).
+[Voir la vidéo de présentation](https://galleoncore.xyz/presentation) (7 min 36, sous-titrée) sur le site du projet : la narration suit la langue du site (français, anglais, espagnol ou allemand). Les voix sont synthétiques (Piper) ; les crédits et la provenance sont dans [ASSETS.md](ASSETS.md#presentation-video) (en anglais).
 
 ### Vérification des mises à jour (0.2.1) et notifications système (0.2.3)
 
@@ -405,13 +405,13 @@ Les textes complets sont dans [`LICENSES/`](LICENSES/). Les fichiers portent des
 
 ## Paquets et communauté
 
-Choisis ton système dans la [section téléchargements du site](https://galleoncore.xyz/#downloads)
+Choisis ton système dans la [section téléchargements du site](https://galleoncore.xyz/install)
 pour obtenir directement les paquets Windows, Ubuntu, Fedora, Arch et AppImage.
 La [release v0.1.0](https://github.com/Paullux/GalleonCore/releases/tag/v0.1.0)
 explique comment ajouter les dépôts PPA, COPR ou AUR et à quoi sert chaque fichier.
 Les détails de construction figurent dans le [guide de distribution](tools/packaging/README.md).
 Le badge GitHub concerne uniquement les fichiers des releases, pas les installations PPA/COPR/AUR.
-Le [site](https://galleoncore.xyz/#downloads) affiche les téléchargements
+Le [site](https://galleoncore.xyz/install) affiche les téléchargements
 directs cumulés par système. Si le contenu externe facultatif est autorisé, il lit
 les chiffres actuels sur GitHub à l’ouverture de la page ; sinon il utilise le
 dernier relevé quotidien. Ces relevés donnent aussi des variations approximatives

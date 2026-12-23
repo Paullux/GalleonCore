@@ -66,7 +66,7 @@ Les passages historiques ci-dessous décrivent les hypothèses et choix **à leu
 - **opendeck-galleon** (Rust, plugin OpenDeck) : https://github.com/shanelord01/opendeck-galleon
 - Issues ouvertes : OpenDeck #255 et #272, StreamController #562.
 
-### RVB : flux expérimental documenté, pilote GalleonCore non disponible ⚠️
+### RVB : flux expérimental documenté, pilote GalleonCore non disponible ⚠️ (état d'octobre 2026 ; depuis, le RVB est écrit dans ce dépôt, voir la section 3 et le `ROADMAP.md` racine)
 - Protocole Corsair **« V2 » / Bragi**, sur l'interface USB 1 du clavier principal.
 - Les requêtes en lecture sont sans danger.
 - Une **écriture de couleur avec un mauvais format de buffer a gelé la frappe** jusqu'au débranchement (constat de galleon-deck). La séquence fonctionnelle validée ultérieurement sur Windows est documentée dans la section du 27 octobre ; ne pas généraliser ce résultat à Linux ni à d'autres firmwares.
@@ -194,6 +194,8 @@ Contrôleur RVB                  → merge request au cœur d'OpenRGB
 5. Portage Windows.
 
 Les fonctions Stream Deck sortent du périmètre d'OpenRGB (éclairage uniquement) : elles vont dans un plugin séparé, pas dans le cœur.
+
+*Note du 23 décembre 2026 : cet ordre est historique. Depuis la décision du 12 novembre 2026, il n'y a plus de merge request à OpenRGB ; le RVB est écrit dans `galleond` et `lib/keyboard/`, et `openrgb-plugin/` reste une intégration séparée.*
 
 ## 6. Portage Windows
 

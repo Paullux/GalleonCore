@@ -43,7 +43,7 @@ jobs:
         run: |
           version=$(sed -n 's/project(GalleonCore VERSION \([^ ]*\).*/\1/p' CMakeLists.txt)
           if gh release view "v$version" --json assets,isDraft,isPrerelease > "$RUNNER_TEMP/site-release.json"; then
-            ready=$(python3 tools/website/release_ready.py "$version" "$RUNNER_TEMP/site-release.json" site/index.html)
+            ready=$(python3 tools/website/release_ready.py "$version" "$RUNNER_TEMP/site-release.json" site/install.html)
           else
             ready=false
           fi
