@@ -253,5 +253,4 @@ void UpdateChecker::openReleaseNotes()
 {
     if (m_release) Q_EMIT openUrlRequested(m_release->notes);
 }
-void UpdateChecker::openWebsite() { Q_EMIT openUrlRequested(QUrl(QStringLiteral("https://galleoncore.xyz/"))); }
 } // namespace bosun

@@ -20,6 +20,9 @@ constexpr std::array<GuideLinks::Topic, 12> kTopics{{
     {"updates", "start/updates", ""},
     {"problem", "troubleshooting/report-problem", ""},
 }};
+// The site's pages Bosun links to, by the name the window uses; "home" is the front page. Each is a file of site/
+// (home: index.html), checked by tests/test_guidelinks.cpp.
+constexpr std::array<const char *, 3> kSitePages{"home", "themes", "keys-fx"};
 bool known(const QString &language)
 {
     return language == QLatin1String("en") || language == QLatin1String("fr") || language == QLatin1String("de") || language == QLatin1String("es");
@@ -49,6 +52,28 @@ QUrl GuideLinks::url(const QString &topic, const QString &language)
     QUrl home(base);
     home.setQuery(QStringLiteral("lang=") + lang);
     return home;
+}
+
+std::span<const char *const> GuideLinks::sitePages()
+{
+    return kSitePages;
+}
+
+QUrl GuideLinks::siteUrl(const QString &page, const QString &language)
+{
+    const QString lang = known(language) ? language : QStringLiteral("en");
+    QString path = QStringLiteral("https://galleoncore.xyz/");
+    for (const char *name : kSitePages) {
+        if (page == QLatin1String(name) && page != QLatin1String("home")) path += page; // the site's addresses have no .html
+    }
+    QUrl result(path);
+    result.setQuery(QStringLiteral("lang=") + lang);
+    return result;
+}
+
+void GuideLinks::openSite(const QString &page, const QString &language)
+{
+    Q_EMIT openUrlRequested(siteUrl(page, language));
 }
 
 void GuideLinks::open(const QString &topic, const QString &language)

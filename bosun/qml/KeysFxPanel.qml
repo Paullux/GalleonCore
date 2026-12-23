@@ -19,6 +19,8 @@ Flow {
     property var module: null // what the module shows ({name, color, tileSource}), the same as every other drawing of the keyboard
     // The native file chooser (FilePicker); null in a test without it: importing and exporting are then not offered.
     property var filePicker: null
+    property var guide: null // GuideLinks: opens the site in the browser, in Bosun's language
+    property string language: "en"
     // The file whose "Uninstall" was clicked once: the second click removes it.
     property string confirming: ""
     // The number of columns of the page (1, 2 or 3) and the width of one of them.
@@ -187,7 +189,8 @@ Flow {
             Pill {
                 objectName: "keysFxFindOnWebsite"
                 text: qsTr("Find effects on the website")
-                onClicked: Qt.openUrlExternally("https://galleoncore.xyz/keys-fx.html")
+                enabledLook: panel.guide !== null
+                onClicked: if (panel.guide !== null) panel.guide.openSite("keys-fx", panel.language)
             }
         }
         Text {

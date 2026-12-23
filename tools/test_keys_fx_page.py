@@ -37,7 +37,9 @@ class KeysFxPage(unittest.TestCase):
 
     def test_bosun_links_to_the_page_it_publishes(self):
         panel = (ROOT / "bosun/qml/KeysFxPanel.qml").read_text(encoding="utf-8")
-        self.assertIn("https://galleoncore.xyz/keys-fx.html", panel)
+        # The panel asks GuideLinks (bosun/GuideLinks.cpp) for the page "keys-fx"; the page is site/keys-fx.html.
+        self.assertIn('openSite("keys-fx"', panel)
+        self.assertIn('"keys-fx"', (ROOT / "bosun/GuideLinks.cpp").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

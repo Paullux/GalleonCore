@@ -26,9 +26,15 @@ public:
     explicit GuideLinks(QObject *parent = nullptr) : QObject(parent) {}
     [[nodiscard]] static QUrl url(const QString &topic, const QString &language);
     [[nodiscard]] static std::span<const Topic> topics();
+    // A page of the project's site outside the guide (the home page, the themes, the keyboard effects), in the
+    // language of Bosun: the site's language is that of the link for the guide, that of the visitor elsewhere.
+    // `page` is one of sitePages(); anything else gives the home page.
+    [[nodiscard]] static QUrl siteUrl(const QString &page, const QString &language);
+    [[nodiscard]] static std::span<const char *const> sitePages();
     // The same URL, opened by the application (main connects openUrlRequested to QDesktopServices;
     // tests never open a browser).
     Q_INVOKABLE void open(const QString &topic, const QString &language);
+    Q_INVOKABLE void openSite(const QString &page, const QString &language);
 Q_SIGNALS:
     void openUrlRequested(const QUrl &url);
 };

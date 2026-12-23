@@ -53,7 +53,6 @@ public:
     Q_INVOKABLE void setAutomatic(bool enabled);
     Q_INVOKABLE void openDownload();
     Q_INVOKABLE void openReleaseNotes();
-    Q_INVOKABLE void openWebsite();
 Q_SIGNALS:
     void changed();
     // Emitted once per newly discovered version in this session, after changed().

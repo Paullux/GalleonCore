@@ -6,6 +6,8 @@ import QtQuick
 Rectangle {
     id: panel
     property var updates: null
+    property var guide: null // GuideLinks: opens the site in the browser, in Bosun's language
+    property string language: "en"
     signal closed()
     color: "#aa000000"
     z: 100
@@ -75,7 +77,7 @@ Rectangle {
                     enabledLook: panel.updates !== null && panel.updates.latestVersion !== ""
                     onClicked: panel.updates.openReleaseNotes()
                 }
-                Pill { text: qsTr("Website"); onClicked: panel.updates.openWebsite() }
+                Pill { text: qsTr("Website"); enabledLook: panel.guide !== null; onClicked: if (panel.guide !== null) panel.guide.openSite("home", panel.language) }
                 Pill { text: qsTr("Close"); onClicked: panel.closed() }
             }
         }

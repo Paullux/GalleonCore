@@ -34,6 +34,33 @@ private Q_SLOTS:
         QCOMPARE(spy.count(), 1);
         QCOMPARE(spy.first().first().toUrl().host(), QStringLiteral("galleoncore.xyz"));
     }
+    void aPageOfTheSiteOpensInTheLanguageOfBosunWithoutTheHtmlSuffix()
+    {
+        QCOMPARE(bosun::GuideLinks::siteUrl("themes", "fr").toString(), QStringLiteral("https://galleoncore.xyz/themes?lang=fr"));
+        QCOMPARE(bosun::GuideLinks::siteUrl("keys-fx", "de").toString(), QStringLiteral("https://galleoncore.xyz/keys-fx?lang=de"));
+        QCOMPARE(bosun::GuideLinks::siteUrl("home", "es").toString(), QStringLiteral("https://galleoncore.xyz/?lang=es"));
+    }
+    void anUnknownSitePageLeadsToTheHomePageAndAnUnknownLanguageToEnglish()
+    {
+        QCOMPARE(bosun::GuideLinks::siteUrl("../../evil", "fr").toString(), QStringLiteral("https://galleoncore.xyz/?lang=fr"));
+        QCOMPARE(bosun::GuideLinks::siteUrl("themes", "xx&evil=1").toString(), QStringLiteral("https://galleoncore.xyz/themes?lang=en"));
+        QCOMPARE(bosun::GuideLinks::siteUrl("", "").toString(), QStringLiteral("https://galleoncore.xyz/?lang=en"));
+    }
+    void openSiteAsksTheApplicationToOpenTheUrl()
+    {
+        bosun::GuideLinks links;
+        QSignalSpy spy(&links, &bosun::GuideLinks::openUrlRequested);
+        links.openSite("keys-fx", "fr");
+        QCOMPARE(spy.count(), 1);
+        QCOMPARE(spy.first().first().toUrl(), QUrl(QStringLiteral("https://galleoncore.xyz/keys-fx?lang=fr")));
+    }
+    void everySitePageIsAFileOfTheSite()
+    {
+        for (const char *name : bosun::GuideLinks::sitePages()) {
+            const QString file = QString::fromLatin1(name) == QLatin1String("home") ? QStringLiteral("index") : QString::fromLatin1(name);
+            QVERIFY2(QFile::exists(QStringLiteral(GALLEON_SOURCE_SITE) + "/" + file + ".html"), name);
+        }
+    }
     void everyTopicNamesAPageAndAnAnchorOfTheGeneratedGuide()
     {
         QFile config(QStringLiteral(GALLEON_SOURCE_GUIDE_CONFIG));
