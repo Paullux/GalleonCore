@@ -64,7 +64,7 @@ Ein automatischer Spielbildschirm zeigt jetzt lokale Spielgrafiken, FPS und CPU/
 
 ### Screenshots von Galleon Bosun
 
-Die für 0.2.0 aktualisierten Aufnahmen zeigen die fünf Tastenseiten neben Hintergrundbildern, Widgets, Gaming und Bildschirmschonern. Installierte Anwendungen und ihre Symbole unterscheiden sich je nach Rechner; Live-Werte hängen vom Aufnahmerechner ab. [Die vollständige Galerie auf der Website öffnen](https://galleoncore.xyz/#previews).
+Die für 0.2.0 aktualisierten Aufnahmen zeigen die fünf Tastenseiten neben Hintergrundbildern, Widgets, Gaming und Bildschirmschonern. Installierte Anwendungen und ihre Symbole unterscheiden sich je nach Rechner; Live-Werte hängen vom Aufnahmerechner ab. [Die vollständige Galerie auf der Website öffnen](https://galleoncore.xyz/presentation).
 
 | Steuerung | Multimedia |
 |---|---|
@@ -88,7 +88,7 @@ Die für 0.2.0 aktualisierten Aufnahmen zeigen die fünf Tastenseiten neben Hint
 
 Die Sensoren hängen von Hardware und Treibern ab: NVML für NVIDIA, AMD-SMI/hwmon unter Linux; ADLX ist unter Windows noch nicht integriert. Downloads werden über die Zahl unvollständiger Dateien erfasst, nicht über die Fortschrittsanzeige des Browsers. Siehe die [Plattformgrenzen](docs/HOME_WIDGETS.md).
 
-[Das Präsentationsvideo ansehen](https://galleoncore.xyz/#previews) (7 Min. 36 Sek., mit Untertiteln) auf der Projektwebsite: Der Sprechertext folgt der Sprache der Website (Deutsch, Englisch, Französisch oder Spanisch). Die Stimmen sind synthetisch (Piper); Quellenangaben und Herkunft stehen in [ASSETS.md](ASSETS.md#presentation-video) (auf Englisch).
+[Das Präsentationsvideo ansehen](https://galleoncore.xyz/presentation) (7 Min. 36 Sek., mit Untertiteln) auf der Projektwebsite: Der Sprechertext folgt der Sprache der Website (Deutsch, Englisch, Französisch oder Spanisch). Die Stimmen sind synthetisch (Piper); Quellenangaben und Herkunft stehen in [ASSETS.md](ASSETS.md#presentation-video) (auf Englisch).
 
 ### Update-Prüfung (0.2.1) und Systembenachrichtigungen (0.2.3)
 
@@ -398,13 +398,13 @@ Die vollständigen Texte liegen in [`LICENSES/`](LICENSES/). Die Dateien tragen 
 
 ## Pakete und Community
 
-Wähle dein Betriebssystem im [Download-Bereich der Website](https://galleoncore.xyz/#downloads)
+Wähle dein Betriebssystem im [Download-Bereich der Website](https://galleoncore.xyz/install)
 für direkte Pakete für Windows, Ubuntu, Fedora, Arch und als AppImage. Die
 [Release v0.1.0](https://github.com/Paullux/GalleonCore/releases/tag/v0.1.0)
 erklärt, wie du das PPA, COPR oder das AUR-Repository hinzufügst und was jede Datei enthält.
 Details zu Build und Paketierung stehen in der [Distributionsanleitung](tools/packaging/README.md).
 Das GitHub-Download-Badge zählt Release-Dateien, keine Installationen über PPA/COPR/AUR.
-Die [Website](https://galleoncore.xyz/#downloads) zeigt kumulierte
+Die [Website](https://galleoncore.xyz/install) zeigt kumulierte
 direkte Paket-Downloads je Plattform. Mit aktiviertem optionalem externem Inhalt
 liest sie beim Öffnen der Seite aktuelle Zahlen von GitHub; andernfalls verwendet sie den letzten
 täglichen Schnappschuss. Tägliche Basiswerte liefern außerdem ungefähre Änderungen über sieben Tage.

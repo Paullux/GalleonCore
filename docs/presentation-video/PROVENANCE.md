@@ -3,7 +3,7 @@
 
 # Provenance of the multilingual presentation video
 
-The full presentation video of GalleonCore (7 min 36 s, narrated in French, English, Spanish and German, with subtitles) is shown on [galleoncore.xyz](https://galleoncore.xyz/#previews). The video files are **not** stored in this repository: they are served from the project's Cloudflare R2 bucket (see [Publication](#publication)). This file records how they were made, with which tools and voices, and what was changed afterwards.
+The full presentation video of GalleonCore (7 min 36 s, narrated in French, English, Spanish and German, with subtitles) is shown on [galleoncore.xyz](https://galleoncore.xyz/presentation). The video files are **not** stored in this repository: they are served from the project's Cloudflare R2 bucket (see [Publication](#publication)). This file records how they were made, with which tools and voices, and what was changed afterwards.
 
 Licence of the video, its subtitles and the narration texts: CC-BY-SA-4.0 (default of [`ASSETS.md`](../../ASSETS.md)), author Paul Woisard. The synthetic voices carry the credits below.
 

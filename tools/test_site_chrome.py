@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Paul Woisard
 # SPDX-License-Identifier: GPL-3.0-or-later
 """The top bar and the bottom tab dock are the same on every page of the website."""
+import html
 import re
 import sys
 import unittest
@@ -62,8 +63,26 @@ class SiteChromeTests(unittest.TestCase):
     def test_the_dock_lists_the_tabs_in_the_order_the_owner_asked_for(self):
         tabs = re.findall(r'<a href="([^"]+)"', block(read('index.html'), chrome.DOCK_MARKS))
         self.assertEqual(tabs, ['https://github.com/Paullux/GalleonCore/', 'keys-fx.html', 'themes.html', 'openrgb.html',
-                                'key-signals.html', 'guide.html', 'index.html#how-made', 'privacy.html', 'terms.html'])
+                                'key-signals.html', 'guide.html', 'about.html#how-made', 'privacy.html', 'terms.html'])
         self.assertRegex(block(read('index.html'), chrome.DOCK_MARKS), r'<button type="button" data-open-privacy-choices>.*?</button></nav>')
+
+    def test_each_dock_tab_is_named_after_the_page_it_opens(self):
+        names = {'keys-fx.html': 'Keyboard effects', 'themes.html': 'Themes', 'openrgb.html': 'OpenRGB', 'key-signals.html': 'The pipe',
+                 'guide.html': 'Guide', 'about.html#how-made': 'How it’s made', 'privacy.html': 'Privacy', 'terms.html': 'Terms of use',
+                 'https://github.com/Paullux/GalleonCore/': 'Source code'}
+        dock = block(read('index.html'), chrome.DOCK_MARKS)
+        for href, name in names.items():
+            self.assertRegex(dock, re.escape(f'<a href="{href}"') + r'[^>]*><span lang="en">' + re.escape(name) + '</span>', href)
+
+    def test_each_top_bar_entry_is_named_after_the_page_it_opens(self):
+        names = {'index.html': 'Home', 'install.html': 'Install', 'news.html': 'What’s new', 'status.html': 'Status & tech', 'about.html': 'About',
+                 'presentation.html': 'Presentation', 'keys-fx.html': 'Keyboard effects', 'themes.html': 'Themes', 'openrgb.html': 'OpenRGB',
+                 'key-signals.html': 'The pipe', 'guide.html': 'Guide'}
+        bar = block(read('index.html'), chrome.HEADER_MARKS)
+        for href, name in names.items():
+            self.assertRegex(bar, re.escape(f'<a class="sc-link" href="{href}"') + r'[^>]*><span lang="en">' + re.escape(html.escape(name, quote=True)) + '</span>'
+                             if href in ('index.html', 'install.html', 'news.html', 'status.html', 'about.html')
+                             else re.escape(f'<a href="{href}"') + r'[^>]*><span lang="en">' + re.escape(name) + '</span>', href)
 
     def test_the_dock_carries_the_disclaimer_and_the_credits_in_four_languages(self):
         for table in (chrome.DISCLAIMER, chrome.CREDITS):
@@ -78,7 +97,8 @@ class SiteChromeTests(unittest.TestCase):
             self.assertTrue(all(text.strip() for text in table.values()), table)
 
     def test_each_page_marks_its_own_tab_as_current_once(self):
-        expected = {'index.html': None, 'keys-fx.html': 'keys-fx.html', 'themes.html': 'themes.html', 'theme-format.html': 'themes.html',
+        expected = {'index.html': None, 'install.html': None, 'news.html': None, 'presentation.html': None, 'status.html': None,
+                    'about.html': 'about.html#how-made', 'keys-fx.html': 'keys-fx.html', 'themes.html': 'themes.html', 'theme-format.html': 'themes.html',
                     'openrgb.html': 'openrgb.html', 'key-signals.html': 'key-signals.html', 'privacy.html': 'privacy.html',
                     'terms.html': 'terms.html'}
         expected.update({name: 'guide.html' for name in GUIDE_PAGES})

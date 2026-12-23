@@ -64,7 +64,7 @@ An automatic game screen now shows local game artwork, FPS and CPU/GPU temperatu
 
 ### Galleon Bosun screenshots
 
-The captures refreshed for 0.2.0 show the five key pages alongside Wallpapers, Widgets, Gaming and Screensavers. Installed applications and their icons vary by computer; live readings depend on the capture host. [Open the full gallery on the website](https://galleoncore.xyz/#previews).
+The captures refreshed for 0.2.0 show the five key pages alongside Wallpapers, Widgets, Gaming and Screensavers. Installed applications and their icons vary by computer; live readings depend on the capture host. [Open the full gallery on the website](https://galleoncore.xyz/presentation).
 
 | Control | Multimedia |
 |---|---|
@@ -88,7 +88,7 @@ The captures refreshed for 0.2.0 show the five key pages alongside Wallpapers, W
 
 Sensors depend on hardware and drivers: NVML for NVIDIA, AMD-SMI/hwmon on Linux; ADLX is not yet integrated on Windows. Downloads are a partial-file count, rather than browser progress percentages. See the [platform limitations](docs/HOME_WIDGETS.md).
 
-[Watch the presentation video](https://galleoncore.xyz/#previews) (7 min 36, with subtitles) on the project website: the narration follows the language of the site (English, French, Spanish or German). The voices are synthetic (Piper); credits and provenance are in [ASSETS.md](ASSETS.md#presentation-video).
+[Watch the presentation video](https://galleoncore.xyz/presentation) (7 min 36, with subtitles) on the project website: the narration follows the language of the site (English, French, Spanish or German). The voices are synthetic (Piper); credits and provenance are in [ASSETS.md](ASSETS.md#presentation-video).
 
 ### Update checks (0.2.1) and system notifications (0.2.3)
 
@@ -397,13 +397,13 @@ Full texts are in [`LICENSES/`](LICENSES/). Files carry SPDX headers, following 
 
 ## Packages and community
 
-Choose your operating system in the [website's downloads section](https://galleoncore.xyz/#downloads)
+Choose your operating system in the [website's downloads section](https://galleoncore.xyz/install)
 for direct Windows, Ubuntu, Fedora, Arch and AppImage packages. The
 [v0.1.0 release](https://github.com/Paullux/GalleonCore/releases/tag/v0.1.0)
 explains how to add the PPA, COPR or AUR repository and what each file contains.
 Build and packaging details are in the [distribution guide](tools/packaging/README.md).
 The GitHub download badge counts release assets, not PPA/COPR/AUR installations.
-The [website](https://galleoncore.xyz/#downloads) shows cumulative
+The [website](https://galleoncore.xyz/install) shows cumulative
 direct package downloads by platform. With optional external content enabled, it
 reads current counts from GitHub when the page opens; otherwise it uses the last
 daily snapshot. Daily baselines also provide approximate seven-day changes.

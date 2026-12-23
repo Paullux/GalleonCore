@@ -27,13 +27,14 @@ def t(en, fr, de, es):
 # Top bar. `href` is relative to site/. A group has `children` and no address of its own.
 NAV = [
     ('home', 'index.html', t('Home', 'Accueil', 'Startseite', 'Inicio')),
-    ('install', 'index.html#downloads', t('Install', 'Installer', 'Installieren', 'Instalar')),
-    ('news', 'index.html#new-in-100', t('What’s new', 'Nouveautés', 'Neuigkeiten', 'Novedades')),
+    ('install', 'install.html', t('Install', 'Installer', 'Installieren', 'Instalar')),
+    ('news', 'news.html', t('What’s new', 'Nouveautés', 'Neuigkeiten', 'Novedades')),
     ('discover', None, t('Discover', 'Découvrir', 'Entdecken', 'Descubrir')),
-    ('status', 'index.html#status', t('Status & tech', 'Statut & technique', 'Status & Technik', 'Estado y técnica')),
-    ('about', 'index.html#how-made', t('About', 'À propos', 'Über uns', 'Acerca de')),
+    ('status', 'status.html', t('Status & tech', 'Statut & technique', 'Status & Technik', 'Estado y técnica')),
+    ('about', 'about.html', t('About', 'À propos', 'Über uns', 'Acerca de')),
 ]
 DISCOVER = [
+    ('presentation', 'presentation.html', t('Presentation', 'Présentation', 'Präsentation', 'Presentación')),
     ('keys-fx', 'keys-fx.html', t('Keyboard effects', 'Effets de clavier', 'Tastatureffekte', 'Efectos de teclado')),
     ('themes', 'themes.html', t('Themes', 'Thèmes', 'Themen', 'Temas')),
     ('openrgb', 'openrgb.html', t('OpenRGB', 'OpenRGB', 'OpenRGB', 'OpenRGB')),
@@ -41,14 +42,15 @@ DISCOVER = [
     ('guide', 'guide.html', t('Guide', 'Guide', 'Anleitung', 'Guía')),
 ]
 # Bottom dock, in the order the owner asked for. `None` as an address means an external link or a button.
+LABEL = {key: label for key, _, label in DISCOVER}  # the dock reuses the labels of the Discover menu, found by key
 DOCK = [
     ('source', REPOSITORY, t('Source code', 'Code source', 'Quellcode', 'Código fuente')),
-    ('keys-fx', 'keys-fx.html', DISCOVER[0][2]),
-    ('themes', 'themes.html', DISCOVER[1][2]),
-    ('openrgb', 'openrgb.html', DISCOVER[2][2]),
-    ('key-signals', 'key-signals.html', DISCOVER[3][2]),
-    ('guide', 'guide.html', DISCOVER[4][2]),
-    ('how-made', 'index.html#how-made', t('How it’s made', 'Comment c’est fait', 'So entsteht es', 'Cómo está hecho')),
+    ('keys-fx', 'keys-fx.html', LABEL['keys-fx']),
+    ('themes', 'themes.html', LABEL['themes']),
+    ('openrgb', 'openrgb.html', LABEL['openrgb']),
+    ('key-signals', 'key-signals.html', LABEL['key-signals']),
+    ('guide', 'guide.html', LABEL['guide']),
+    ('how-made', 'about.html#how-made', t('How it’s made', 'Comment c’est fait', 'So entsteht es', 'Cómo está hecho')),
     ('privacy', 'privacy.html', t('Privacy', 'Confidentialité', 'Datenschutz', 'Privacidad')),
     ('terms', 'terms.html', t('Terms of use', 'CGU', 'Nutzungsbedingungen', 'Condiciones de uso')),
 ]
@@ -142,6 +144,11 @@ def dock(root, current=None):
 # The static pages: file -> (root, header arguments, dock key).
 PAGES = {
     'index.html': dict(select='home', nav='home', page=None, dock=None, brand_id=True, brand_href='#top'),
+    'install.html': dict(select='legal', nav='install', page=None, dock=None),
+    'news.html': dict(select='legal', nav='news', page=None, dock=None),
+    'presentation.html': dict(select='legal', nav='discover', page='presentation', dock=None),
+    'status.html': dict(select='legal', nav='status', page=None, dock=None),
+    'about.html': dict(select='legal', nav='about', page=None, dock='how-made'),
     'keys-fx.html': dict(select='legal', nav='discover', page='keys-fx', dock='keys-fx'),
     'themes.html': dict(select='legal', nav='discover', page='themes', dock='themes'),
     'theme-format.html': dict(select='legal', nav='discover', page='themes', dock='themes'),
