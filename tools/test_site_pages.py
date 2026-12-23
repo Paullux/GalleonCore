@@ -109,6 +109,9 @@ class HomeHeroTests(unittest.TestCase):
         for target in re.findall(r'class="hx-os" href="install.html#([\w-]+)"', read('index')):
             self.assertIn(f'id="{target}"', read('install'), target)
 
+    def test_the_home_page_offers_the_video_since_it_moved_to_its_own_page(self):
+        self.assertIn('<a class="hx-btn secondary" href="presentation.html">', read('index'))
+
     def test_the_picture_is_kept_with_its_provenance(self):
         self.assertTrue((SITE / 'hero-keyboard.webp').exists())
         assets = (SITE.parent / 'ASSETS.md').read_text(encoding='utf-8')
