@@ -10,10 +10,10 @@ winget by three manifests in `tools/packaging/windows/winget/manifests/p/Paullux
 layout of the community repository `microsoft/winget-pkgs` (`manifests/p/Paullux/GalleonCore/<version>/`), so the folder
 can be copied there as it is.
 
-Status: manifests for 1.0.1 written and checked by `tools/test_winget_manifest.py` (same version everywhere, URL of the
-release, SHA-256 of the published Setup, uninstall entry as written by `galleoncore.nsi`). **Not yet validated with
-`winget validate` nor submitted**: that needs Windows and the owner's GitHub account. Nothing here says the package is
-accepted or installable.
+Status (24 December 2026): manifests for 1.0.1 written and checked by `tools/test_winget_manifest.py` (same version everywhere, URL of the
+release, SHA-256 of the published Setup, uninstall entry as written by `galleoncore.nsi`). The owner validated them with
+`winget validate`, installed from them locally, accepted Microsoft's CLA and submitted them as `microsoft/winget-pkgs#516439`.
+**The pull request is in review and not merged**: nothing here says the package is accepted or installable by `winget install`.
 
 ## Submit a version (on Windows)
 
