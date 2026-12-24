@@ -324,3 +324,12 @@ main > .page-head + section::before { margin-top: 8px; }
 @media (max-width: 1000px) { .hx-cards { grid-template-columns: repeat(2, 1fr); } .hx-os-grid { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 560px) { .hx-cards { grid-template-columns: 1fr; } .hx-os-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 760px) { .hx-hero::before { background: linear-gradient(0deg, var(--page), rgba(28,30,34,.82) 55%, rgba(28,30,34,.6)); } }
+
+/* AppImage: the required keyboard-access step must stand out next to the buttons. */
+.download-card .appimage-warning strong { color: var(--accent, #f0b429); }
+.appimage-steps { margin: 28px 0 8px; padding: 20px; border: 1px solid var(--line); border-left: 3px solid var(--accent, #f0b429); border-radius: 12px; max-width: 60em; }
+.appimage-steps h3 { margin: 0 0 12px; }
+.appimage-steps ol { margin: 0 0 12px; padding-left: 1.4em; }
+.appimage-steps li { margin: 0 0 10px; overflow-wrap: anywhere; }
+.appimage-steps code { display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
+.appimage-steps p { margin: 0; color: var(--muted); }
