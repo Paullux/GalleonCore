@@ -1362,12 +1362,14 @@ private Q_SLOTS:
         rig.hold();
         rig.controller->setNight(true);
         rig.power.sleep();
+        const int framesBeforeWaking = rig.frames(); // the worker is stopped: nothing more arrives from before the sleep
         rig.power.wake();
         QTRY_VERIFY_WITH_TIMEOUT(rig.controller->state() == QStringLiteral("listening"), 3000);
         rig.advance(4000);
         QTRY_VERIFY_WITH_TIMEOUT(rig.controller->state() == QStringLiteral("holding"), 3000);
         rig.advance(300);
-        QTRY_VERIFY_WITH_TIMEOUT(rig.frames() > 0, 3000);
+        // The first picture of the new worker, not one left from before the sleep: "holding" is reported just before it is sent.
+        QTRY_VERIFY_WITH_TIMEOUT(rig.frames() > framesBeforeWaking, 3000);
         QCOMPARE(ledColour(rig.frame(), 58), (std::vector<std::uint8_t>{0, 0, 0}));
         QCOMPARE(rig.mode(), 2);
     }
