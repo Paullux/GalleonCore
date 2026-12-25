@@ -26,6 +26,7 @@ namespace galleond {
 namespace {
 
 constexpr int SystemVolumeGatherMs = 40; // steps of a fast turn are gathered for this long
+constexpr int SystemVolumeCommandTimeoutMs = 3000; // a wpctl that has not answered by then is killed
 constexpr int NamesIntervalMs = 3000;
 constexpr int StateIntervalMs = 1000;
 constexpr int CallTimeoutMs = 1500;
@@ -155,10 +156,10 @@ MprisController::MprisController(QDBusConnection bus, QString namePrefix, QObjec
         if (percent == 0 || m_systemVolumeProgram.isEmpty())
             return;
         // A fixed command and a whole number: nothing from outside goes into it. At most 100 %.
-        QProcess::startDetached(m_systemVolumeProgram,
-                                {QStringLiteral("set-volume"), QStringLiteral("-l"), QStringLiteral("1.0"),
-                                 QStringLiteral("@DEFAULT_AUDIO_SINK@"),
-                                 QString::number(std::abs(percent)) + QLatin1Char('%') + (percent > 0 ? QLatin1Char('+') : QLatin1Char('-'))});
+        runSystemVolume({QStringLiteral("set-volume"), QStringLiteral("-l"), QStringLiteral("1.0"),
+                         QStringLiteral("@DEFAULT_AUDIO_SINK@"),
+                         QString::number(std::abs(percent)) + QLatin1Char('%') + (percent > 0 ? QLatin1Char('+') : QLatin1Char('-'))},
+                        [this](const QString &) { reportSystemVolume(); });
     });
     m_namesTimer.setInterval(NamesIntervalMs);
     m_stateTimer.setInterval(StateIntervalMs);
@@ -518,6 +519,41 @@ void MprisController::changeVolume(int percent)
         applyPendingVolume();
 }
 
+void MprisController::runSystemVolume(const QStringList &arguments, std::function<void(const QString &)> done)
+{
+    // Owned by this controller, so it is stopped with it; it removes itself when it ends or fails to start,
+    // so none stays behind. A wpctl that hangs is killed after a few seconds.
+    auto *process = new QProcess(this);
+    auto finish = [process, done = std::move(done)](bool ok) {
+        const QString output = ok ? QString::fromLatin1(process->readAllStandardOutput()) : QString();
+        process->disconnect();
+        process->deleteLater();
+        if (ok && done)
+            done(output);
+    };
+    connect(process, &QProcess::finished, this, [finish](int, QProcess::ExitStatus status) { finish(status == QProcess::NormalExit); });
+    connect(process, &QProcess::errorOccurred, this, [finish](QProcess::ProcessError error) {
+        if (error == QProcess::FailedToStart)
+            finish(false);
+    });
+    QTimer::singleShot(SystemVolumeCommandTimeoutMs, process, [process] {
+        if (process->state() != QProcess::NotRunning)
+            process->kill();
+    });
+    process->start(m_systemVolumeProgram, arguments);
+}
+
+void MprisController::reportSystemVolume()
+{
+    runSystemVolume({QStringLiteral("get-volume"), QStringLiteral("@DEFAULT_AUDIO_SINK@")}, [this](const QString &text) {
+        // "Volume: 0.45", with " [MUTED]" after it when muted.
+        static const QRegularExpression level(QStringLiteral("^Volume: ([0-9]+\\.[0-9]+)"));
+        const auto match = level.match(text);
+        if (match.hasMatch())
+            Q_EMIT volumeChanged(std::clamp(qRound(match.captured(1).toDouble() * 100.0), 0, 100));
+    });
+}
+
 void MprisController::applySystemVolume(int percent)
 {
     if (m_systemVolumeProgram.isEmpty())
@@ -560,7 +596,9 @@ void MprisController::applyPendingVolume()
         const double target = std::clamp(volume + (percent / 100.0), 0.0, 1.0);
         QDBusMessage set = QDBusMessage::createMethodCall(name, playerPath(), propertiesInterface(), QStringLiteral("Set"));
         set << playerInterface() << QStringLiteral("Volume") << QVariant::fromValue(QDBusVariant(target));
-        whenDone(this, m_bus.asyncCall(set, CallTimeoutMs), [this](QDBusPendingCallWatcher *) {
+        whenDone(this, m_bus.asyncCall(set, CallTimeoutMs), [this, target](QDBusPendingCallWatcher *done) {
+            if (!done->isError())
+                Q_EMIT volumeChanged(qRound(target * 100.0));
             m_volumeBusy = false;
             if (m_pendingVolume != 0)
                 applyPendingVolume(); // steps came in meanwhile

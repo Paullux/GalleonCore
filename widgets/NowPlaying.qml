@@ -33,6 +33,8 @@ Rectangle {
     property int countdown: 0
     // The name and place of the wallpaper being chosen (empty: not choosing).
     property string wallpaperLabel
+    // The volume just set with a dial, 0 to 100 (-1: not shown).
+    property int volume: -1
     property date now: new Date()
     // Given by its name (a C++ QLocale put in a property is not wrapped as a Locale on Qt 6.4).
     property string localeName
@@ -254,5 +256,11 @@ Rectangle {
             font.bold: true
             text: "\u25C0  " + root.wallpaperLabel + "  \u25B6"
         }
+    }
+    // Drawn last, so that it is on top of everything else.
+    VolumeOverlay {
+        anchors.centerIn: parent
+        unit: root.height / 384
+        volume: root.volume
     }
 }

@@ -109,6 +109,10 @@ private:
     // one read-then-write at a time applies them, so none is lost.
     // Without any player, the dial sets the system volume (PipeWire, wpctl) instead.
     void applySystemVolume(int percent);
+    // Asks wpctl for the level after a change, then emits volumeChanged.
+    void reportSystemVolume();
+    // Runs the fixed system-volume program with fixed arguments; `done` gets its output if it ended normally.
+    void runSystemVolume(const QStringList &arguments, std::function<void(const QString &)> done);
     QString m_systemVolumeProgram;
     int m_pendingSystemVolume = 0;
     QTimer m_systemVolumeTimer;

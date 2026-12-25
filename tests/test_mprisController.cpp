@@ -10,6 +10,7 @@
 #include <QFile>
 #include <QTemporaryDir>
 #include <QDBusConnection>
+#include <QProcess>
 #include <QSignalSpy>
 #include <QTest>
 
@@ -186,7 +187,8 @@ private Q_SLOTS:
         const QString script = dir.filePath("fake-wpctl");
         QFile file(script);
         QVERIFY(file.open(QIODevice::WriteOnly));
-        file.write("#!/bin/sh\necho \"$@\" >> '" + log.toUtf8() + "'\n");
+        // get-volume answers like wpctl and is not logged.
+        file.write("#!/bin/sh\nif [ \"$1\" = get-volume ]; then echo 'Volume: 0.45'; exit; fi\necho \"$@\" >> '" + log.toUtf8() + "'\n");
         file.setPermissions(file.permissions() | QFileDevice::ExeOwner | QFileDevice::ExeUser);
         file.close();
 
@@ -197,6 +199,7 @@ private Q_SLOTS:
         QVERIFY(!QFile::exists(log));
 
         controller.setSystemVolumeProgram(script);
+        const QSignalSpy level(&controller, &MediaController::volumeChanged);
         controller.changeVolume(2);
         controller.changeVolume(2);
         controller.changeVolume(2); // a fast turn: one command for the whole burst
@@ -207,12 +210,27 @@ private Q_SLOTS:
         const QStringList lines = QString::fromUtf8(calls.readAll()).trimmed().split('\n');
         QCOMPARE(lines.size(), 1);
         QCOMPARE(lines[0], QStringLiteral("set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 6%+"));
+        QTRY_COMPARE_WITH_TIMEOUT(level.count(), 1, 3000);
+        QCOMPARE(level.first().first().toInt(), 45);
 
         controller.changeVolume(-4);
         QTRY_VERIFY_WITH_TIMEOUT(QFile(log).size() > 50, 3000);
         QFile again(log);
         QVERIFY(again.open(QIODevice::ReadOnly));
         QVERIFY(QString::fromUtf8(again.readAll()).trimmed().endsWith(QStringLiteral("@DEFAULT_AUDIO_SINK@ 4%-")));
+    }
+
+    void aSystemVolumeProgramThatCannotStartLeavesNothingBehindAndShowsNoLevel()
+    {
+        MprisController controller(QDBusConnection::sessionBus(), uniqueName("ctl"));
+        controller.setSystemVolumeProgram(QStringLiteral("/nonexistent/galleon-test-wpctl"));
+        const QSignalSpy level(&controller, &MediaController::volumeChanged);
+        for (int i = 0; i < 5; ++i) {
+            controller.changeVolume(2);
+            QTest::qWait(150); // each turn is a separate command
+        }
+        QTRY_VERIFY_WITH_TIMEOUT(controller.findChildren<QProcess *>().isEmpty(), 3000);
+        QCOMPARE(level.count(), 0);
     }
 
     void shuffleRepeatFullscreenRaiseAndRestartReachThePlayer()

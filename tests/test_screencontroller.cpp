@@ -795,6 +795,45 @@ private Q_SLOTS:
         QTRY_COMPARE_WITH_TIMEOUT(magenta(), 0, 2000);
     }
 
+    void theVolumeIsShownOverTheWallpaperThenTakenOffAgain()
+    {
+        Fixture f;
+        QVERIFY(f.controller->SetWallpaper(f.wallpaper()));
+        QTRY_VERIFY_WITH_TIMEOUT(!f.lastScreen().isNull(), 3000);
+        // Points of the volume panel (centred, 420 x 150 of the 720 x 384 screen) that the clock and date do not cover.
+        constexpr int FilledX = 200; // inside the bar at 45 %
+        constexpr int EmptyX = 500;  // beyond the bar at 45 %
+        constexpr int BarRow = 232;
+        constexpr int PanelX = 555;
+        constexpr int PanelY = 125;
+        const QImage before = f.lastScreen();
+        const QRgb filledBefore = pixelOf(before, FilledX, BarRow);
+        const QRgb panelBefore = pixelOf(before, PanelX, PanelY);
+
+        Q_EMIT f.media.volumeChanged(45);
+        QTRY_VERIFY_WITH_TIMEOUT(near(pixelOf(f.lastScreen(), FilledX, BarRow), qRgb(255, 255, 255), 40), 3000);
+        QVERIFY(!near(pixelOf(f.lastScreen(), EmptyX, BarRow), qRgb(255, 255, 255), 80)); // the part of the bar not filled
+        QVERIFY(!near(pixelOf(f.lastScreen(), PanelX, PanelY), panelBefore));             // the dark panel covers the wallpaper
+        QTRY_VERIFY_WITH_TIMEOUT(near(pixelOf(f.lastScreen(), FilledX, BarRow), filledBefore), 4000); // gone after a moment
+        QVERIFY(near(pixelOf(f.lastScreen(), PanelX, PanelY), panelBefore));
+    }
+
+    void everyTurnOfTheDialKeepsTheVolumeOnTheScreenLonger()
+    {
+        Fixture f;
+        QVERIFY(f.controller->SetWallpaper(f.wallpaper()));
+        QTRY_VERIFY_WITH_TIMEOUT(!f.lastScreen().isNull(), 3000);
+        constexpr int PanelX = 555;
+        constexpr int PanelY = 125;
+        const QRgb panelBefore = pixelOf(f.lastScreen(), PanelX, PanelY);
+        Q_EMIT f.media.volumeChanged(40);
+        QTest::qWait(1000);
+        Q_EMIT f.media.volumeChanged(41); // 2 s after the first, but only 1 s after the last
+        QTest::qWait(1000);
+        QVERIFY(!near(pixelOf(f.lastScreen(), PanelX, PanelY), panelBefore)); // still there
+        QTRY_VERIFY_WITH_TIMEOUT(near(pixelOf(f.lastScreen(), PanelX, PanelY), panelBefore), 3000);
+    }
+
     void whileChoosingTheScreenShowsTheNameAndPlaceOfTheWallpaper()
     {
         Fixture f;

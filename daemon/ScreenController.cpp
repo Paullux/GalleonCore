@@ -80,6 +80,14 @@ ScreenController::ScreenController(galleon::StreamDeck *deck,
     , m_nowPlayingRenderer(nowPlayingRenderer)
     , m_thumbnails(thumbnails)
 {
+    m_volumeTimer.setSingleShot(true);
+    m_volumeTimer.setInterval(1500);
+    connect(&m_volumeTimer, &QTimer::timeout, this, [this] {
+        m_volume = -1;
+        draw();
+    });
+    if (m_media)
+        connect(m_media, &MediaController::volumeChanged, this, &ScreenController::showVolume);
     if (m_media && m_nowPlayingRenderer && m_thumbnails) {
         connect(m_thumbnails, &VideoThumbnails::thumbnailReady, this, [this](const QString &video, const QString &picture) {
             // Still the track being played? Then the picture is its cover.
@@ -377,6 +385,15 @@ QString ScreenController::choosingLabel()
     return {};
 }
 
+void ScreenController::showVolume(int percent)
+{
+    const bool changed = percent != m_volume;
+    m_volume = percent;
+    m_volumeTimer.start(); // every turn of the dial keeps it on the screen a little longer
+    if (changed)
+        draw();
+}
+
 void ScreenController::setCountdown(int secondsLeft)
 {
     secondsLeft = std::clamp(secondsLeft, 0, 99);
@@ -479,7 +496,8 @@ void ScreenController::persistWallpaper()
 
 QVariantMap ScreenController::themeProperties()
 {
-    return {{QStringLiteral("wallpaperLabel"), choosingLabel()},
+    return {{QStringLiteral("volume"), m_volume},
+            {QStringLiteral("wallpaperLabel"), choosingLabel()},
             {QStringLiteral("countdown"), m_countdown},
             {QStringLiteral("barColor"), QColor::fromRgb(m_barRgb)},
             {QStringLiteral("themeChoosing"), m_themeChoosing},
