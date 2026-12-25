@@ -200,6 +200,7 @@ private:
     [[nodiscard]] bool wantsNowPlaying() const;
     bool drawNowPlaying();
     void onNowPlayingChanged();
+    void showVolume(int percent);
     // Picks what the cover square shows: the cover, else the player's icon.
     void updateCoverImage();
     [[nodiscard]] QImage iconImage(const QString &iconName);
@@ -234,6 +235,8 @@ private:
     bool m_holding = false;
     void startHold();
     [[nodiscard]] QString choosingLabel();
+    int m_volume = -1;    // the level shown over the screen, -1 = none
+    QTimer m_volumeTimer; // takes the level off the screen again
     int m_countdown = 0; // seconds left of the validation, shown over the wallpaper; 0 = none
     QTimer m_previewTimer; // groups the wallpaper steps of a turning dial into few pictures
     void showStepped();

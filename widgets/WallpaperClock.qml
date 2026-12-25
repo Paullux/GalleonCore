@@ -36,6 +36,8 @@ Rectangle {
     property int countdown: 0
     // The name and place of the wallpaper being chosen (empty: not choosing).
     property string wallpaperLabel
+    // The volume just set with a dial, 0 to 100 (-1: not shown).
+    property int volume: -1
     // Language, 12/24 hour clock and date order of the text. The system's by
     // default; QML's own Qt.formatDate()/formatTime() ignore it and always
     // give English, so the formats are taken from this locale instead.
@@ -194,5 +196,11 @@ Rectangle {
             font.bold: true
             text: "\u25C0  " + root.wallpaperLabel + "  \u25B6"
         }
+    }
+    // Drawn last, so that it is on top of everything else.
+    VolumeOverlay {
+        anchors.centerIn: parent
+        unit: root.height / 384
+        volume: root.volume
     }
 }

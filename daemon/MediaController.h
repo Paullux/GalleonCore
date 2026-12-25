@@ -118,6 +118,8 @@ Q_SIGNALS:
     void stateChanged();
     // The track, its timeline (once per second while playing) or the state changed.
     void nowPlayingChanged();
+    // The volume was just changed from here: the new level, 0 to 100.
+    void volumeChanged(int percent);
 };
 
 } // namespace galleond
