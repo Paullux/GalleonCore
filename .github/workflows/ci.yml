@@ -17,8 +17,49 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # Documentation only: a pull request whose every file is a Markdown file or under docs/ skips the builds, the tests, the fuzzing and clang-tidy. The jobs keep
+  # their names and run, with their heavy steps skipped, because the ruleset requires `GCC`, `Clang + ASan/UBSan` and `lint`: a job skipped as a whole would
+  # not stand for its required name, and a workflow left out by a path filter would leave them pending for ever. The quick steps of `lint` always run (they
+  # include the tests of the tools, which read the READMEs and the docs). The decision is tools/ci/changed_scope.py, taken from the BASE branch so that a pull
+  # request cannot change the rule that sorts it, and every doubt (not a pull request, a release, an error, a script that is not there yet) runs everything.
+  scope:
+    name: scope
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      docs_only: ${{ steps.scope.outputs.docs_only }}
+    steps:
+      - name: Does the pull request change documentation only?
+        id: scope
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          DOCS_ONLY=false
+          if [ "$EVENT" = pull_request ]; then
+            if gh api -H "Accept: application/vnd.github.raw" "repos/$REPO/contents/tools/ci/changed_scope.py?ref=$BASE" > "$RUNNER_TEMP/changed_scope.py" \
+               && gh api --paginate "repos/$REPO/pulls/$NUMBER/files" --jq '.[] | .filename, (.previous_filename // empty)' > "$RUNNER_TEMP/files.txt" \
+               && ANSWER="$(python3 -I "$RUNNER_TEMP/changed_scope.py" < "$RUNNER_TEMP/files.txt")"; then
+              echo "$ANSWER"
+              if [ "$ANSWER" = docs_only=true ]; then DOCS_ONLY=true; fi
+            else
+              echo "The decision could not be taken: the full checks run."
+            fi
+          else
+            echo "Not a pull request ($EVENT): the full checks run."
+          fi
+          echo "docs_only=$DOCS_ONLY" >> "$GITHUB_OUTPUT"
+
   build-test:
     name: ${{ matrix.name }}
+    needs: scope
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     # Normally 12 to 17 minutes (measured on 21 December 2026: GCC 12, Clang + ASan/UBSan 17). On a slow runner the same job was cut at 30 minutes and
     # passed in 17 on the re-run, so 30 was too tight. The runner has also been left stuck in the middle of the build (always at about 80 %, when the last
@@ -38,33 +79,41 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install dependencies
+        if: needs.scope.outputs.docs_only != 'true'
         run: |
           bash tools/ci/install-ubuntu-deps.sh cmake g++ clang libclang-rt-18-dev \
             qt6-base-dev qt6-declarative-dev qt6-websockets-dev libhidapi-dev pkg-config \
             libwayland-dev libwayland-bin wayland-protocols \
             qml6-module-qtquick qml6-module-qtquick-window qml6-module-qtqml qml6-module-qtqml-workerscript
       - name: Configure
+        if: needs.scope.outputs.docs_only != 'true'
         run: cmake -B build -DCMAKE_CXX_COMPILER=${{ matrix.cxx }} -DGALLEON_WERROR=ON ${{ matrix.flags }}
       - name: Build
+        if: needs.scope.outputs.docs_only != 'true'
         # A number of jobs, not a bare -j (as many compilations as there are files ready): perhaps the cause of the cuts above, not proven. The lint job
         # builds this way and has not been cut since.
         run: cmake --build build -j"$(nproc)"
       - name: Test
+        if: needs.scope.outputs.docs_only != 'true'
         run: ctest --test-dir build --output-on-failure
+      - name: Documentation only
+        if: needs.scope.outputs.docs_only == 'true'
+        run: |
+          echo "Documentation only: the build, the tests and the fuzzing are skipped (tools/ci/changed_scope.py)."
       - name: Fuzz (60 s)
-        if: contains(matrix.flags, 'GALLEON_FUZZ')
+        if: needs.scope.outputs.docs_only != 'true' && contains(matrix.flags, 'GALLEON_FUZZ')
         run: ./build/fuzz/fuzz_input_report -max_total_time=60
       - name: Fuzz the keyboard live-lighting allowlist (60 s)
-        if: contains(matrix.flags, 'GALLEON_FUZZ')
+        if: needs.scope.outputs.docs_only != 'true' && contains(matrix.flags, 'GALLEON_FUZZ')
         run: ./build/fuzz/fuzz_live_guard -max_total_time=60
       - name: Fuzz the keyboard live-lighting link (60 s)
-        if: contains(matrix.flags, 'GALLEON_FUZZ')
+        if: needs.scope.outputs.docs_only != 'true' && contains(matrix.flags, 'GALLEON_FUZZ')
         run: ./build/fuzz/fuzz_live_link -max_total_time=60
       - name: Fuzz the keyboard input report (60 s)
-        if: contains(matrix.flags, 'GALLEON_FUZZ')
+        if: needs.scope.outputs.docs_only != 'true' && contains(matrix.flags, 'GALLEON_FUZZ')
         run: ./build/fuzz/fuzz_key_report -max_total_time=60
       - name: Fuzz the SVG textures of the keys effects (60 s)
-        if: contains(matrix.flags, 'GALLEON_FUZZ')
+        if: needs.scope.outputs.docs_only != 'true' && contains(matrix.flags, 'GALLEON_FUZZ')
         run: ./build/fuzz/fuzz_svg_texture -max_total_time=60
 
   # clang-tidy was a single step of about 23 minutes in a lint job of 26: it now runs as several jobs at once, each on its own machine, over its share of the files
@@ -72,6 +121,8 @@ jobs:
   # first (about 3 minutes: the moc and other generated files are needed). The `lint` job below waits for all of them.
   clang-tidy:
     name: clang-tidy (${{ matrix.shard }}/${{ strategy.job-total }})
+    needs: scope
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     # A part is normally 13 to 18 minutes, and one took 36 on 21 December 2026 (limit 45 then). The build step has twice stayed "in progress" for 47
     # minutes before the job was cut (a runner that stopped answering); a limit well above the slowest normal part still fails such a job sooner than
@@ -84,24 +135,32 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install dependencies
+        if: needs.scope.outputs.docs_only != 'true'
         run: |
           bash tools/ci/install-ubuntu-deps.sh cmake g++ clang-tidy \
             qt6-base-dev qt6-declarative-dev qt6-websockets-dev libhidapi-dev pkg-config \
             libwayland-dev libwayland-bin wayland-protocols \
             qml6-module-qtquick qml6-module-qtquick-window qml6-module-qtqml qml6-module-qtqml-workerscript
       - name: Configure
+        if: needs.scope.outputs.docs_only != 'true'
         run: cmake -B build
       - name: Build (generates moc files)
+        if: needs.scope.outputs.docs_only != 'true'
         # A number of jobs, not a bare -j (as many compilations as there are files ready): perhaps the cause of the hangs above, not proven.
         run: cmake --build build -j"$(nproc)"
       - name: clang-tidy
+        if: needs.scope.outputs.docs_only != 'true'
         run: python3 tools/ci/clang_tidy_shard.py "${{ matrix.shard }}" "${{ strategy.job-total }}"
+      - name: Documentation only
+        if: needs.scope.outputs.docs_only == 'true'
+        run: |
+          echo "Documentation only: clang-tidy is skipped (tools/ci/changed_scope.py)."
 
   # The name `lint` is kept: it is what stands for the whole check. It waits for every clang-tidy part and fails if one did not pass (a job skipped
   # because a part failed would otherwise count as passed), then runs the quick steps that need no build.
   lint:
     runs-on: ubuntu-24.04
-    needs: clang-tidy
+    needs: [scope, clang-tidy]
     if: ${{ always() }}
     timeout-minutes: 20
     steps:
