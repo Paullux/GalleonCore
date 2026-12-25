@@ -205,5 +205,44 @@ class HomeHeroTests(unittest.TestCase):
         self.assertIn('Ultra-photorealistic commercial product photography', assets)
 
 
+class AppImageInstallTests(unittest.TestCase):
+    """The AppImage card must say, near its buttons, that the udev rules are required (without them the keyboard is not reachable)."""
+
+    PAGE = read('install')
+    ROOT = SITE.parent
+
+    def card(self):
+        start = self.PAGE.index('id="install-appimage"')
+        return self.PAGE[start:self.PAGE.index('</article>', start)]
+
+    def test_the_card_says_in_four_languages_that_the_host_integration_comes_first(self):
+        card = self.card()
+        for words in ('Required first', 'Étape obligatoire d’abord', 'Zuerst zwingend', 'Primero, obligatorio'):
+            self.assertIn(words, card)
+        self.assertIn('href="#appimage-steps"', card)
+
+    def test_the_host_integration_button_comes_before_the_appimage_button(self):
+        actions = self.card().split('class="actions"')[1]
+        self.assertLess(actions.index('host-integration.tar.gz'), actions.index('.AppImage"'))
+
+    def test_the_steps_are_there_and_use_the_scripts_of_the_archive(self):
+        steps = self.PAGE[self.PAGE.index('id="appimage-steps"'):]
+        steps = steps[:steps.index('</ol>')]
+        self.assertEqual(steps.count('<li>'), 6)
+        for command in ('tar -xzf GalleonCore-host-integration.tar.gz', 'sudo ./install-hardware-rules.sh',
+                        'chmod +x GalleonCore-*.AppImage', './install-user-service.sh', 'systemctl --user enable --now galleond.service'):
+            self.assertIn(command, steps)
+        for script in ('install-hardware-rules.sh', 'install-user-service.sh'):
+            self.assertTrue((self.ROOT / 'tools/packaging/appimage' / script).is_file(), script)
+        workflow = (self.ROOT / '.github/workflows/linux-packages.yml').read_text(encoding='utf-8')
+        self.assertIn('GalleonCore-host-integration.tar.gz', workflow)
+
+    def test_every_step_is_written_in_the_four_languages(self):
+        steps = self.PAGE[self.PAGE.index('id="appimage-steps"'):]
+        steps = steps[:steps.index('</div>')]
+        for language in ('en', 'fr', 'de', 'es'):
+            self.assertEqual(steps.count(f'<span lang="{language}">'), 8, language)  # the title, six steps and the closing note
+
+
 if __name__ == '__main__':
     unittest.main()
