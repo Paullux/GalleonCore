@@ -7,6 +7,16 @@
 <li>Regardez la barre en bas de la fenêtre. Si elle indique que galleond est arrêté, appuyez sur « Démarrer ».</li>
 <li>Pour que galleond démarre à chaque ouverture de session, lancez une fois cette commande dans un terminal :<pre><code>systemctl --user enable --now galleond.service</code></pre></li></ol>
 <div class="callout linux"><p class="callout-title">Spécifique Linux</p><p>Le paquet n’active pas le service à votre place, car un paquet ne peut pas activer un service utilisateur. C’est pourquoi la commande ci-dessus est nécessaire une fois.</p></div>
+<h3>Avec l’AppImage</h3>
+<p>L’AppImage demande une étape de plus : les règles d’accès au clavier (udev). <strong>Sans elles, l’AppImage n’a pas accès au clavier.</strong> Elles se trouvent dans l’archive séparée <em>Intégration système</em> de la release.</p>
+<ol><li>Téléchargez l’<strong>AppImage</strong> et l’archive <strong>Intégration système</strong> dans le même dossier. Gardez l’AppImage à un endroit stable (par exemple <code>~/Applications</code>) : si vous la déplacez ensuite, refaites la dernière étape.</li>
+<li>Extrayez l’archive :<pre><code>tar -xzf GalleonCore-host-integration.tar.gz</code></pre></li>
+<li><strong>Indispensable :</strong> installez les règles d’accès au clavier :<pre><code>sudo ./install-hardware-rules.sh</code></pre>Les règles s’appliquent tout de suite ; il n’est pas nécessaire de débrancher le clavier.</li>
+<li>Rendez l’AppImage exécutable et lancez-la :<pre><code>chmod +x GalleonCore-*.AppImage
+./GalleonCore-*.AppImage</code></pre>Sans FUSE, lancez-la avec <code>APPIMAGE_EXTRACT_AND_RUN=1 ./GalleonCore-*.AppImage</code>.</li>
+<li><strong>Facultatif :</strong> démarrer GalleonCore à chaque ouverture de session. Lancez ceci <em>sans</em> <code>sudo</code> :<pre><code>./install-user-service.sh "$PWD"/GalleonCore-*.AppImage
+systemctl --user enable --now galleond.service</code></pre></li></ol>
+<p>Ne le faites pas si le paquet de votre distribution est aussi installé : un seul service galleond doit être activé.</p>
 <h2>Windows</h2>
 <p>Choisissez le Setup (installateur) ou le ZIP portable.</p>
 <ul><li>Le <strong>Setup</strong> installe Bosun et galleond pour votre utilisateur et, par défaut, les démarre à l’ouverture de session (Bosun démarre réduit, avec une icône dans la zone de notification).</li>

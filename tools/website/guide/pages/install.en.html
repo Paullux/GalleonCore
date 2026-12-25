@@ -7,6 +7,16 @@
 <li>Look at the bar at the bottom of the window. If it says that galleond is not running, press “Start it”.</li>
 <li>To have galleond start at every login, run this command once in a terminal:<pre><code>systemctl --user enable --now galleond.service</code></pre></li></ol>
 <div class="callout linux"><p class="callout-title">Linux</p><p>The package does not enable the service for you, because a package cannot enable a user service. That is why the command above is needed once.</p></div>
+<h3>With the AppImage</h3>
+<p>The AppImage needs one extra step: the keyboard access rules (udev). <strong>Without them, the AppImage cannot access the keyboard.</strong> They come in the separate <em>Host integration</em> archive of the release.</p>
+<ol><li>Download the <strong>AppImage</strong> and the <strong>Host integration</strong> archive into the same folder. Keep the AppImage in a stable place (for example <code>~/Applications</code>): if you move it later, redo the last step.</li>
+<li>Extract the archive:<pre><code>tar -xzf GalleonCore-host-integration.tar.gz</code></pre></li>
+<li><strong>Required:</strong> install the keyboard access rules:<pre><code>sudo ./install-hardware-rules.sh</code></pre>The rules apply at once; there is no need to unplug the keyboard.</li>
+<li>Make the AppImage executable and run it:<pre><code>chmod +x GalleonCore-*.AppImage
+./GalleonCore-*.AppImage</code></pre>Without FUSE, start it with <code>APPIMAGE_EXTRACT_AND_RUN=1 ./GalleonCore-*.AppImage</code>.</li>
+<li><strong>Optional:</strong> start GalleonCore at every login. Run this <em>without</em> <code>sudo</code>:<pre><code>./install-user-service.sh "$PWD"/GalleonCore-*.AppImage
+systemctl --user enable --now galleond.service</code></pre></li></ol>
+<p>Do not do this if the package of your distribution is also installed: only one galleond service should be enabled.</p>
 <h2>Windows</h2>
 <p>Choose the Setup (installer) or the portable ZIP.</p>
 <ul><li><strong>Setup</strong> installs Bosun and galleond for your user and, by default, starts both when you sign in (Bosun starts minimized, with an icon in the notification area).</li>
