@@ -5,6 +5,7 @@
 #include <QTest>
 
 #include <limits>
+#include <optional>
 #include <stdexcept>
 
 using namespace galleond;
@@ -73,6 +74,19 @@ private Q_SLOTS:
         endpoint.failRead = true;
         changeEndpointVolume(endpoint, 0);
         QCOMPARE(endpoint.writes, 0);
+    }
+    void theLevelNowInForceIsReturnedAsAPercentage()
+    {
+        FakeEndpoint endpoint;
+        endpoint.level = 0.40F;
+        QCOMPARE(changeEndpointVolume(endpoint, 5), std::optional<int>(45));
+        QCOMPARE(changeEndpointVolume(endpoint, -100), std::optional<int>(0));  // clamped, not negative
+        QCOMPARE(changeEndpointVolume(endpoint, 1000), std::optional<int>(100)); // clamped, not above 100
+    }
+    void aZeroStepReturnsNoLevel()
+    {
+        FakeEndpoint endpoint;
+        QVERIFY(!changeEndpointVolume(endpoint, 0).has_value());
     }
     void toggleMutePreservesVolumeAndUsesCurrentState()
     {

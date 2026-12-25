@@ -4,6 +4,7 @@
 #pragma once
 
 #include <memory>
+#include <optional>
 
 namespace galleond {
 
@@ -19,7 +20,9 @@ public:
     virtual void setMuted(bool muted) = 0;
 };
 
-void changeEndpointVolume(AudioEndpoint &endpoint, int percent);
+// Moves the volume by `percent` points (signed) and returns the level now in force, 0 to 100 (rounded). A zero
+// step changes nothing and returns no level, so there is nothing to show.
+std::optional<int> changeEndpointVolume(AudioEndpoint &endpoint, int percent);
 void toggleEndpointMute(AudioEndpoint &endpoint);
 
 // Called on the initialized COM worker for each command, so a default output
