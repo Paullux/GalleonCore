@@ -414,3 +414,20 @@ transfers (including updates), not unique users.
 
 [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) ·
 [Security](SECURITY.md) · [Licenses](LICENSE.md).
+
+### AppImage
+
+The AppImage needs one extra step: the keyboard access (udev) rules. **Without
+them, the AppImage cannot access the keyboard.** They are in the separate
+`GalleonCore-host-integration.tar.gz` archive of the release.
+
+1. Download the AppImage and the host-integration archive into the same folder.
+   Keep the AppImage in a stable place: if you move it, redo step 6.
+2. `tar -xzf GalleonCore-host-integration.tar.gz`
+3. **Required:** `sudo ./install-hardware-rules.sh` (the rules apply at once, no
+   need to replug the keyboard).
+4. `chmod +x GalleonCore-*.AppImage`
+5. `./GalleonCore-*.AppImage` (without FUSE: `APPIMAGE_EXTRACT_AND_RUN=1 ./GalleonCore-*.AppImage`)
+6. Optional, to start at login, **without** `sudo` (and not together with a
+   native package): `./install-user-service.sh "$PWD"/GalleonCore-*.AppImage`
+   then `systemctl --user enable --now galleond.service`.

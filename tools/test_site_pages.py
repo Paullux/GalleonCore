@@ -244,5 +244,25 @@ class AppImageInstallTests(unittest.TestCase):
             self.assertEqual(steps.count(f'<span lang="{language}">'), 8, language)  # the title, six steps and the closing note
 
 
+class AppImageDocsAlignedTests(unittest.TestCase):
+    """The four READMEs and the four languages of the guide give the same AppImage steps as the Install page."""
+
+    ROOT = SITE.parent
+    COMMANDS = ('tar -xzf GalleonCore-host-integration.tar.gz', 'sudo ./install-hardware-rules.sh',
+                'chmod +x GalleonCore-*.AppImage', 'install-user-service.sh', 'systemctl --user enable --now galleond.service')
+
+    def test_every_readme_has_the_appimage_steps(self):
+        for name in ('README.md', 'README.fr.md', 'README.de.md', 'README.es.md'):
+            text = (self.ROOT / name).read_text(encoding='utf-8')
+            for command in self.COMMANDS:
+                self.assertIn(command, text, name)
+
+    def test_the_guide_has_the_appimage_steps_in_every_language(self):
+        for language in ('en', 'fr', 'de', 'es'):
+            text = (self.ROOT / f'tools/website/guide/pages/install.{language}.html').read_text(encoding='utf-8')
+            for command in self.COMMANDS:
+                self.assertIn(command, text, language)
+
+
 if __name__ == '__main__':
     unittest.main()

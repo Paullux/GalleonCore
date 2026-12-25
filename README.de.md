@@ -415,3 +415,20 @@ Der AUR veröffentlicht Stimmen und Popularität, keine Download-Zahlen. Diese Z
 
 [Mitwirken](CONTRIBUTING.md) · [Verhaltenskodex](CODE_OF_CONDUCT.md) ·
 [Sicherheit](SECURITY.md) · [Lizenzen](LICENSE.md).
+
+### AppImage
+
+Das AppImage braucht einen zusätzlichen Schritt: die Zugriffsregeln für die
+Tastatur (udev). **Ohne sie hat das AppImage keinen Zugriff auf die Tastatur.**
+Sie liegen im separaten Archiv `GalleonCore-host-integration.tar.gz` der Veröffentlichung.
+
+1. Lade das AppImage und das Host-Integrationsarchiv in denselben Ordner herunter.
+   Behalte das AppImage an einem festen Ort: Wenn du es verschiebst, wiederhole Schritt 6.
+2. `tar -xzf GalleonCore-host-integration.tar.gz`
+3. **Zwingend:** `sudo ./install-hardware-rules.sh` (die Regeln gelten sofort,
+   die Tastatur muss nicht abgesteckt werden).
+4. `chmod +x GalleonCore-*.AppImage`
+5. `./GalleonCore-*.AppImage` (ohne FUSE: `APPIMAGE_EXTRACT_AND_RUN=1 ./GalleonCore-*.AppImage`)
+6. Optional, für den Start bei der Anmeldung, **ohne** `sudo` (und nicht zusammen
+   mit einem nativen Paket): `./install-user-service.sh "$PWD"/GalleonCore-*.AppImage`
+   und dann `systemctl --user enable --now galleond.service`.

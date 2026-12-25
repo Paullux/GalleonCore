@@ -415,3 +415,20 @@ transferencias (incluidas las actualizaciones), no usuarios únicos.
 
 [Contribuir](CONTRIBUTING.md) · [Código de conducta](CODE_OF_CONDUCT.md) ·
 [Seguridad](SECURITY.md) · [Licencias](LICENSE.md).
+
+### AppImage
+
+El AppImage necesita un paso más: las reglas de acceso al teclado (udev).
+**Sin ellas, el AppImage no puede acceder al teclado.** Están en el archivo
+aparte `GalleonCore-host-integration.tar.gz` de la versión.
+
+1. Descarga el AppImage y el archivo de integración con el sistema en la misma carpeta.
+   Guarda el AppImage en un lugar estable: si lo mueves, repite el paso 6.
+2. `tar -xzf GalleonCore-host-integration.tar.gz`
+3. **Obligatorio:** `sudo ./install-hardware-rules.sh` (las reglas se aplican de
+   inmediato, no hace falta desconectar el teclado).
+4. `chmod +x GalleonCore-*.AppImage`
+5. `./GalleonCore-*.AppImage` (sin FUSE: `APPIMAGE_EXTRACT_AND_RUN=1 ./GalleonCore-*.AppImage`)
+6. Opcional, para iniciar al abrir sesión, **sin** `sudo` (y no junto con un
+   paquete nativo): `./install-user-service.sh "$PWD"/GalleonCore-*.AppImage`
+   y después `systemctl --user enable --now galleond.service`.

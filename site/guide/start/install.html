@@ -48,6 +48,16 @@
 <li>Look at the bar at the bottom of the window. If it says that galleond is not running, press “Start it”.</li>
 <li>To have galleond start at every login, run this command once in a terminal:<pre><code>systemctl --user enable --now galleond.service</code></pre></li></ol>
 <div class="callout linux"><p class="callout-title">Linux</p><p>The package does not enable the service for you, because a package cannot enable a user service. That is why the command above is needed once.</p></div>
+<h3>With the AppImage</h3>
+<p>The AppImage needs one extra step: the keyboard access rules (udev). <strong>Without them, the AppImage cannot access the keyboard.</strong> They come in the separate <em>Host integration</em> archive of the release.</p>
+<ol><li>Download the <strong>AppImage</strong> and the <strong>Host integration</strong> archive into the same folder. Keep the AppImage in a stable place (for example <code>~/Applications</code>): if you move it later, redo the last step.</li>
+<li>Extract the archive:<pre><code>tar -xzf GalleonCore-host-integration.tar.gz</code></pre></li>
+<li><strong>Required:</strong> install the keyboard access rules:<pre><code>sudo ./install-hardware-rules.sh</code></pre>The rules apply at once; there is no need to unplug the keyboard.</li>
+<li>Make the AppImage executable and run it:<pre><code>chmod +x GalleonCore-*.AppImage
+./GalleonCore-*.AppImage</code></pre>Without FUSE, start it with <code>APPIMAGE_EXTRACT_AND_RUN=1 ./GalleonCore-*.AppImage</code>.</li>
+<li><strong>Optional:</strong> start GalleonCore at every login. Run this <em>without</em> <code>sudo</code>:<pre><code>./install-user-service.sh "$PWD"/GalleonCore-*.AppImage
+systemctl --user enable --now galleond.service</code></pre></li></ol>
+<p>Do not do this if the package of your distribution is also installed: only one galleond service should be enabled.</p>
 <h2 id="windows-en">Windows</h2>
 <p>Choose the Setup (installer) or the portable ZIP.</p>
 <ul><li><strong>Setup</strong> installs Bosun and galleond for your user and, by default, starts both when you sign in (Bosun starts minimized, with an icon in the notification area).</li>
@@ -76,6 +86,16 @@
 <li>Regardez la barre en bas de la fenêtre. Si elle indique que galleond est arrêté, appuyez sur « Démarrer ».</li>
 <li>Pour que galleond démarre à chaque ouverture de session, lancez une fois cette commande dans un terminal :<pre><code>systemctl --user enable --now galleond.service</code></pre></li></ol>
 <div class="callout linux"><p class="callout-title">Spécifique Linux</p><p>Le paquet n’active pas le service à votre place, car un paquet ne peut pas activer un service utilisateur. C’est pourquoi la commande ci-dessus est nécessaire une fois.</p></div>
+<h3>Avec l’AppImage</h3>
+<p>L’AppImage demande une étape de plus : les règles d’accès au clavier (udev). <strong>Sans elles, l’AppImage n’a pas accès au clavier.</strong> Elles se trouvent dans l’archive séparée <em>Intégration système</em> de la release.</p>
+<ol><li>Téléchargez l’<strong>AppImage</strong> et l’archive <strong>Intégration système</strong> dans le même dossier. Gardez l’AppImage à un endroit stable (par exemple <code>~/Applications</code>) : si vous la déplacez ensuite, refaites la dernière étape.</li>
+<li>Extrayez l’archive :<pre><code>tar -xzf GalleonCore-host-integration.tar.gz</code></pre></li>
+<li><strong>Indispensable :</strong> installez les règles d’accès au clavier :<pre><code>sudo ./install-hardware-rules.sh</code></pre>Les règles s’appliquent tout de suite ; il n’est pas nécessaire de débrancher le clavier.</li>
+<li>Rendez l’AppImage exécutable et lancez-la :<pre><code>chmod +x GalleonCore-*.AppImage
+./GalleonCore-*.AppImage</code></pre>Sans FUSE, lancez-la avec <code>APPIMAGE_EXTRACT_AND_RUN=1 ./GalleonCore-*.AppImage</code>.</li>
+<li><strong>Facultatif :</strong> démarrer GalleonCore à chaque ouverture de session. Lancez ceci <em>sans</em> <code>sudo</code> :<pre><code>./install-user-service.sh "$PWD"/GalleonCore-*.AppImage
+systemctl --user enable --now galleond.service</code></pre></li></ol>
+<p>Ne le faites pas si le paquet de votre distribution est aussi installé : un seul service galleond doit être activé.</p>
 <h2 id="windows-fr">Windows</h2>
 <p>Choisissez le Setup (installateur) ou le ZIP portable.</p>
 <ul><li>Le <strong>Setup</strong> installe Bosun et galleond pour votre utilisateur et, par défaut, les démarre à l’ouverture de session (Bosun démarre réduit, avec une icône dans la zone de notification).</li>
@@ -104,6 +124,16 @@
 <li>Sehen Sie in die Leiste am unteren Fensterrand. Meldet sie, dass galleond nicht läuft, drücken Sie „Starten“.</li>
 <li>Damit galleond bei jeder Anmeldung startet, führen Sie einmal diesen Befehl in einem Terminal aus:<pre><code>systemctl --user enable --now galleond.service</code></pre></li></ol>
 <div class="callout linux"><p class="callout-title">Nur unter Linux</p><p>Das Paket aktiviert den Dienst nicht für Sie, weil ein Paket keinen Benutzerdienst aktivieren kann. Darum ist der Befehl oben einmal nötig.</p></div>
+<h3>Mit dem AppImage</h3>
+<p>Das AppImage braucht einen zusätzlichen Schritt: die Zugriffsregeln für die Tastatur (udev). <strong>Ohne sie hat das AppImage keinen Zugriff auf die Tastatur.</strong> Sie liegen im separaten Archiv <em>Host-Integration</em> der Veröffentlichung.</p>
+<ol><li>Laden Sie das <strong>AppImage</strong> und das Archiv <strong>Host-Integration</strong> in denselben Ordner herunter. Behalten Sie das AppImage an einem festen Ort (zum Beispiel <code>~/Applications</code>): Wenn Sie es später verschieben, wiederholen Sie den letzten Schritt.</li>
+<li>Entpacken Sie das Archiv:<pre><code>tar -xzf GalleonCore-host-integration.tar.gz</code></pre></li>
+<li><strong>Zwingend:</strong> Installieren Sie die Zugriffsregeln für die Tastatur:<pre><code>sudo ./install-hardware-rules.sh</code></pre>Die Regeln gelten sofort; die Tastatur muss nicht abgesteckt werden.</li>
+<li>Machen Sie das AppImage ausführbar und starten Sie es:<pre><code>chmod +x GalleonCore-*.AppImage
+./GalleonCore-*.AppImage</code></pre>Ohne FUSE starten Sie es mit <code>APPIMAGE_EXTRACT_AND_RUN=1 ./GalleonCore-*.AppImage</code>.</li>
+<li><strong>Optional:</strong> GalleonCore bei jeder Anmeldung starten. Führen Sie dies <em>ohne</em> <code>sudo</code> aus:<pre><code>./install-user-service.sh "$PWD"/GalleonCore-*.AppImage
+systemctl --user enable --now galleond.service</code></pre></li></ol>
+<p>Tun Sie das nicht, wenn auch das Paket Ihrer Distribution installiert ist: Es darf nur ein galleond-Dienst aktiviert sein.</p>
 <h2 id="windows-de">Windows</h2>
 <p>Wählen Sie das Setup (Installationsprogramm) oder das portable ZIP.</p>
 <ul><li>Das <strong>Setup</strong> installiert Bosun und galleond für Ihren Benutzer und startet beide standardmäßig bei der Anmeldung (Bosun startet minimiert, mit einem Symbol im Infobereich).</li>
@@ -132,6 +162,16 @@
 <li>Mire la barra inferior de la ventana. Si indica que galleond no está en marcha, pulse “Iniciar”.</li>
 <li>Para que galleond arranque en cada inicio de sesión, ejecute una vez este comando en una terminal:<pre><code>systemctl --user enable --now galleond.service</code></pre></li></ol>
 <div class="callout linux"><p class="callout-title">Solo en Linux</p><p>El paquete no activa el servicio por usted, porque un paquete no puede activar un servicio de usuario. Por eso hace falta el comando anterior una vez.</p></div>
+<h3>Con el AppImage</h3>
+<p>El AppImage necesita un paso más: las reglas de acceso al teclado (udev). <strong>Sin ellas, el AppImage no puede acceder al teclado.</strong> Están en el archivo aparte <em>Integración con el sistema</em> de la versión.</p>
+<ol><li>Descargue el <strong>AppImage</strong> y el archivo <strong>Integración con el sistema</strong> en la misma carpeta. Guarde el AppImage en un lugar estable (por ejemplo <code>~/Applications</code>): si lo mueve después, repita el último paso.</li>
+<li>Extraiga el archivo:<pre><code>tar -xzf GalleonCore-host-integration.tar.gz</code></pre></li>
+<li><strong>Obligatorio:</strong> instale las reglas de acceso al teclado:<pre><code>sudo ./install-hardware-rules.sh</code></pre>Las reglas se aplican de inmediato; no hace falta desconectar el teclado.</li>
+<li>Haga ejecutable el AppImage y ejecútelo:<pre><code>chmod +x GalleonCore-*.AppImage
+./GalleonCore-*.AppImage</code></pre>Sin FUSE, inícielo con <code>APPIMAGE_EXTRACT_AND_RUN=1 ./GalleonCore-*.AppImage</code>.</li>
+<li><strong>Opcional:</strong> iniciar GalleonCore en cada inicio de sesión. Ejecute esto <em>sin</em> <code>sudo</code>:<pre><code>./install-user-service.sh "$PWD"/GalleonCore-*.AppImage
+systemctl --user enable --now galleond.service</code></pre></li></ol>
+<p>No lo haga si el paquete de su distribución también está instalado: solo debe estar activado un servicio galleond.</p>
 <h2 id="windows-es">Windows</h2>
 <p>Elija el Setup (instalador) o el ZIP portátil.</p>
 <ul><li>El <strong>Setup</strong> instala Bosun y galleond para su usuario y, de forma predeterminada, los inicia al abrir sesión (Bosun arranca minimizado, con un icono en el área de notificación).</li>

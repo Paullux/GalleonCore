@@ -7,6 +7,16 @@
 <li>Sehen Sie in die Leiste am unteren Fensterrand. Meldet sie, dass galleond nicht läuft, drücken Sie „Starten“.</li>
 <li>Damit galleond bei jeder Anmeldung startet, führen Sie einmal diesen Befehl in einem Terminal aus:<pre><code>systemctl --user enable --now galleond.service</code></pre></li></ol>
 <div class="callout linux"><p class="callout-title">Nur unter Linux</p><p>Das Paket aktiviert den Dienst nicht für Sie, weil ein Paket keinen Benutzerdienst aktivieren kann. Darum ist der Befehl oben einmal nötig.</p></div>
+<h3>Mit dem AppImage</h3>
+<p>Das AppImage braucht einen zusätzlichen Schritt: die Zugriffsregeln für die Tastatur (udev). <strong>Ohne sie hat das AppImage keinen Zugriff auf die Tastatur.</strong> Sie liegen im separaten Archiv <em>Host-Integration</em> der Veröffentlichung.</p>
+<ol><li>Laden Sie das <strong>AppImage</strong> und das Archiv <strong>Host-Integration</strong> in denselben Ordner herunter. Behalten Sie das AppImage an einem festen Ort (zum Beispiel <code>~/Applications</code>): Wenn Sie es später verschieben, wiederholen Sie den letzten Schritt.</li>
+<li>Entpacken Sie das Archiv:<pre><code>tar -xzf GalleonCore-host-integration.tar.gz</code></pre></li>
+<li><strong>Zwingend:</strong> Installieren Sie die Zugriffsregeln für die Tastatur:<pre><code>sudo ./install-hardware-rules.sh</code></pre>Die Regeln gelten sofort; die Tastatur muss nicht abgesteckt werden.</li>
+<li>Machen Sie das AppImage ausführbar und starten Sie es:<pre><code>chmod +x GalleonCore-*.AppImage
+./GalleonCore-*.AppImage</code></pre>Ohne FUSE starten Sie es mit <code>APPIMAGE_EXTRACT_AND_RUN=1 ./GalleonCore-*.AppImage</code>.</li>
+<li><strong>Optional:</strong> GalleonCore bei jeder Anmeldung starten. Führen Sie dies <em>ohne</em> <code>sudo</code> aus:<pre><code>./install-user-service.sh "$PWD"/GalleonCore-*.AppImage
+systemctl --user enable --now galleond.service</code></pre></li></ol>
+<p>Tun Sie das nicht, wenn auch das Paket Ihrer Distribution installiert ist: Es darf nur ein galleond-Dienst aktiviert sein.</p>
 <h2>Windows</h2>
 <p>Wählen Sie das Setup (Installationsprogramm) oder das portable ZIP.</p>
 <ul><li>Das <strong>Setup</strong> installiert Bosun und galleond für Ihren Benutzer und startet beide standardmäßig bei der Anmeldung (Bosun startet minimiert, mit einem Symbol im Infobereich).</li>

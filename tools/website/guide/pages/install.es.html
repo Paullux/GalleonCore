@@ -7,6 +7,16 @@
 <li>Mire la barra inferior de la ventana. Si indica que galleond no está en marcha, pulse “Iniciar”.</li>
 <li>Para que galleond arranque en cada inicio de sesión, ejecute una vez este comando en una terminal:<pre><code>systemctl --user enable --now galleond.service</code></pre></li></ol>
 <div class="callout linux"><p class="callout-title">Solo en Linux</p><p>El paquete no activa el servicio por usted, porque un paquete no puede activar un servicio de usuario. Por eso hace falta el comando anterior una vez.</p></div>
+<h3>Con el AppImage</h3>
+<p>El AppImage necesita un paso más: las reglas de acceso al teclado (udev). <strong>Sin ellas, el AppImage no puede acceder al teclado.</strong> Están en el archivo aparte <em>Integración con el sistema</em> de la versión.</p>
+<ol><li>Descargue el <strong>AppImage</strong> y el archivo <strong>Integración con el sistema</strong> en la misma carpeta. Guarde el AppImage en un lugar estable (por ejemplo <code>~/Applications</code>): si lo mueve después, repita el último paso.</li>
+<li>Extraiga el archivo:<pre><code>tar -xzf GalleonCore-host-integration.tar.gz</code></pre></li>
+<li><strong>Obligatorio:</strong> instale las reglas de acceso al teclado:<pre><code>sudo ./install-hardware-rules.sh</code></pre>Las reglas se aplican de inmediato; no hace falta desconectar el teclado.</li>
+<li>Haga ejecutable el AppImage y ejecútelo:<pre><code>chmod +x GalleonCore-*.AppImage
+./GalleonCore-*.AppImage</code></pre>Sin FUSE, inícielo con <code>APPIMAGE_EXTRACT_AND_RUN=1 ./GalleonCore-*.AppImage</code>.</li>
+<li><strong>Opcional:</strong> iniciar GalleonCore en cada inicio de sesión. Ejecute esto <em>sin</em> <code>sudo</code>:<pre><code>./install-user-service.sh "$PWD"/GalleonCore-*.AppImage
+systemctl --user enable --now galleond.service</code></pre></li></ol>
+<p>No lo haga si el paquete de su distribución también está instalado: solo debe estar activado un servicio galleond.</p>
 <h2>Windows</h2>
 <p>Elija el Setup (instalador) o el ZIP portátil.</p>
 <ul><li>El <strong>Setup</strong> instala Bosun y galleond para su usuario y, de forma predeterminada, los inicia al abrir sesión (Bosun arranca minimizado, con un icono en el área de notificación).</li>
