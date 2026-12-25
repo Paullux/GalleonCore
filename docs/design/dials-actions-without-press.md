@@ -14,7 +14,7 @@ Design reference for the "Actions sans appui" section planned for the Dials tab 
 - Left dial: a "system volume" checkbox. Right dial: three independent checkboxes (main monitor through DDC/CI, module, RGB part), each with the current level on the right.
 - At the first notch of the right dial the selected targets align on their lowest level; then the common level moves by steps of 10 points.
 - Two simulation-only checkboxes (monitor without DDC/CI, 24-hour RGB curve active) to test the unavailable cases without hardware.
-- Placement: **below** the existing ring settings of the tab, not above them as in the mockup.
+- Placement: **above** the existing ring settings of the tab, as in the mockup (decided by the owner on 25 December 2026, after first saying below).
 
 ## Provenance (as `ASSETS.md` asks)
 
