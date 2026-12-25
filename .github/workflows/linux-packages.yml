@@ -6,10 +6,10 @@ on:
   workflow_call:
   workflow_dispatch:
   pull_request:
-    paths-ignore: ["site/**"]
+    paths-ignore: ["site/**", "ROADMAP.md", "docs/ROADMAP.md", "README.md", "README.fr.md", "README.de.md", "README.es.md"]
   push:
     branches: [main]
-    paths-ignore: ["site/**"]
+    paths-ignore: ["site/**", "ROADMAP.md", "docs/ROADMAP.md", "README.md", "README.fr.md", "README.de.md", "README.es.md"]
 permissions:
   contents: read
 concurrency:

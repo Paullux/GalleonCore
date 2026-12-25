@@ -91,7 +91,7 @@ class CiFile(unittest.TestCase):
 
     def test_lint_waits_for_the_parts_and_fails_when_one_failed(self) -> None:
         lint = self.ci[self.ci.index("\n  lint:\n"):]
-        self.assertIn("needs: clang-tidy", lint)
+        self.assertRegex(lint, r"needs: \[(scope, )?clang-tidy(, scope)?\]")  # still waits for every part; `scope` is the documentation-only decision
         self.assertIn("if: ${{ always() }}", lint)  # without it a failed part would skip `lint`, which counts as passed
         self.assertIn("needs.clang-tidy.result != 'success'", lint)
         self.assertRegex(lint, r"needs\.clang-tidy\.result != 'success'\s*\n\s+run: \|\s*\n[^\n]*\n\s+exit 1")

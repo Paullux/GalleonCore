@@ -51,6 +51,7 @@ Two kinds of runs, never confused:
 - Reused results are never stale: the build tree is incremental by file dates; a test result is reused only while its program, the shared libraries and the widgets it reads are byte for byte the same as when it passed (a failed test stays out of date until it passes); a clang-tidy result only for the same tool version, the same `.clang-tidy` and the same preprocessed file; `--no-cache` ignores them.
 - Limits of the targeted selection: it follows the build graph, so it does not see a test that depends on another program, the session bus, files outside the repository or an order of execution. That is what `batch` and `full` are for. Say in the report what was verified in a targeted way and what passed in full.
 - The decisions of the tool are tested: `python3 -m unittest discover -s tools -p 'test_*.py'`.
+- **CI proportionate to the change.** A pull request whose every file is a Markdown file or is under `docs/` skips the builds, tests, fuzzing and clang-tidy of the CI (`tools/ci/changed_scope.py`, job `scope` of `ci.yml`). The required checks `GCC`, `Clang + ASan/UBSan` and `lint` still run under their names (only their heavy steps are skipped), and `lint` always runs in full. Anything else, a mixed change, a push to `main` and a release always run everything; any doubt does too. Keep the three required names, never skip a job as a whole, and keep the decision tested.
 
 ## Build and check (by hand)
 ```sh

@@ -2,14 +2,16 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 name: Windows desktop
+# Not a required check: it skips the website and the notes that no package contains (the roadmaps and the READMEs), and nothing else. `docs/**` is NOT
+# skipped: three of its files are copied into the package below. See tools/ci/changed_scope.py for the sorting of the required checks.
 on:
   workflow_call:
   workflow_dispatch:
   push:
     branches: [main]
-    paths-ignore: ["site/**"]
+    paths-ignore: ["site/**", "ROADMAP.md", "docs/ROADMAP.md", "README.md", "README.fr.md", "README.de.md", "README.es.md"]
   pull_request:
-    paths-ignore: ["site/**"]
+    paths-ignore: ["site/**", "ROADMAP.md", "docs/ROADMAP.md", "README.md", "README.fr.md", "README.de.md", "README.es.md"]
 permissions:
   contents: read
 concurrency:
