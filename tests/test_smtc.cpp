@@ -11,6 +11,7 @@
 #include <thread>
 #include <limits>
 #include <mutex>
+#include <optional>
 #include <stdexcept>
 #include <vector>
 
@@ -24,6 +25,7 @@ struct SessionState
     std::vector<SmtcCommand> commands;
     bool fail = false;
     bool failAudio = false;
+    int volumeLevel = 40; // what the fake output reports after a Volume command
     std::atomic<bool> blockCommand = false;
     std::atomic<bool> enteredCommand = false;
     std::atomic<bool> started = false;
@@ -41,7 +43,7 @@ public:
         if (m_state->fail) throw std::runtime_error("disconnected");
         return m_state->snapshot;
     }
-    void command(const SmtcCommand &command) override
+    std::optional<int> command(const SmtcCommand &command) override
     {
         m_state->enteredCommand = true;
         while (m_state->blockCommand.load())
@@ -50,6 +52,9 @@ public:
         m_state->commands.push_back(command);
         if (m_state->failAudio && (command.action == SmtcAction::Volume || command.action == SmtcAction::Mute))
             throw std::runtime_error("audio output removed");
+        if (command.action == SmtcAction::Volume)
+            return m_state->volumeLevel;
+        return std::nullopt;
     }
 private:
     std::shared_ptr<SessionState> m_state;
@@ -225,6 +230,56 @@ private Q_SLOTS:
         QCOMPARE(state->commands[0].action, SmtcAction::Volume);
         QCOMPARE(state->commands[0].value, -7);
         QCOMPARE(state->commands[1].action, SmtcAction::Mute);
+    }
+
+    void aVolumeCommandReportsTheLevelNowInForceToTheScreen()
+    {
+        auto state = std::make_shared<SessionState>();
+        state->volumeLevel = 63;
+        const auto controller = std::make_unique<SmtcController>(std::make_unique<FakeSession>(state));
+        QTRY_VERIFY(state->started.load());
+        QSignalSpy level(controller.get(), &MediaController::volumeChanged);
+        controller->changeVolume(3);
+        QTRY_COMPARE_WITH_TIMEOUT(level.count(), 1, 3000);
+        QCOMPARE(level.first().first().toInt(), 63);
+    }
+
+    void aLevelOutsideZeroToHundredIsKeptInRange()
+    {
+        auto state = std::make_shared<SessionState>();
+        state->volumeLevel = 250;
+        const auto controller = std::make_unique<SmtcController>(std::make_unique<FakeSession>(state));
+        QTRY_VERIFY(state->started.load());
+        QSignalSpy level(controller.get(), &MediaController::volumeChanged);
+        controller->changeVolume(1);
+        QTRY_COMPARE_WITH_TIMEOUT(level.count(), 1, 3000);
+        QCOMPARE(level.first().first().toInt(), 100);
+    }
+
+    void muteAndPlayerCommandsReportNoLevel()
+    {
+        auto state = std::make_shared<SessionState>();
+        state->snapshot = playing();
+        const auto controller = std::make_unique<SmtcController>(std::make_unique<FakeSession>(state));
+        QTRY_VERIFY(state->started.load());
+        QTRY_COMPARE(controller->state(), MediaController::State::Playing);
+        const QSignalSpy level(controller.get(), &MediaController::volumeChanged);
+        controller->toggleMute();
+        controller->playPause();
+        QTest::qWait(300);
+        QCOMPARE(level.count(), 0);
+    }
+
+    void aFailedVolumeCommandReportsNoLevel()
+    {
+        auto state = std::make_shared<SessionState>();
+        state->failAudio = true;
+        const auto controller = std::make_unique<SmtcController>(std::make_unique<FakeSession>(state));
+        QTRY_VERIFY(state->started.load());
+        const QSignalSpy level(controller.get(), &MediaController::volumeChanged);
+        controller->changeVolume(5);
+        QTest::qWait(300);
+        QCOMPARE(level.count(), 0);
     }
 
     void anAudioFailureDoesNotClearThePlayerOrDropTheNextCommand()

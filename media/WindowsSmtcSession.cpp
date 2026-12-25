@@ -19,6 +19,7 @@
 #include <algorithm>
 #include <chrono>
 #include <limits>
+#include <optional>
 #include <stdexcept>
 
 namespace galleond {
@@ -125,20 +126,19 @@ public:
         }
     }
 
-    void command(const SmtcCommand &command) override
+    std::optional<int> command(const SmtcCommand &command) override
     {
         try {
             if (command.action == SmtcAction::Volume || command.action == SmtcAction::Mute) {
                 auto endpoint = createDefaultAudioEndpoint();
                 if (command.action == SmtcAction::Volume)
-                    changeEndpointVolume(*endpoint, command.value);
-                else
-                    toggleEndpointMute(*endpoint);
-                return;
+                    return changeEndpointVolume(*endpoint, command.value);
+                toggleEndpointMute(*endpoint);
+                return std::nullopt;
             }
             if (!m_manager || !m_current || command.session != m_generation
                 || m_manager.GetCurrentSession() != m_current)
-                return;
+                return std::nullopt;
             const auto info = m_current.GetPlaybackInfo();
             const auto controls = info.Controls();
             switch (command.action) {
@@ -202,6 +202,7 @@ public:
                 }
                 break;
             }
+            return std::nullopt; // only a volume command has a level to report
         } catch (const winrt::hresult_error &) {
             throw std::runtime_error("SMTC command failed");
         }

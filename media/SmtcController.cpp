@@ -107,8 +107,11 @@ void SmtcController::run(std::stop_token stop)
                 if (stop.stop_requested())
                     break;
                 try {
-                    m_session->command(command);
+                    const std::optional<int> level = m_session->command(command);
                     commandFailed = false;
+                    if (level)
+                        QMetaObject::invokeMethod(this, [this, percent = std::clamp(*level, 0, 100)] { Q_EMIT volumeChanged(percent); },
+                                                  Qt::QueuedConnection);
                 } catch (const std::exception &) {
                     if (!commandFailed)
                         qWarning() << "galleond: Windows media/audio command unavailable";

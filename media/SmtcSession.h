@@ -7,6 +7,7 @@
 
 #include <cstdint>
 #include <memory>
+#include <optional>
 
 namespace galleond {
 
@@ -36,7 +37,9 @@ public:
     virtual void start() {}
     virtual void stop() noexcept {}
     [[nodiscard]] virtual SmtcSnapshot read() = 0;
-    virtual void command(const SmtcCommand &command) = 0;
+    // Runs one command. After a Volume command it returns the level now in force, 0 to 100, so that the screen can
+    // show it; for any other command, and when the level is unknown, it returns nothing.
+    virtual std::optional<int> command(const SmtcCommand &command) = 0;
 };
 
 [[nodiscard]] std::unique_ptr<SmtcSession> createNativeSmtcSession();
