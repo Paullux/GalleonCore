@@ -151,6 +151,9 @@ public Q_SLOTS:
     // Shows this wallpaper (a catalog name such as "manga-classic/manga-classic-01.jpg").
     // False if the name is unknown or the frame could not be drawn.
     bool SetWallpaper(const QString &name);
+    // Shows a level (0 to 100, clamped) over the screen for a moment, under the name `label` that the caller wrote in its own language
+    // ("Volume"). The volume dial uses it today; the brightness dial will. Every call keeps it on the screen a little longer.
+    void showLevel(const QString &label, int percent);
     // Stops drawing; the screen keeps what it shows.
     void ClearWallpaper();
     [[nodiscard]] QStringList Wallpapers() const;
@@ -235,8 +238,9 @@ private:
     bool m_holding = false;
     void startHold();
     [[nodiscard]] QString choosingLabel();
-    int m_volume = -1;    // the level shown over the screen, -1 = none
-    QTimer m_volumeTimer; // takes the level off the screen again
+    int m_level = -1;     // the level shown over the screen, -1 = none
+    QString m_levelLabel; // what it is the level of, written in the daemon ("Volume")
+    QTimer m_levelTimer;  // takes the level off the screen again
     int m_countdown = 0; // seconds left of the validation, shown over the wallpaper; 0 = none
     QTimer m_previewTimer; // groups the wallpaper steps of a turning dial into few pictures
     void showStepped();
