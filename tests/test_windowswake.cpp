@@ -39,8 +39,11 @@ private Q_SLOTS:
         config.videos = QStringList{clip.fileName()};
         saver.setConfig(config, dir.path());
         saver.setIdleTimeoutMs(50);
-        QTRY_VERIFY_WITH_TIMEOUT(saver.isActive(), 5000);
-        QTRY_VERIFY_WITH_TIMEOUT(!observed->writes.empty(), 5000);
+        // Starting the decoder and drawing the first picture takes seconds on a loaded machine under the sanitizers (6.6 s were measured once on a
+        // development PC, with the limit at 5 s): the wait is long, and costs nothing when it is not needed. The wake below keeps its own, tight limit.
+        constexpr int StartupTimeoutMs = 20000;
+        QTRY_VERIFY_WITH_TIMEOUT(saver.isActive(), StartupTimeoutMs);
+        QTRY_VERIFY_WITH_TIMEOUT(!observed->writes.empty(), StartupTimeoutMs);
         saver.setIdleTimeoutMs(60000);
         QElapsedTimer elapsed;
         elapsed.start();
