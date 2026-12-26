@@ -63,6 +63,7 @@ add_library(galleond_core STATIC
     KeysFxLibrary.h KeysFxLibrary.cpp
     KeysFxEdit.h KeysFxEdit.cpp
     RingSettings.h RingSettings.cpp
+    DialLevels.h DialLevels.cpp
     DaemonMode.h DaemonMode.cpp
     LightingRestore.h LightingRestore.cpp
     NightMode.h NightMode.cpp

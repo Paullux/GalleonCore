@@ -1,0 +1,345 @@
+// SPDX-FileCopyrightText: 2026 Paul Woisard
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+// "Actions without a press" of the Dials tab, as a SIMULATION (`bosun --simulate-dials`): the left dial changes a volume, the right dial the brightness of the
+// ticked targets together. Everything lives in memory in DialActionsSimulation: no device is read or written, no file saved (design:
+// docs/design/dials-actions-without-press.md). QML only draws and forwards the clicks; the rules are galleond::turnBrightness.
+pragma ComponentBehavior: Bound
+
+import QtQuick
+
+Column {
+    id: panel
+    property var sim: null // the DialActionsSimulation
+    spacing: 12
+
+    // A checkbox with a short description under it and, on the right, a level.
+    component Check: Item {
+        id: check
+        property string label: ""
+        property string hint: ""
+        property bool ticked: false
+        property bool usable: true
+        property int level: -1 // shown on the right when 0 or more
+        signal toggled()
+        width: parent ? parent.width : 300
+        height: box.height + hintText.height + 8
+        opacity: usable ? 1 : 0.55
+        activeFocusOnTab: usable
+        Accessible.role: Accessible.CheckBox
+        Accessible.name: label
+        Accessible.checkable: true
+        Accessible.checked: ticked
+        Accessible.onPressAction: if (usable) toggled()
+        Keys.onSpacePressed: if (usable) toggled()
+        Row {
+            id: box
+            spacing: 10
+            Rectangle {
+                width: 20
+                height: 20
+                radius: 3
+                color: check.ticked ? "#2e7d32" : "#202a38"
+                border.color: check.activeFocus ? "#ffb74d" : "#6d737c"
+                Text {
+                    anchors.centerIn: parent
+                    textFormat: Text.PlainText
+                    color: "white"
+                    text: check.ticked ? "✓" : ""
+                }
+            }
+            Text {
+                width: check.width - 30 - levelText.width
+                wrapMode: Text.Wrap
+                textFormat: Text.PlainText
+                color: "white"
+                font.pixelSize: 14
+                text: check.label
+            }
+        }
+        Text {
+            id: levelText
+            anchors.right: parent.right
+            textFormat: Text.PlainText
+            visible: check.level >= 0
+            color: "#9aa0a6"
+            font.pixelSize: 13
+            text: check.level >= 0 ? check.level + " %" : ""
+        }
+        Text {
+            id: hintText
+            anchors.top: box.bottom
+            anchors.topMargin: 4
+            x: 30
+            width: check.width - 30
+            wrapMode: Text.Wrap
+            textFormat: Text.PlainText
+            color: "#9aa0a6"
+            font.pixelSize: 13
+            text: check.hint
+        }
+        MouseArea {
+            anchors.fill: parent
+            enabled: check.usable
+            onClicked: { check.forceActiveFocus(); check.toggled() }
+        }
+    }
+
+    // One dial of the preview: a ring of light around a knob, and two buttons that turn it.
+    component Dial: Column {
+        id: dial
+        property string title: ""
+        property color ringColor: "white"
+        property string minusName: ""
+        property string plusName: ""
+        property string minusObject: ""
+        property string plusObject: ""
+        signal turned(int notches)
+        spacing: 6
+        Text {
+            anchors.horizontalCenter: parent.horizontalCenter
+            textFormat: Text.PlainText
+            color: "#9aa0a6"
+            font.pixelSize: 13
+            text: dial.title
+        }
+        Rectangle {
+            anchors.horizontalCenter: parent.horizontalCenter
+            width: 64
+            height: 64
+            radius: 32
+            color: "#2a2c30"
+            border.color: dial.ringColor
+            border.width: 4
+            Rectangle {
+                anchors.centerIn: parent
+                width: 36
+                height: 36
+                radius: 18
+                color: "#3a3f47"
+            }
+        }
+        Row {
+            anchors.horizontalCenter: parent.horizontalCenter
+            spacing: 8
+            Pill {
+                objectName: dial.minusObject
+                text: "−"
+                Accessible.name: dial.minusName
+                onClicked: dial.turned(-1)
+            }
+            Pill {
+                objectName: dial.plusObject
+                text: "+"
+                Accessible.name: dial.plusName
+                onClicked: dial.turned(1)
+            }
+        }
+    }
+
+    Text {
+        color: "white"
+        font.pixelSize: 16
+        font.bold: true
+        text: qsTr("Actions without a press")
+    }
+    Text {
+        width: parent.width
+        wrapMode: Text.Wrap
+        color: "#9aa0a6"
+        font.pixelSize: 14
+        text: qsTr("Turn the dials directly, without pressing them. The actions with a press stay unchanged.")
+    }
+    Text {
+        width: parent.width
+        wrapMode: Text.Wrap
+        color: "#ffb74d"
+        font.pixelSize: 14
+        text: qsTr("Simulation: nothing is changed on your computer, the module or the keyboard.")
+    }
+    Row {
+        width: parent.width
+        spacing: 16
+        Column {
+            width: (parent.width - 33) / 2
+            spacing: 8
+            Text {
+                color: "white"
+                font.pixelSize: 14
+                font.bold: true
+                text: qsTr("Left dial: volume")
+            }
+            Check {
+                objectName: "actionsVolume"
+                label: qsTr("Set the system volume")
+                hint: qsTr("Default audio output, even with no media player open.")
+                ticked: panel.sim !== null && panel.sim.volumeTicked
+                onToggled: panel.sim.volumeTicked = !panel.sim.volumeTicked
+            }
+            Text {
+                width: parent.width
+                wrapMode: Text.Wrap
+                color: "#9aa0a6"
+                font.pixelSize: 13
+                text: qsTr("The volume level is shown on the LCD screen while you turn the dial.")
+            }
+        }
+        Rectangle {
+            width: 1
+            height: parent.height
+            color: "#3d4044"
+        }
+        Column {
+            width: (parent.width - 33) / 2
+            spacing: 8
+            Text {
+                color: "white"
+                font.pixelSize: 14
+                font.bold: true
+                text: qsTr("Right dial: brightness")
+            }
+            Check {
+                objectName: "actionsMonitor"
+                label: qsTr("Set the brightness of the main screen")
+                hint: panel.sim !== null && panel.sim.monitorAnswers ? qsTr("DDC/CI control available.") : qsTr("Not available: this screen does not answer DDC/CI.")
+                usable: panel.sim !== null && panel.sim.monitorAnswers
+                ticked: panel.sim !== null && panel.sim.monitorTicked
+                level: panel.sim !== null ? panel.sim.monitorLevel : -1
+                onToggled: panel.sim.monitorTicked = !panel.sim.monitorTicked
+            }
+            Check {
+                objectName: "actionsModule"
+                label: qsTr("Set the brightness of the module")
+                hint: qsTr("LCD screen, LCD keys and lit rings.")
+                ticked: panel.sim !== null && panel.sim.moduleTicked
+                level: panel.sim !== null ? panel.sim.moduleLevel : -1
+                onToggled: panel.sim.moduleTicked = !panel.sim.moduleTicked
+            }
+            Check {
+                objectName: "actionsRgb"
+                label: qsTr("Set the brightness of the RGB part")
+                hint: panel.sim !== null && panel.sim.rgbAvailable ? qsTr("Keyboard lighting, outside the 24-hour brightness curve.") : qsTr("Not available while the 24-hour brightness curve is on.")
+                usable: panel.sim !== null && panel.sim.rgbAvailable
+                ticked: panel.sim !== null && panel.sim.rgbTicked
+                level: panel.sim !== null ? panel.sim.rgbLevel : -1
+                onToggled: panel.sim.rgbTicked = !panel.sim.rgbTicked
+            }
+            Text {
+                width: parent.width
+                wrapMode: Text.Wrap
+                color: "#9aa0a6"
+                font.pixelSize: 13
+                text: qsTr("At the first notch, the chosen targets go to their lowest level. Then they change together by steps of 10 points.")
+            }
+        }
+    }
+    Rectangle {
+        width: parent.width
+        height: previewRow.height + 24
+        color: "#16181b"
+        border.color: "#3d4044"
+        radius: 4
+        Row {
+            id: previewRow
+            anchors.centerIn: parent
+            spacing: 28
+            Dial {
+                title: qsTr("Left dial")
+                ringColor: "#2e7d32"
+                minusObject: "leftDialMinus"
+                plusObject: "leftDialPlus"
+                minusName: qsTr("Turn the left dial down")
+                plusName: qsTr("Turn the left dial up")
+                onTurned: notches => panel.sim.turnLeft(notches)
+            }
+            Rectangle {
+                objectName: "lcdPreview"
+                width: 230
+                height: 118
+                color: "#05070a"
+                border.color: "#5a5f66"
+                border.width: 3
+                radius: 4
+                Text {
+                    objectName: "lcdHint"
+                    anchors.centerIn: parent
+                    width: parent.width - 24
+                    horizontalAlignment: Text.AlignHCenter
+                    wrapMode: Text.Wrap
+                    visible: panel.sim === null || panel.sim.lcdLevel < 0
+                    textFormat: Text.PlainText
+                    color: "#6d737c"
+                    font.pixelSize: 13
+                    text: qsTr("Turn a dial to see its level here.")
+                }
+                Column {
+                    anchors.centerIn: parent
+                    width: parent.width - 24
+                    spacing: 6
+                    visible: panel.sim !== null && panel.sim.lcdLevel >= 0
+                    Text {
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        textFormat: Text.PlainText
+                        color: "white"
+                        font.pixelSize: 13
+                        text: panel.sim !== null ? panel.sim.lcdLabel : ""
+                    }
+                    Text {
+                        objectName: "lcdLevel"
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        textFormat: Text.PlainText
+                        color: "white"
+                        font.pixelSize: 34
+                        font.bold: true
+                        text: panel.sim !== null && panel.sim.lcdLevel >= 0 ? panel.sim.lcdLevel + " %" : ""
+                    }
+                    Rectangle {
+                        width: parent.width
+                        height: 8
+                        radius: 4
+                        color: "#33ffffff"
+                        Rectangle {
+                            width: parent.width * Math.min(100, Math.max(0, panel.sim !== null ? panel.sim.lcdLevel : 0)) / 100
+                            height: parent.height
+                            radius: 4
+                            color: "#ffb74d"
+                        }
+                    }
+                }
+            }
+            Dial {
+                title: qsTr("Right dial")
+                ringColor: "white"
+                minusObject: "rightDialMinus"
+                plusObject: "rightDialPlus"
+                minusName: qsTr("Turn the right dial down")
+                plusName: qsTr("Turn the right dial up")
+                onTurned: notches => panel.sim.turnRight(notches)
+            }
+        }
+    }
+    Text {
+        width: parent.width
+        wrapMode: Text.Wrap
+        color: "#9aa0a6"
+        font.pixelSize: 13
+        text: qsTr("Interactive preview of the LCD screen and the dials (simulation).")
+    }
+    Row {
+        spacing: 24
+        Check {
+            objectName: "simMonitorAnswers"
+            width: 280
+            label: qsTr("Simulate a DDC/CI compatible screen")
+            ticked: panel.sim !== null && panel.sim.monitorAnswers
+            onToggled: panel.sim.monitorAnswers = !panel.sim.monitorAnswers
+        }
+        Check {
+            objectName: "simRgbCurve"
+            width: 280
+            label: qsTr("Simulate an active 24-hour RGB curve")
+            ticked: panel.sim !== null && panel.sim.rgbCurveOn
+            onToggled: panel.sim.rgbCurveOn = !panel.sim.rgbCurveOn
+        }
+    }
+}

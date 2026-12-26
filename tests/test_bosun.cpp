@@ -7,6 +7,7 @@
 #include "LanguageSettings.h"
 #include "DaemonStatus.h"
 #include "AppearanceStore.h"
+#include "DialActionsSimulation.h"
 #include "RingStore.h"
 #include "KeyCalibration.h"
 #include "KeyGlowStore.h"
@@ -4281,6 +4282,108 @@ QtObject {
         QVERIFY(effects.stop().isEmpty());
         QTRY_VERIFY_WITH_TIMEOUT(!previewer.loaded(), 3000);
         QTRY_VERIFY_WITH_TIMEOUT(root->property("lampColors").toMap().constBegin().value().toString() == QStringLiteral("#c80000"), 3000);
+    }
+
+    void theActionsWithoutAPressAreOnlyASimulationInMemory()
+    {
+        // The simulation behind the section: the example of the owner's mockup (volume 45 %, monitor 80 %, module 50 %, keyboard lighting 20 %).
+        bosun::DialActionsSimulation sim;
+        QCOMPARE(sim.volume(), 45);
+        QCOMPARE(sim.monitorLevel(), 80);
+        QCOMPARE(sim.moduleLevel(), 50);
+        QCOMPARE(sim.rgbLevel(), 20);
+        QCOMPARE(sim.lcdLevel(), -1); // the LCD shows nothing before a dial is turned
+        QVERIFY(sim.lcdLabel().isEmpty());
+
+        sim.turnLeft(3); // the volume moves by 2 points a notch
+        QCOMPARE(sim.volume(), 51);
+        QCOMPARE(sim.lcdLevel(), 51);
+        QCOMPARE(sim.lcdLabel(), QStringLiteral("Volume"));
+
+        sim.turnRight(1); // the first notch aligns the three on the lowest (the keyboard lighting, 20 %), without stepping
+        QCOMPARE(sim.monitorLevel(), 20);
+        QCOMPARE(sim.moduleLevel(), 20);
+        QCOMPARE(sim.rgbLevel(), 20);
+        QCOMPARE(sim.lcdLabel(), QStringLiteral("Brightness"));
+        QCOMPARE(sim.lcdLevel(), 20);
+        sim.turnRight(2); // then steps of 10 points
+        QCOMPARE(sim.moduleLevel(), 40);
+
+        sim.setRgbCurveOn(true); // under the 24-hour curve the keyboard lighting is out of it
+        QVERIFY(!sim.rgbAvailable());
+        sim.turnRight(1); // aligned again on the lowest of the two left (both at 40)
+        sim.turnRight(1);
+        QCOMPARE(sim.moduleLevel(), 50);
+        QCOMPARE(sim.rgbLevel(), 40); // untouched
+        sim.setMonitorAnswers(false); // no DDC/CI: only the module is left
+        QCOMPARE(sim.monitorLevel(), 50);
+        sim.turnRight(-2); // the monitor stopped answering: aligned again on the module (50), then one step down
+        QCOMPARE(sim.moduleLevel(), 40);
+        QCOMPARE(sim.monitorLevel(), 50);
+
+        sim.setModuleTicked(false); // nothing takes part: the right dial does nothing
+        const int before = sim.moduleLevel();
+        sim.turnRight(3);
+        QCOMPARE(sim.moduleLevel(), before);
+        sim.setVolumeTicked(false); // and the left dial does nothing when the volume is not ticked
+        const int volume = sim.volume();
+        sim.turnLeft(5);
+        QCOMPARE(sim.volume(), volume);
+    }
+
+    void theActionsWithoutAPressAreOfferedOnlyWhenTheSimulationIsGivenAndChangeNothingOnDisk()
+    {
+        const QTemporaryDir dir;
+        const QString file = dir.filePath("pages.json");
+        QVERIFY(writeFile(file, twoThemes()));
+        const bosun::BosunBackend backend(file);
+        const bosun::DaemonStatus daemon("/nonexistent/systemctl");
+        const QString ringsFile = dir.filePath("dial-rings.json");
+        const bosun::RingStore rings(ringsFile);
+        const bosun::WallpaperLibrary library({.roots = {}, .userRoot = dir.filePath("own"), .settingsFile = dir.filePath("galleond.conf")});
+        const QStringList before = QDir(dir.path()).entryList(QDir::Files | QDir::NoDotAndDotDot, QDir::Name);
+
+        for (const bool simulating : {false, true}) {
+            QQmlApplicationEngine engine;
+            engine.addImageProvider(QStringLiteral("tiles"), new bosun::TileProvider(&backend));
+            engine.addImageProvider(QStringLiteral("wallpapers"), new bosun::WallpaperThumbnails(&library));
+            engine.addImageProvider(QStringLiteral("wallpaperpreview"), new bosun::WallpaperPreview(&library));
+            engine.addImageProvider(QStringLiteral("themeicon"), new galleond::ThemeIconProvider);
+            bosun::DialActionsSimulation sim;
+            engine.setInitialProperties({{QStringLiteral("backend"), QVariant::fromValue(&backend)}, {QStringLiteral("daemon"), QVariant::fromValue(&daemon)},
+                                         {QStringLiteral("library"), QVariant::fromValue(&library)}, {QStringLiteral("rings"), QVariant::fromValue(&rings)},
+                                         {QStringLiteral("dialActions"), simulating ? QVariant::fromValue(&sim) : QVariant::fromValue(static_cast<bosun::DialActionsSimulation *>(nullptr))}});
+            engine.load(QUrl(QStringLiteral("qrc:/bosun/qml/Bosun.qml")));
+            QVERIFY(!engine.rootObjects().isEmpty());
+            QObject *root = engine.rootObjects().constFirst();
+            QVERIFY(root->setProperty("currentTab", static_cast<int>(root->property("tabs").toList().size()) - 1));
+            auto *volume = root->findChild<QQuickItem *>("actionsVolume");
+            auto *rgb = root->findChild<QQuickItem *>("actionsRgb");
+            QVERIFY(volume);
+            QCOMPARE(volume->isVisible(), simulating); // the section is not offered in normal use
+            if (!simulating)
+                continue;
+            QVERIFY(volume->property("ticked").toBool());
+            QVERIFY(rgb->property("usable").toBool());
+
+            // Ticking, the simulated curve and the dial buttons go through the same simulation.
+            QVERIFY(QMetaObject::invokeMethod(volume, "toggled"));
+            QVERIFY(!sim.volumeTicked());
+            auto *curve = root->findChild<QQuickItem *>("simRgbCurve");
+            QVERIFY(curve);
+            QVERIFY(QMetaObject::invokeMethod(curve, "toggled"));
+            QVERIFY(sim.rgbCurveOn());
+            QVERIFY(!rgb->property("usable").toBool()); // "not available while the 24-hour curve is on"
+            auto *rightPlus = root->findChild<QQuickItem *>("rightDialPlus");
+            QVERIFY(rightPlus);
+            QVERIFY(QMetaObject::invokeMethod(rightPlus, "clicked"));
+            QCOMPARE(sim.lcdLabel(), QStringLiteral("Brightness"));
+            QCOMPARE(sim.moduleLevel(), 50); // aligned on the lowest of the two left (80 and 50)
+            QVERIFY(root->findChild<QQuickItem *>("lcdLevel")->property("text").toString().contains(QStringLiteral("50")));
+        }
+        // Nothing was written: the rings file does not exist and the folder holds what it held.
+        QVERIFY(!QFile::exists(ringsFile));
+        QCOMPARE(QDir(dir.path()).entryList(QDir::Files | QDir::NoDotAndDotDot, QDir::Name), before);
     }
 
     void theDialsTabPutsTheRingsOutOrSetsTheirLevelAndWritesTheFileThatGalleondReads()
