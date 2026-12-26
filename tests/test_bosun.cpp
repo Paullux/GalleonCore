@@ -4349,7 +4349,7 @@ QtObject {
             engine.addImageProvider(QStringLiteral("wallpapers"), new bosun::WallpaperThumbnails(&library));
             engine.addImageProvider(QStringLiteral("wallpaperpreview"), new bosun::WallpaperPreview(&library));
             engine.addImageProvider(QStringLiteral("themeicon"), new galleond::ThemeIconProvider);
-            bosun::DialActionsSimulation sim;
+            bosun::DialActionsSimulation sim; // NOLINT(misc-const-correctness) -- the page changes it through its properties and methods
             engine.setInitialProperties({{QStringLiteral("backend"), QVariant::fromValue(&backend)}, {QStringLiteral("daemon"), QVariant::fromValue(&daemon)},
                                          {QStringLiteral("library"), QVariant::fromValue(&library)}, {QStringLiteral("rings"), QVariant::fromValue(&rings)},
                                          {QStringLiteral("dialActions"), simulating ? QVariant::fromValue(&sim) : QVariant::fromValue(static_cast<bosun::DialActionsSimulation *>(nullptr))}});

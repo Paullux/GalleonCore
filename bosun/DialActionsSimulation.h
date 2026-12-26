@@ -8,6 +8,8 @@
 #include <QObject>
 #include <QString>
 
+#include <cstdint>
+
 namespace bosun {
 
 // The simulation behind the "Actions without a press" section of the Dials tab (`--simulate-dials`): the left dial changes a volume, the right dial the
@@ -64,7 +66,7 @@ Q_SIGNALS:
     void changed();
 
 private:
-    enum class Shown { Nothing, Volume, Brightness };
+    enum class Shown : std::uint8_t { Nothing, Volume, Brightness };
     [[nodiscard]] const galleond::LevelTarget &target(galleond::BrightnessTarget which) const
     {
         return m_brightness.targets.at(static_cast<std::size_t>(which));

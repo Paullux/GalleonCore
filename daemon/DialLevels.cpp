@@ -73,12 +73,15 @@ BrightnessState turnBrightness(BrightnessState state, int notches)
     // A very large count (a burst of events) cannot do more than cross the scale: cap it so that the loop is short and the arithmetic cannot overflow.
     const int count = static_cast<int>(std::min<long long>(std::llabs(static_cast<long long>(notches)), 2LL * DialLevelMax));
     for (int i = 0; i < count; ++i) {
+        const std::optional<int> lowest = lowestLevel(state);
+        if (!lowest)
+            break; // nothing takes part
         if (!state.aligned) {
-            apply(*lowestLevel(state)); // the first notch only aligns
+            apply(*lowest); // the first notch only aligns
             state.aligned = true;
             continue;
         }
-        apply(clampLevel(static_cast<long long>(*lowestLevel(state)) + static_cast<long long>(direction) * DialBrightnessStep));
+        apply(clampLevel(static_cast<long long>(*lowest) + static_cast<long long>(direction) * DialBrightnessStep));
     }
     return state;
 }

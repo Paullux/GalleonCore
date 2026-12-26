@@ -72,7 +72,7 @@ private Q_SLOTS:
 
     void theLevelStaysBetweenZeroAndAHundred()
     {
-        BrightnessState state = turnBrightness(allThree(), 1);
+        const BrightnessState state = turnBrightness(allThree(), 1);
         QCOMPARE(sharedLevel(turnBrightness(state, 50)), std::optional<int>(100));
         QCOMPARE(sharedLevel(turnBrightness(state, -50)), std::optional<int>(0));
         QCOMPARE(sharedLevel(turnBrightness(state, INT_MAX)), std::optional<int>(100)); // a burst of events cannot overflow

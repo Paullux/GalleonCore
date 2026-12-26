@@ -4,6 +4,7 @@
 #pragma once
 
 #include <array>
+#include <cstdint>
 #include <optional>
 
 namespace galleond {
@@ -16,7 +17,7 @@ inline constexpr int DialBrightnessStep = 10;
 inline constexpr int DialVolumeStep = 2; // the step of the volume dial in the pages (`"step": 2`)
 inline constexpr int DialLevelMax = 100;
 
-enum class BrightnessTarget { MainMonitor, Module, Rgb };
+enum class BrightnessTarget : std::uint8_t { MainMonitor, Module, Rgb };
 inline constexpr int BrightnessTargetCount = 3;
 
 struct LevelTarget
