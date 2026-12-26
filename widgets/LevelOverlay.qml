@@ -1,7 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Paul Woisard
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-// The volume popup: the level as a number and a bar, while a dial changes it.
+// The level popup: a name, the level as a number and a bar, while a dial changes it (the volume today; the brightness later).
+// The name arrives already written by the daemon: this widget never chooses a word, so it needs no translation of its own.
 
 import QtQuick
 
@@ -9,11 +10,13 @@ Rectangle {
     id: overlay
 
     // 0 to 100; below 0 nothing is shown.
-    property int volume: -1
+    property int level: -1
+    // What the level is of, e.g. "Volume".
+    property string label: ""
     // One pixel of the 720 x 384 layout.
     property real unit: 1
 
-    visible: volume >= 0
+    visible: level >= 0
     width: 420 * unit
     height: 150 * unit
     radius: 18 * unit
@@ -26,7 +29,7 @@ Rectangle {
         color: "white"
         font.pixelSize: 56 * overlay.unit
         font.bold: true
-        text: "Volume " + overlay.volume + "%"
+        text: (overlay.label !== "" ? overlay.label + " " : "") + overlay.level + "%"
     }
     Rectangle {
         id: track
@@ -39,7 +42,7 @@ Rectangle {
         color: "#44ffffff"
 
         Rectangle {
-            width: parent.width * Math.min(100, Math.max(0, overlay.volume)) / 100
+            width: parent.width * Math.min(100, Math.max(0, overlay.level)) / 100
             height: parent.height
             radius: parent.radius
             color: "white"

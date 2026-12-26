@@ -818,6 +818,36 @@ private Q_SLOTS:
         QVERIFY(near(pixelOf(f.lastScreen(), PanelX, PanelY), panelBefore));
     }
 
+    void aLevelWithAnotherNameIsDrawnWithThatNameAndNotWithTheVolumeOne()
+    {
+        Fixture f;
+        QVERIFY(f.controller->SetWallpaper(f.wallpaper()));
+        QTRY_VERIFY_WITH_TIMEOUT(!f.lastScreen().isNull(), 3000);
+        // The name sits at the top of the centred panel (56 px text in the 420 x 150 panel of the 720 x 384 screen).
+        const auto nameRegion = [&f] { return f.lastScreen().copy(150, 125, 420, 70); };
+        const QRgb panelBefore = pixelOf(f.lastScreen(), 555, 125);
+        f.controller->showLevel(QStringLiteral("Volume"), 45);
+        QTRY_VERIFY_WITH_TIMEOUT(!near(pixelOf(f.lastScreen(), 555, 125), panelBefore), 3000); // the panel is there
+        const QImage volumeName = nameRegion();
+        f.controller->showLevel(QStringLiteral("Brightness"), 45); // same level: only the name changes
+        // The name changed while the panel is still on the screen (it also differs once the panel is taken off, which proves nothing).
+        QTRY_VERIFY_WITH_TIMEOUT(nameRegion() != volumeName && !near(pixelOf(f.lastScreen(), 555, 125), panelBefore), 1200);
+    }
+
+    void aLevelBeyondTheEndsOfTheScaleIsClamped()
+    {
+        Fixture f;
+        QVERIFY(f.controller->SetWallpaper(f.wallpaper()));
+        QTRY_VERIFY_WITH_TIMEOUT(!f.lastScreen().isNull(), 3000);
+        constexpr int BarRow = 232;
+        const QRgb panelBefore = pixelOf(f.lastScreen(), 555, 125);
+        f.controller->showLevel(QStringLiteral("Volume"), 1000);
+        QTRY_VERIFY_WITH_TIMEOUT(near(pixelOf(f.lastScreen(), 500, BarRow), qRgb(255, 255, 255), 40), 3000); // full bar, never past 100 %
+        f.controller->showLevel(QStringLiteral("Volume"), -50);
+        QTRY_VERIFY_WITH_TIMEOUT(!near(pixelOf(f.lastScreen(), 500, BarRow), qRgb(255, 255, 255), 80), 3000); // empty bar...
+        QVERIFY(!near(pixelOf(f.lastScreen(), 555, 125), panelBefore));                                      // ...and the panel is still shown
+    }
+
     void everyTurnOfTheDialKeepsTheVolumeOnTheScreenLonger()
     {
         Fixture f;

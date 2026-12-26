@@ -80,10 +80,10 @@ ScreenController::ScreenController(galleon::StreamDeck *deck,
     , m_nowPlayingRenderer(nowPlayingRenderer)
     , m_thumbnails(thumbnails)
 {
-    m_volumeTimer.setSingleShot(true);
-    m_volumeTimer.setInterval(1500);
-    connect(&m_volumeTimer, &QTimer::timeout, this, [this] {
-        m_volume = -1;
+    m_levelTimer.setSingleShot(true);
+    m_levelTimer.setInterval(1500);
+    connect(&m_levelTimer, &QTimer::timeout, this, [this] {
+        m_level = -1;
         draw();
     });
     if (m_media)
@@ -387,9 +387,16 @@ QString ScreenController::choosingLabel()
 
 void ScreenController::showVolume(int percent)
 {
-    const bool changed = percent != m_volume;
-    m_volume = percent;
-    m_volumeTimer.start(); // every turn of the dial keeps it on the screen a little longer
+    showLevel(QStringLiteral("Volume"), percent);
+}
+
+void ScreenController::showLevel(const QString &label, int percent)
+{
+    percent = std::clamp(percent, 0, 100);
+    const bool changed = percent != m_level || label != m_levelLabel;
+    m_level = percent;
+    m_levelLabel = label;
+    m_levelTimer.start(); // every turn of the dial keeps it on the screen a little longer
     if (changed)
         draw();
 }
@@ -496,7 +503,8 @@ void ScreenController::persistWallpaper()
 
 QVariantMap ScreenController::themeProperties()
 {
-    return {{QStringLiteral("volume"), m_volume},
+    return {{QStringLiteral("level"), m_level},
+            {QStringLiteral("levelLabel"), m_levelLabel},
             {QStringLiteral("wallpaperLabel"), choosingLabel()},
             {QStringLiteral("countdown"), m_countdown},
             {QStringLiteral("barColor"), QColor::fromRgb(m_barRgb)},

@@ -36,8 +36,9 @@ Rectangle {
     property int countdown: 0
     // The name and place of the wallpaper being chosen (empty: not choosing).
     property string wallpaperLabel
-    // The volume just set with a dial, 0 to 100 (-1: not shown).
-    property int volume: -1
+    // The level just set with a dial (the volume), 0 to 100 (-1: not shown), and its name.
+    property int level: -1
+    property string levelLabel: ""
     // Language, 12/24 hour clock and date order of the text. The system's by
     // default; QML's own Qt.formatDate()/formatTime() ignore it and always
     // give English, so the formats are taken from this locale instead.
@@ -198,9 +199,10 @@ Rectangle {
         }
     }
     // Drawn last, so that it is on top of everything else.
-    VolumeOverlay {
+    LevelOverlay {
         anchors.centerIn: parent
         unit: root.height / 384
-        volume: root.volume
+        level: root.level
+        label: root.levelLabel
     }
 }
