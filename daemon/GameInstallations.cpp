@@ -138,6 +138,19 @@ private:
 };
 
 }
+bool GameInstallations::isGameUninstallEntry(const QString &key, const QString &publisher, const QString &displayName)
+{
+    // The clients of the stores, by display name (case does not matter). GOG GALAXY is registered like a GOG game: publisher "GOG.com",
+    // a key ending in "_is1" (seen in the registry of the owner's computer, 26 December 2026).
+    const auto isClient = [&displayName](const QString &name) { return displayName.compare(name, Qt::CaseInsensitive) == 0; };
+    if (isClient(QStringLiteral("GOG GALAXY")) || isClient(QStringLiteral("EA app")) || isClient(QStringLiteral("EA Desktop"))
+        || isClient(QStringLiteral("Origin")))
+        return false;
+    const bool gog = publisher == QStringLiteral("GOG.com") && key.endsWith(QStringLiteral("_is1"));
+    const bool ea = publisher.startsWith(QStringLiteral("Electronic Arts"), Qt::CaseInsensitive);
+    return gog || ea;
+}
+
 GameInstallation GameInstallations::registryRecord(const QString &directory, const QString &title) {
     if (directory.size() > 4096 || title.trimmed().isEmpty() || title.size() > 160) return {};
     const QString path = clean(directory);
@@ -372,15 +385,9 @@ QJsonObject GameInstallations::scanMetadata() {
             const auto children = uninstall.childGroups();
             for (int i = 0; i < qMin(2048, int(children.size())); ++i) {
                 uninstall.beginGroup(children[i]);
-                // GOG installers register games with numeric-id_is1, not the Galaxy client.
                 const QString publisher = uninstall.value(QStringLiteral("Publisher")).toString();
                 const QString displayName = uninstall.value(QStringLiteral("DisplayName")).toString();
-                const bool gog = publisher == QStringLiteral("GOG.com") && children[i].endsWith(QStringLiteral("_is1"));
-                const bool ea = publisher.startsWith(QStringLiteral("Electronic Arts"), Qt::CaseInsensitive)
-                    && displayName.compare(QStringLiteral("EA app"), Qt::CaseInsensitive) != 0
-                    && displayName.compare(QStringLiteral("EA Desktop"), Qt::CaseInsensitive) != 0
-                    && displayName.compare(QStringLiteral("Origin"), Qt::CaseInsensitive) != 0;
-                if (gog || ea)
+                if (isGameUninstallEntry(children[i], publisher, displayName))
                     append(games, registryRecord(uninstall.value(QStringLiteral("InstallLocation")).toString(),
                                                 uninstall.value(QStringLiteral("DisplayName")).toString()));
                 uninstall.endGroup();

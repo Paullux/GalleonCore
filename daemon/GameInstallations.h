@@ -21,6 +21,10 @@ public:
     static GameInstallation lutrisConfig(const QByteArray &yaml, const QString &fallbackTitle);
     static QList<GameInstallation> bottlesConfig(const QByteArray &yaml, const QString &bottleDirectory);
     static GameInstallation registryRecord(const QString &directory, const QString &title);
+    // Whether a Windows uninstall entry (its key name, Publisher and DisplayName) is a GOG or EA *game*: the stores' own clients (GOG GALAXY,
+    // EA app, EA Desktop, Origin) share the publisher but are launchers, which must never put the game mode on. Decided by the display name,
+    // never by the folder: the games of GOG Galaxy live in a folder that is often called "GOG Galaxy Games".
+    static bool isGameUninstallEntry(const QString &key, const QString &publisher, const QString &displayName);
     static QString titleForProcess(const QString &process, const QList<GameInstallation> &games);
     static QString titleForPath(const QString &path, const QList<GameInstallation> &games);
 };

@@ -72,6 +72,22 @@ private Q_SLOTS:
         QVERIFY(GameInstallations::registryRecord("relative/game", "Bad path").directory.isEmpty());
         QVERIFY(GameInstallations::epicManifest(R"({"DisplayName":"Incomplete","InstallLocation":"K:/Game","LaunchExecutable":"game.exe","bIsIncompleteInstall":true})").directory.isEmpty());
     }
+    void theStoreClientsAreNotGamesButTheirGamesAre() {
+        // The four GOG entries of the owner's registry (26 December 2026): the client first, then three games.
+        const QString gog = "GOG.com";
+        QVERIFY(!GameInstallations::isGameUninstallEntry("{7258BA11-600C-430E-A759-27E2C691A335}_is1", gog, "GOG GALAXY"));
+        QVERIFY(!GameInstallations::isGameUninstallEntry("{7258BA11-600C-430E-A759-27E2C691A335}_is1", gog, "gog galaxy"));
+        QVERIFY(GameInstallations::isGameUninstallEntry("1207658750_is1", gog, "Far Cry"));
+        QVERIFY(GameInstallations::isGameUninstallEntry("1207660573_is1", gog, "S.T.A.L.K.E.R. Shadow of Chernobyl"));
+        // A game whose name contains the client's is still a game: the decision is the whole display name, not a part of it.
+        QVERIFY(GameInstallations::isGameUninstallEntry("1_is1", gog, "GOG GALAXY Quest"));
+        // The other stores keep their behaviour: clients out, games in; another publisher or another kind of key is no GOG game.
+        QVERIFY(!GameInstallations::isGameUninstallEntry("x", "Electronic Arts", "EA app"));
+        QVERIFY(!GameInstallations::isGameUninstallEntry("x", "Electronic Arts", "Origin"));
+        QVERIFY(GameInstallations::isGameUninstallEntry("x", "Electronic Arts", "The Sims 4"));
+        QVERIFY(!GameInstallations::isGameUninstallEntry("1207658750_is1", "Someone Else", "Far Cry"));
+        QVERIFY(!GameInstallations::isGameUninstallEntry("1207658750", gog, "Far Cry"));
+    }
     void installedMetadataOverridesOpaqueFolderNamesWithoutPrefixCollisions() {
         const QByteArray installed = R"({"opaque-id":{"install_path":"/games/opaque","title":"Red Dead Redemption 2"}})";
         const auto games = GameInstallations::legendaryManifest(installed);
