@@ -10,6 +10,7 @@ import QtQuick
 Flickable {
     id: dialsPage
     property var rings: null // the RingStore
+    property var actions: null // the DialActionsSimulation, only in a `--simulate-dials` run (the section is not offered otherwise)
     // What an edit answered: "" when it was done, else why not.
     signal answered(string error)
 
@@ -28,6 +29,18 @@ Flickable {
             font.pixelSize: 18
             font.bold: true
             text: qsTr("Dials")
+        }
+        DialActionsPanel {
+            width: parent.width
+            visible: dialsPage.actions !== null
+            sim: dialsPage.actions
+        }
+        Text {
+            visible: dialsPage.actions !== null
+            color: "white"
+            font.pixelSize: 16
+            font.bold: true
+            text: qsTr("Light rings")
         }
         Text {
             width: parent.width

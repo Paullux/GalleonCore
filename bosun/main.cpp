@@ -7,6 +7,7 @@
 #include "DaemonStatus.h"
 #include "AppearanceStore.h"
 #include "KeyboardOnlyStore.h"
+#include "DialActionsSimulation.h"
 #include "RingStore.h"
 #include "KeyCalibration.h"
 #include "KeyGlowStore.h"
@@ -101,6 +102,9 @@ int main(int argc, char *argv[])
     const QCommandLineOption oldFirmwareOption(QStringLiteral("old-firmware"),
         QStringLiteral("Show a clearly labelled old Stream Deck firmware simulation, without changing hardware or saved settings."));
     parser.addOption(oldFirmwareOption);
+    const QCommandLineOption simulateDialsOption(QStringLiteral("simulate-dials"),
+        QStringLiteral("Show the planned \"actions without a press\" of the dials in the Dials tab (the last one) as a simulation: nothing is read from or written to the module, the keyboard, the screen or a file."));
+    parser.addOption(simulateDialsOption);
     parser.addOption(mapKeysOption);
     parser.addOption(simulateUpdateOption);
     parser.addOption(minimizedOption);
@@ -121,7 +125,7 @@ int main(int argc, char *argv[])
     const bool minimizedAtStart = parser.isSet(minimizedOption) || bosun::launchedByStartupTask();
     // A keyboard effect given as a file (a double click): handed to the Bosun that runs, when there is one, so that there is only one window.
     const bool preview = parser.isSet(shotOption) || parser.isSet(pagesOption)
-                         || parser.isSet(simulateUpdateOption) || parser.isSet(oldFirmwareOption);
+                         || parser.isSet(simulateUpdateOption) || parser.isSet(oldFirmwareOption) || parser.isSet(simulateDialsOption);
     const QString givenFile = parser.positionalArguments().isEmpty() ? QString() : QDir::current().absoluteFilePath(parser.positionalArguments().constFirst());
     const QString handoffName = bosun::handoffServerName(QDir::homePath());
     if (!preview && !givenFile.isEmpty() && bosun::handOffToRunningBosun(handoffName, givenFile, 1500))
@@ -165,6 +169,8 @@ int main(int argc, char *argv[])
     bosun::AppearanceStore appearance(preview ? QString() : galleond::appearancePath(), preview ? QString() : galleond::widgetsPath()); // NOLINT(misc-const-correctness): the QML calls its non-const methods
     // The rings of the dials: read from their file at the start, written after every change (nothing in a preview run).
     bosun::RingStore rings(preview ? QString() : galleond::ringSettingsPath()); // NOLINT(misc-const-correctness): the QML calls its non-const methods
+    // The simulation of the actions without a press (`--simulate-dials`): in memory only; created either way, offered to the window only when asked for.
+    bosun::DialActionsSimulation dialActions; // NOLINT(misc-const-correctness): the QML calls its non-const methods
     // Whether the live lighting is put back when galleond starts: off unless chosen; read from its file at the start, written at each change (nothing in a preview run).
     bosun::LightingRestoreStore lightingRestore(preview ? QString() : galleond::lightingRestorePath()); // NOLINT(misc-const-correctness): the QML calls its non-const methods
     // "Keyboard only" (galleond never uses the Stream Deck module): off unless chosen; read from its file at the start, written at each change (nothing in a preview run).
@@ -193,7 +199,7 @@ int main(int argc, char *argv[])
     const bosun::NightStateStore nightState(preview ? QString() : galleond::nightModePath());
     bosun::KeyCalibration keyCalibration(calibrationLights, galleond::keyMapPath()); // NOLINT(misc-const-correctness): the QML calls its non-const methods
 #ifdef Q_OS_WIN
-    if (!parser.isSet(shotOption) && !parser.isSet(pagesOption) && !parser.isSet(simulateUpdateOption) && !parser.isSet(oldFirmwareOption)) {
+    if (!parser.isSet(shotOption) && !parser.isSet(pagesOption) && !parser.isSet(simulateUpdateOption) && !parser.isSet(oldFirmwareOption) && !parser.isSet(simulateDialsOption)) {
         // Let the asynchronous IPC probe finish before starting a missing daemon.
         QTimer::singleShot(1000, &daemon, [&daemon] {
             if (const QString error = daemon.start(); !error.isEmpty())
@@ -223,7 +229,7 @@ int main(int argc, char *argv[])
         updates.setRepositoryManaged(managed, known);
         if (known) updates.startAutomaticChecks();
     });
-    if (!parser.isSet(shotOption) && !parser.isSet(pagesOption) && !parser.isSet(simulateUpdateOption) && !parser.isSet(oldFirmwareOption)) {
+    if (!parser.isSet(shotOption) && !parser.isSet(pagesOption) && !parser.isSet(simulateUpdateOption) && !parser.isSet(oldFirmwareOption) && !parser.isSet(simulateDialsOption)) {
         QTimer::singleShot(5000, &updates, [&updates, &packageUpdates] {
             if (QStringLiteral(GALLEON_PACKAGE_FORMAT).isEmpty()) updates.startAutomaticChecks();
             else packageUpdates.start(QStringLiteral(GALLEON_PACKAGE_FORMAT));
@@ -249,6 +255,7 @@ int main(int argc, char *argv[])
                                  {QStringLiteral("daemon"), QVariant::fromValue(&daemon)},
                                  {QStringLiteral("appearance"), QVariant::fromValue(&appearance)},
                                  {QStringLiteral("rings"), QVariant::fromValue(&rings)},
+                                 {QStringLiteral("dialActions"), parser.isSet(simulateDialsOption) ? QVariant::fromValue(&dialActions) : QVariant::fromValue(static_cast<bosun::DialActionsSimulation *>(nullptr))},
                                  {QStringLiteral("lightingRestore"), QVariant::fromValue(&lightingRestore)},
                                  {QStringLiteral("keyboardOnly"), QVariant::fromValue(&keyboardOnly)}, // read by galleond when it starts
                                  {QStringLiteral("keySignals"), QVariant::fromValue(&keySignals)}, // on Windows through the local endpoint, on Linux through D-Bus
