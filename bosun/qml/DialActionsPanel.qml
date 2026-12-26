@@ -10,8 +10,20 @@ import QtQuick
 
 Column {
     id: panel
-    property var sim: null // the DialActionsSimulation
+    property var store: null // the DialActionsStore: the choices, saved
+    property var sim: null // the DialActionsSimulation, only in a `--simulate-dials` run: the levels, the preview and the two simulated conditions
     spacing: 12
+
+    // The choice as drawn: from the simulation when there is one (in memory), else from the saved choices.
+    readonly property bool volumeOn: sim !== null ? sim.volumeTicked : (store !== null ? store.volume : true)
+    readonly property bool monitorOn: sim !== null ? sim.monitorTicked : (store !== null && store.monitor)
+    readonly property bool moduleOn: sim !== null ? sim.moduleTicked : (store !== null && store.module)
+    readonly property bool rgbOn: sim !== null ? sim.rgbTicked : (store !== null && store.rgb)
+    signal answered(string error)
+    function setVolume(on) { if (sim !== null) sim.volumeTicked = on; else if (store !== null) answered(store.setVolume(on)) }
+    function setMonitor(on) { if (sim !== null) sim.monitorTicked = on; else if (store !== null) answered(store.setMonitor(on)) }
+    function setModule(on) { if (sim !== null) sim.moduleTicked = on; else if (store !== null) answered(store.setModule(on)) }
+    function setRgb(on) { if (sim !== null) sim.rgbTicked = on; else if (store !== null) answered(store.setRgb(on)) }
 
     // A checkbox with a short description under it and, on the right, a level.
     component Check: Item {
@@ -155,7 +167,8 @@ Column {
         wrapMode: Text.Wrap
         color: "#ffb74d"
         font.pixelSize: 14
-        text: qsTr("Simulation: nothing is changed on your computer, the module or the keyboard.")
+        text: panel.sim !== null ? qsTr("Simulation: nothing is changed on your computer, the module or the keyboard.")
+            : qsTr("Your choices are saved. Nothing uses them yet: the dials still behave as before.")
     }
     Row {
         width: parent.width
@@ -173,8 +186,8 @@ Column {
                 objectName: "actionsVolume"
                 label: qsTr("Set the system volume")
                 hint: qsTr("Default audio output, even with no media player open.")
-                ticked: panel.sim !== null && panel.sim.volumeTicked
-                onToggled: panel.sim.volumeTicked = !panel.sim.volumeTicked
+                ticked: panel.volumeOn
+                onToggled: panel.setVolume(!panel.volumeOn)
             }
             Text {
                 width: parent.width
@@ -201,28 +214,29 @@ Column {
             Check {
                 objectName: "actionsMonitor"
                 label: qsTr("Set the brightness of the main screen")
-                hint: panel.sim !== null && panel.sim.monitorAnswers ? qsTr("DDC/CI control available.") : qsTr("Not available: this screen does not answer DDC/CI.")
-                usable: panel.sim !== null && panel.sim.monitorAnswers
-                ticked: panel.sim !== null && panel.sim.monitorTicked
+                hint: panel.sim === null ? qsTr("Through DDC/CI, when the screen answers it.")
+                    : panel.sim.monitorAnswers ? qsTr("DDC/CI control available.") : qsTr("Not available: this screen does not answer DDC/CI.")
+                usable: panel.sim === null || panel.sim.monitorAnswers
+                ticked: panel.monitorOn
                 level: panel.sim !== null ? panel.sim.monitorLevel : -1
-                onToggled: panel.sim.monitorTicked = !panel.sim.monitorTicked
+                onToggled: panel.setMonitor(!panel.monitorOn)
             }
             Check {
                 objectName: "actionsModule"
                 label: qsTr("Set the brightness of the module")
                 hint: qsTr("LCD screen, LCD keys and lit rings.")
-                ticked: panel.sim !== null && panel.sim.moduleTicked
+                ticked: panel.moduleOn
                 level: panel.sim !== null ? panel.sim.moduleLevel : -1
-                onToggled: panel.sim.moduleTicked = !panel.sim.moduleTicked
+                onToggled: panel.setModule(!panel.moduleOn)
             }
             Check {
                 objectName: "actionsRgb"
                 label: qsTr("Set the brightness of the RGB part")
-                hint: panel.sim !== null && panel.sim.rgbAvailable ? qsTr("Keyboard lighting, outside the 24-hour brightness curve.") : qsTr("Not available while the 24-hour brightness curve is on.")
-                usable: panel.sim !== null && panel.sim.rgbAvailable
-                ticked: panel.sim !== null && panel.sim.rgbTicked
+                hint: panel.sim === null || panel.sim.rgbAvailable ? qsTr("Keyboard lighting, outside the 24-hour brightness curve.") : qsTr("Not available while the 24-hour brightness curve is on.")
+                usable: panel.sim === null || panel.sim.rgbAvailable
+                ticked: panel.rgbOn
                 level: panel.sim !== null ? panel.sim.rgbLevel : -1
-                onToggled: panel.sim.rgbTicked = !panel.sim.rgbTicked
+                onToggled: panel.setRgb(!panel.rgbOn)
             }
             Text {
                 width: parent.width
@@ -234,6 +248,7 @@ Column {
         }
     }
     Rectangle {
+        visible: panel.sim !== null
         width: parent.width
         height: previewRow.height + 24
         color: "#16181b"
@@ -319,6 +334,7 @@ Column {
         }
     }
     Text {
+        visible: panel.sim !== null
         width: parent.width
         wrapMode: Text.Wrap
         color: "#9aa0a6"
@@ -326,6 +342,7 @@ Column {
         text: qsTr("Interactive preview of the LCD screen and the dials (simulation).")
     }
     Row {
+        visible: panel.sim !== null
         spacing: 24
         Check {
             objectName: "simMonitorAnswers"

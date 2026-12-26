@@ -8,6 +8,7 @@
 #include "DaemonStatus.h"
 #include "AppearanceStore.h"
 #include "DialActionsSimulation.h"
+#include "DialActionsStore.h"
 #include "RingStore.h"
 #include "KeyCalibration.h"
 #include "KeyGlowStore.h"
@@ -4331,7 +4332,33 @@ QtObject {
         QCOMPARE(sim.volume(), volume);
     }
 
-    void theActionsWithoutAPressAreOfferedOnlyWhenTheSimulationIsGivenAndChangeNothingOnDisk()
+    void theChoicesForTheDialsAreSavedAndReadBackAndAMissingFileKeepsTheOldBehaviour()
+    {
+        const QTemporaryDir dir;
+        const QString file = dir.filePath("dial-actions.json");
+        {
+            bosun::DialActionsStore store(file); // no file: the volume, and no brightness, as before the file existed
+            QVERIFY(store.volume());
+            QVERIFY(!store.monitor() && !store.module() && !store.rgb());
+            const QSignalSpy changed(&store, &bosun::DialActionsStore::changed);
+            QCOMPARE(store.setModule(true), QString());
+            QCOMPARE(store.setModule(true), QString()); // the same choice again changes and writes nothing more
+            QCOMPARE(changed.count(), 1);
+            QCOMPARE(store.setVolume(false), QString());
+        }
+        const bosun::DialActionsStore again(file);
+        QVERIFY(!again.volume());
+        QVERIFY(again.module());
+        QVERIFY(!again.monitor() && !again.rgb());
+        const bosun::DialActionsStore memory; // a preview run: nothing is written
+        QVERIFY(memory.volume());
+        QVERIFY(writeFile(file, "not the right file"));
+        const bosun::DialActionsStore invalid(file); // an invalid file is not trusted
+        QVERIFY(invalid.volume());
+        QVERIFY(!invalid.module());
+    }
+
+    void theActionsWithoutAPressAreSavedByTheSectionAndTheSimulationOnlyWhenAskedFor()
     {
         const QTemporaryDir dir;
         const QString file = dir.filePath("pages.json");
@@ -4341,7 +4368,7 @@ QtObject {
         const QString ringsFile = dir.filePath("dial-rings.json");
         const bosun::RingStore rings(ringsFile);
         const bosun::WallpaperLibrary library({.roots = {}, .userRoot = dir.filePath("own"), .settingsFile = dir.filePath("galleond.conf")});
-        const QStringList before = QDir(dir.path()).entryList(QDir::Files | QDir::NoDotAndDotDot, QDir::Name);
+        const QString choicesFile = dir.filePath("dial-actions.json");
 
         for (const bool simulating : {false, true}) {
             QQmlApplicationEngine engine;
@@ -4350,27 +4377,45 @@ QtObject {
             engine.addImageProvider(QStringLiteral("wallpaperpreview"), new bosun::WallpaperPreview(&library));
             engine.addImageProvider(QStringLiteral("themeicon"), new galleond::ThemeIconProvider);
             bosun::DialActionsSimulation sim; // NOLINT(misc-const-correctness) -- the page changes it through its properties and methods
+            // A preview run (the simulation) has no file; otherwise the choices are saved in the file.
+            bosun::DialActionsStore choices(simulating ? QString() : choicesFile); // NOLINT(misc-const-correctness) -- the page changes it
             engine.setInitialProperties({{QStringLiteral("backend"), QVariant::fromValue(&backend)}, {QStringLiteral("daemon"), QVariant::fromValue(&daemon)},
                                          {QStringLiteral("library"), QVariant::fromValue(&library)}, {QStringLiteral("rings"), QVariant::fromValue(&rings)},
+                                         {QStringLiteral("dialChoices"), QVariant::fromValue(&choices)},
                                          {QStringLiteral("dialActions"), simulating ? QVariant::fromValue(&sim) : QVariant::fromValue(static_cast<bosun::DialActionsSimulation *>(nullptr))}});
             engine.load(QUrl(QStringLiteral("qrc:/bosun/qml/Bosun.qml")));
             QVERIFY(!engine.rootObjects().isEmpty());
             QObject *root = engine.rootObjects().constFirst();
             QVERIFY(root->setProperty("currentTab", static_cast<int>(root->property("tabs").toList().size()) - 1));
             auto *volume = root->findChild<QQuickItem *>("actionsVolume");
+            auto *module = root->findChild<QQuickItem *>("actionsModule");
             auto *rgb = root->findChild<QQuickItem *>("actionsRgb");
+            auto *preview = root->findChild<QQuickItem *>("lcdPreview");
+            auto *curve = root->findChild<QQuickItem *>("simRgbCurve");
             QVERIFY(volume);
-            QCOMPARE(volume->isVisible(), simulating); // the section is not offered in normal use
-            if (!simulating)
-                continue;
+            QVERIFY(module);
+            QVERIFY(rgb);
+            QVERIFY(preview);
+            QVERIFY(curve);
+            QVERIFY(volume->isVisible()); // the choices are always offered
+            QCOMPARE(preview->isVisible(), simulating); // the preview, and what it simulates, only with the simulation
+            QCOMPARE(curve->isVisible(), simulating);
             QVERIFY(volume->property("ticked").toBool());
+            QCOMPARE(module->property("ticked").toBool(), simulating); // the simulation starts with everything ticked, the saved choices as before the file
             QVERIFY(rgb->property("usable").toBool());
 
-            // Ticking, the simulated curve and the dial buttons go through the same simulation.
+            if (!simulating) {
+                QVERIFY(QMetaObject::invokeMethod(module, "toggled")); // saved, not simulated
+                QVERIFY(choices.module());
+                QVERIFY(module->property("ticked").toBool());
+                QVERIFY(QMetaObject::invokeMethod(volume, "toggled"));
+                QVERIFY(!choices.volume());
+                continue;
+            }
+            // In the simulation the same boxes go through the simulation, in memory.
             QVERIFY(QMetaObject::invokeMethod(volume, "toggled"));
             QVERIFY(!sim.volumeTicked());
-            auto *curve = root->findChild<QQuickItem *>("simRgbCurve");
-            QVERIFY(curve);
+            QVERIFY(choices.volume()); // the saved choices are not touched
             QVERIFY(QMetaObject::invokeMethod(curve, "toggled"));
             QVERIFY(sim.rgbCurveOn());
             QVERIFY(!rgb->property("usable").toBool()); // "not available while the 24-hour curve is on"
@@ -4381,9 +4426,11 @@ QtObject {
             QCOMPARE(sim.moduleLevel(), 50); // aligned on the lowest of the two left (80 and 50)
             QVERIFY(root->findChild<QQuickItem *>("lcdLevel")->property("text").toString().contains(QStringLiteral("50")));
         }
-        // Nothing was written: the rings file does not exist and the folder holds what it held.
-        QVERIFY(!QFile::exists(ringsFile));
-        QCOMPARE(QDir(dir.path()).entryList(QDir::Files | QDir::NoDotAndDotDot, QDir::Name), before);
+        // What was saved is what the section left in the file: the module ticked and the volume not, nothing else written.
+        const auto saved = galleond::readDialActionSettings(choicesFile);
+        QVERIFY(saved.has_value());
+        QCOMPARE(saved.value_or(galleond::DialActionSettings{}), (galleond::DialActionSettings{.volume = false, .monitor = false, .module = true, .rgb = false}));
+        QVERIFY(!QFile::exists(ringsFile)); // the rings file is not touched
     }
 
     void theDialsTabPutsTheRingsOutOrSetsTheirLevelAndWritesTheFileThatGalleondReads()

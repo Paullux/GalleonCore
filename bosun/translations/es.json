@@ -1053,5 +1053,8 @@
   "Simulate a DDC/CI compatible screen": "Simular una pantalla compatible con DDC/CI",
   "Simulate an active 24-hour RGB curve": "Simular una curva RGB de 24 h activa",
   "Light rings": "Anillos luminosos",
-  "Turn a dial to see its level here.": "Gire una rueda para ver aquí su nivel."
+  "Turn a dial to see its level here.": "Gire una rueda para ver aquí su nivel.",
+  "Through DDC/CI, when the screen answers it.": "Mediante DDC/CI, cuando la pantalla lo admite.",
+  "Your choices are saved. Nothing uses them yet: the dials still behave as before.": "Tus elecciones se guardan. Todavía nada las usa: los diales se comportan como antes.",
+  "The choices for the dials could not be saved.": "No se pudieron guardar las elecciones de los diales."
 }

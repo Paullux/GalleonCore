@@ -8,6 +8,7 @@
 #include "AppearanceStore.h"
 #include "KeyboardOnlyStore.h"
 #include "DialActionsSimulation.h"
+#include "DialActionsStore.h"
 #include "RingStore.h"
 #include "KeyCalibration.h"
 #include "KeyGlowStore.h"
@@ -169,6 +170,8 @@ int main(int argc, char *argv[])
     bosun::AppearanceStore appearance(preview ? QString() : galleond::appearancePath(), preview ? QString() : galleond::widgetsPath()); // NOLINT(misc-const-correctness): the QML calls its non-const methods
     // The rings of the dials: read from their file at the start, written after every change (nothing in a preview run).
     bosun::RingStore rings(preview ? QString() : galleond::ringSettingsPath()); // NOLINT(misc-const-correctness): the QML calls its non-const methods
+    // What the dials do when turned without a press: read from its file at the start, written after every change (nothing in a preview run). Nothing reads the file yet.
+    bosun::DialActionsStore dialChoices(preview ? QString() : galleond::dialActionSettingsPath()); // NOLINT(misc-const-correctness): the QML calls its non-const methods
     // The simulation of the actions without a press (`--simulate-dials`): in memory only; created either way, offered to the window only when asked for.
     bosun::DialActionsSimulation dialActions; // NOLINT(misc-const-correctness): the QML calls its non-const methods
     // Whether the live lighting is put back when galleond starts: off unless chosen; read from its file at the start, written at each change (nothing in a preview run).
@@ -255,6 +258,7 @@ int main(int argc, char *argv[])
                                  {QStringLiteral("daemon"), QVariant::fromValue(&daemon)},
                                  {QStringLiteral("appearance"), QVariant::fromValue(&appearance)},
                                  {QStringLiteral("rings"), QVariant::fromValue(&rings)},
+                                 {QStringLiteral("dialChoices"), QVariant::fromValue(&dialChoices)},
                                  {QStringLiteral("dialActions"), parser.isSet(simulateDialsOption) ? QVariant::fromValue(&dialActions) : QVariant::fromValue(static_cast<bosun::DialActionsSimulation *>(nullptr))},
                                  {QStringLiteral("lightingRestore"), QVariant::fromValue(&lightingRestore)},
                                  {QStringLiteral("keyboardOnly"), QVariant::fromValue(&keyboardOnly)}, // read by galleond when it starts
