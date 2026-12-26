@@ -1053,5 +1053,8 @@
   "Simulate a DDC/CI compatible screen": "Einen DDC/CI-kompatiblen Bildschirm simulieren",
   "Simulate an active 24-hour RGB curve": "Eine aktive 24-Stunden-RGB-Kurve simulieren",
   "Light rings": "Leuchtringe",
-  "Turn a dial to see its level here.": "Drehen Sie einen Drehregler, um seinen Wert hier zu sehen."
+  "Turn a dial to see its level here.": "Drehen Sie einen Drehregler, um seinen Wert hier zu sehen.",
+  "Through DDC/CI, when the screen answers it.": "Über DDC/CI, wenn der Bildschirm es unterstützt.",
+  "Your choices are saved. Nothing uses them yet: the dials still behave as before.": "Ihre Auswahl wird gespeichert. Noch verwendet sie nichts: Die Drehregler verhalten sich wie bisher.",
+  "The choices for the dials could not be saved.": "Die Auswahl für die Drehregler konnte nicht gespeichert werden."
 }

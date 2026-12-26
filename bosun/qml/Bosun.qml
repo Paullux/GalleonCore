@@ -27,6 +27,7 @@ Window {
     property var updates: null
     property var appearance: null // the appearance of the live lighting (AppearanceStore): written to lighting-appearance.json at every change
     property var rings: null // the settings of the rings of the dials (RingStore): written to dial-rings.json at every change
+    property var dialChoices: null // the DialActionsStore: what the dials do when turned without a press
     property var dialActions: null // the simulation of the actions without a press (`--simulate-dials`), nothing otherwise
     property var nightState: null // whether the lights are off until morning, and until when (NightStateStore); null in a test without it
     property var themeOffer: null // a theme that arrives as a file and waits for the answer (ThemeOffer); null in a test without it
@@ -1687,6 +1688,7 @@ Window {
         width: win.width - 78
         height: win.height - 104 - statusBar.height
         rings: win.rings
+        choices: win.dialChoices
         actions: win.dialActions
         onAnswered: error => win.saved(error)
     }

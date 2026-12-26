@@ -17,6 +17,7 @@ add_library(bosun_core STATIC
     AppearanceStore.h AppearanceStore.cpp
     RingStore.h RingStore.cpp
     DialActionsSimulation.h DialActionsSimulation.cpp
+    DialActionsStore.h DialActionsStore.cpp
     NightStateStore.h NightStateStore.cpp
     LightingRestoreStore.h LightingRestoreStore.cpp
     KeyboardOnlyStore.h KeyboardOnlyStore.cpp

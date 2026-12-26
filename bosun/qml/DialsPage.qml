@@ -10,7 +10,8 @@ import QtQuick
 Flickable {
     id: dialsPage
     property var rings: null // the RingStore
-    property var actions: null // the DialActionsSimulation, only in a `--simulate-dials` run (the section is not offered otherwise)
+    property var choices: null // the DialActionsStore
+    property var actions: null // the DialActionsSimulation, only in a `--simulate-dials` run (the preview and the levels are not offered otherwise)
     // What an edit answered: "" when it was done, else why not.
     signal answered(string error)
 
@@ -32,11 +33,11 @@ Flickable {
         }
         DialActionsPanel {
             width: parent.width
-            visible: dialsPage.actions !== null
+            store: dialsPage.choices
             sim: dialsPage.actions
+            onAnswered: error => dialsPage.answered(error)
         }
         Text {
-            visible: dialsPage.actions !== null
             color: "white"
             font.pixelSize: 16
             font.bold: true

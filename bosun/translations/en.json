@@ -1053,5 +1053,8 @@
   "Simulate a DDC/CI compatible screen": "Simulate a DDC/CI compatible screen",
   "Simulate an active 24-hour RGB curve": "Simulate an active 24-hour RGB curve",
   "Light rings": "Light rings",
-  "Turn a dial to see its level here.": "Turn a dial to see its level here."
+  "Turn a dial to see its level here.": "Turn a dial to see its level here.",
+  "Through DDC/CI, when the screen answers it.": "Through DDC/CI, when the screen answers it.",
+  "Your choices are saved. Nothing uses them yet: the dials still behave as before.": "Your choices are saved. Nothing uses them yet: the dials still behave as before.",
+  "The choices for the dials could not be saved.": "The choices for the dials could not be saved."
 }

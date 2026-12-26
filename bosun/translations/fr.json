@@ -1053,5 +1053,8 @@
   "Simulate a DDC/CI compatible screen": "Simuler un écran compatible DDC/CI",
   "Simulate an active 24-hour RGB curve": "Simuler une courbe RGB 24 h active",
   "Light rings": "Anneaux lumineux",
-  "Turn a dial to see its level here.": "Tournez une molette pour voir son niveau ici."
+  "Turn a dial to see its level here.": "Tournez une molette pour voir son niveau ici.",
+  "Through DDC/CI, when the screen answers it.": "Par DDC/CI, quand l’écran y répond.",
+  "Your choices are saved. Nothing uses them yet: the dials still behave as before.": "Vos choix sont enregistrés. Rien ne les utilise encore : les molettes se comportent comme avant.",
+  "The choices for the dials could not be saved.": "Les choix pour les molettes n’ont pas pu être enregistrés."
 }
