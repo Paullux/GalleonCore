@@ -1055,6 +1055,11 @@
   "Light rings": "Anillos luminosos",
   "Turn a dial to see its level here.": "Gire una rueda para ver aquí su nivel.",
   "Through DDC/CI, when the screen answers it.": "Mediante DDC/CI, cuando la pantalla lo admite.",
-  "Your choices are saved. The volume choice applies to the left dial now; the brightness choices are not applied yet.": "Tus elecciones se guardan. La del volumen ya se aplica al dial izquierdo; las de brillo todavía no se aplican.",
-  "The choices for the dials could not be saved.": "No se pudieron guardar las elecciones de los diales."
+  "The choices for the dials could not be saved.": "No se pudieron guardar las elecciones de los diales.",
+  "Right dial: one mode or the other": "Rueda derecha: un modo u otro",
+  "Move forward and back in the media": "Avanzar y retroceder en el medio",
+  "What the dial always did: 5 seconds per notch.": "Lo que la rueda siempre hizo: 5 segundos por paso.",
+  "Change the brightness": "Cambiar el brillo",
+  "The media is then no longer scrolled by this dial. Switch back here at any time.": "Entonces esta rueda ya no desplaza el medio. Puedes volver aquí en cualquier momento.",
+  "Your choices are saved. The volume choice and the mode of the right dial apply now; the brightness itself is not applied yet.": "Tus elecciones se guardan. La elección del volumen y el modo de la rueda derecha se aplican ya; el brillo en sí aún no se aplica."
 }

@@ -16,11 +16,13 @@ Column {
 
     // The choice as drawn: from the simulation when there is one (in memory), else from the saved choices.
     readonly property bool volumeOn: sim !== null ? sim.volumeTicked : (store !== null ? store.volume : true)
+    readonly property bool rightBrightnessOn: sim !== null ? sim.rightBrightness : (store !== null && store.rightBrightness)
     readonly property bool monitorOn: sim !== null ? sim.monitorTicked : (store !== null && store.monitor)
     readonly property bool moduleOn: sim !== null ? sim.moduleTicked : (store !== null && store.module)
     readonly property bool rgbOn: sim !== null ? sim.rgbTicked : (store !== null && store.rgb)
     signal answered(string error)
     function setVolume(on) { if (sim !== null) sim.volumeTicked = on; else if (store !== null) answered(store.setVolume(on)) }
+    function setRightBrightness(on) { if (sim !== null) sim.rightBrightness = on; else if (store !== null) answered(store.setRightBrightness(on)) }
     function setMonitor(on) { if (sim !== null) sim.monitorTicked = on; else if (store !== null) answered(store.setMonitor(on)) }
     function setModule(on) { if (sim !== null) sim.moduleTicked = on; else if (store !== null) answered(store.setModule(on)) }
     function setRgb(on) { if (sim !== null) sim.rgbTicked = on; else if (store !== null) answered(store.setRgb(on)) }
@@ -168,7 +170,7 @@ Column {
         color: "#ffb74d"
         font.pixelSize: 14
         text: panel.sim !== null ? qsTr("Simulation: nothing is changed on your computer, the module or the keyboard.")
-            : qsTr("Your choices are saved. The volume choice applies to the left dial now; the brightness choices are not applied yet.")
+            : qsTr("Your choices are saved. The volume choice and the mode of the right dial apply now; the brightness itself is not applied yet.")
     }
     Row {
         width: parent.width
@@ -209,20 +211,35 @@ Column {
                 color: "white"
                 font.pixelSize: 14
                 font.bold: true
-                text: qsTr("Right dial: brightness")
+                text: qsTr("Right dial: one mode or the other")
+            }
+            Check {
+                objectName: "actionsRightSeek"
+                label: qsTr("Move forward and back in the media")
+                hint: qsTr("What the dial always did: 5 seconds per notch.")
+                ticked: !panel.rightBrightnessOn
+                onToggled: panel.setRightBrightness(false)
+            }
+            Check {
+                objectName: "actionsRightBrightness"
+                label: qsTr("Change the brightness")
+                hint: qsTr("The media is then no longer scrolled by this dial. Switch back here at any time.")
+                ticked: panel.rightBrightnessOn
+                onToggled: panel.setRightBrightness(true)
             }
             Check {
                 objectName: "actionsMonitor"
                 label: qsTr("Set the brightness of the main screen")
                 hint: panel.sim === null ? qsTr("Through DDC/CI, when the screen answers it.")
                     : panel.sim.monitorAnswers ? qsTr("DDC/CI control available.") : qsTr("Not available: this screen does not answer DDC/CI.")
-                usable: panel.sim === null || panel.sim.monitorAnswers
+                usable: panel.rightBrightnessOn && (panel.sim === null || panel.sim.monitorAnswers)
                 ticked: panel.monitorOn
                 level: panel.sim !== null ? panel.sim.monitorLevel : -1
                 onToggled: panel.setMonitor(!panel.monitorOn)
             }
             Check {
                 objectName: "actionsModule"
+                usable: panel.rightBrightnessOn
                 label: qsTr("Set the brightness of the module")
                 hint: qsTr("LCD screen, LCD keys and lit rings.")
                 ticked: panel.moduleOn
@@ -233,7 +250,7 @@ Column {
                 objectName: "actionsRgb"
                 label: qsTr("Set the brightness of the RGB part")
                 hint: panel.sim === null || panel.sim.rgbAvailable ? qsTr("Keyboard lighting, outside the 24-hour brightness curve.") : qsTr("Not available while the 24-hour brightness curve is on.")
-                usable: panel.sim === null || panel.sim.rgbAvailable
+                usable: panel.rightBrightnessOn && (panel.sim === null || panel.sim.rgbAvailable)
                 ticked: panel.rgbOn
                 level: panel.sim !== null ? panel.sim.rgbLevel : -1
                 onToggled: panel.setRgb(!panel.rgbOn)

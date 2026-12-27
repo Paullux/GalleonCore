@@ -1179,6 +1179,24 @@ private Q_SLOTS:
         QCOMPARE(f.media.volumeTotal, 4); // chosen again
     }
 
+    void theRightDialScrollsTheMediaOrChangesTheBrightnessButNeverBothAndTheModeCanBeSwitchedBack()
+    {
+        Fixture f;
+        const auto parsed = parsePagesConfig(defaultPagesJson());
+        QVERIFY(parsed.config.has_value());
+        f.controller->setConfig(required(parsed.config));
+        f.turnDial(1, 2); // before anything is chosen: the seek, +5 s per click
+        QCOMPARE(f.media.seekTotal, 10);
+        f.controller->setDialActionSettings({.volume = true, .right = RightDialMode::Brightness});
+        f.turnDial(1, 2);
+        QCOMPARE(f.media.seekTotal, 10); // the brightness mode: the media is not scrolled, even with no target ticked
+        f.turnDial(0, 1);
+        QCOMPARE(f.media.volumeTotal, 2); // the left dial is not touched by the mode of the right one
+        f.controller->setDialActionSettings({.volume = true, .right = RightDialMode::Seek});
+        f.turnDial(1, -1);
+        QCOMPARE(f.media.seekTotal, 5); // switched back: the media scrolls again
+    }
+
     void theChoicesFileIsReadAtTheStartAndAgainWhenItChangesAndADamagedOrMissingFileKeepsWhatIsApplied()
     {
         const QTemporaryDir dir;
@@ -1188,15 +1206,15 @@ private Q_SLOTS:
             const DialActionSettingsApplier none(*f.controller, path); // no file: what the dials did before it existed
             QVERIFY(f.controller->dialActionSettings().volume);
         }
-        QVERIFY(writeDialActionSettings(path, {.volume = false, .monitor = true}));
+        QVERIFY(writeDialActionSettings(path, {.volume = false, .right = RightDialMode::Brightness, .monitor = true}));
         DialActionSettingsApplier applier(*f.controller, path);
-        QCOMPARE(f.controller->dialActionSettings(), (DialActionSettings{.volume = false, .monitor = true})); // read at the start
+        QCOMPARE(f.controller->dialActionSettings(), (DialActionSettings{.volume = false, .right = RightDialMode::Brightness, .monitor = true})); // read at the start
 
         QVERIFY(writeFile(path, "{ broken"));
         applier.onFileMaybeChanged();
-        QCOMPARE(f.controller->dialActionSettings(), (DialActionSettings{.volume = false, .monitor = true})); // damaged: what is applied stays
+        QCOMPARE(f.controller->dialActionSettings(), (DialActionSettings{.volume = false, .right = RightDialMode::Brightness, .monitor = true})); // damaged: what is applied stays
 
-        QVERIFY(writeFile(path, R"({"version":1,"volume":"yes","monitor":false,"module":false,"rgb":false})"));
+        QVERIFY(writeFile(path, R"({"version":2,"volume":"yes","right":"seek","monitor":false,"module":false,"rgb":false})"));
         applier.onFileMaybeChanged();
         QVERIFY(!f.controller->dialActionSettings().volume); // a wrong type is damaged too
 

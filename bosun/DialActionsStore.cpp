@@ -33,6 +33,13 @@ QString DialActionsStore::setVolume(bool on)
     return commit(next);
 }
 
+QString DialActionsStore::setRightBrightness(bool brightness)
+{
+    galleond::DialActionSettings next = m_settings;
+    next.right = brightness ? galleond::RightDialMode::Brightness : galleond::RightDialMode::Seek;
+    return commit(next);
+}
+
 QString DialActionsStore::setMonitor(bool on)
 {
     galleond::DialActionSettings next = m_settings;

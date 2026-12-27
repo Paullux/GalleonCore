@@ -1064,9 +1064,13 @@ void PagesController::onDialRotated(int dial, int steps)
         return;
     }
     const Action &turn = m_config.dials.at(static_cast<std::size_t>(dial)).turn;
-    const bool changesVolume = turn.type == ActionType::Media && turn.command == MediaCommand::Volume;
-    if (!dialTurnIsAllowed(m_dialActions, dial, changesVolume)) {
-        qInfo() << "galleond: dial" << dial << "step" << steps << "ignored: the volume is not chosen for this dial";
+    TurnKind kind = TurnKind::Other;
+    if (turn.type == ActionType::Media && turn.command == MediaCommand::Volume)
+        kind = TurnKind::Volume;
+    else if (turn.type == ActionType::Media && turn.command == MediaCommand::Seek)
+        kind = TurnKind::Seek;
+    if (!dialTurnIsAllowed(m_dialActions, dial, kind)) {
+        qInfo() << "galleond: dial" << dial << "step" << steps << "ignored: this dial does something else in the mode that is chosen";
         return;
     }
     perform(turn, steps);

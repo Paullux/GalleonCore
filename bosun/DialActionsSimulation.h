@@ -21,6 +21,7 @@ class DialActionsSimulation : public QObject
     Q_OBJECT
     Q_PROPERTY(int volume READ volume NOTIFY changed)
     Q_PROPERTY(bool volumeTicked READ volumeTicked WRITE setVolumeTicked NOTIFY changed)
+    Q_PROPERTY(bool rightBrightness READ rightBrightness WRITE setRightBrightness NOTIFY changed) // the right dial: brightness (true) or media seek (false)
     Q_PROPERTY(bool monitorTicked READ monitorTicked WRITE setMonitorTicked NOTIFY changed)
     Q_PROPERTY(bool moduleTicked READ moduleTicked WRITE setModuleTicked NOTIFY changed)
     Q_PROPERTY(bool rgbTicked READ rgbTicked WRITE setRgbTicked NOTIFY changed)
@@ -38,6 +39,7 @@ public:
 
     [[nodiscard]] int volume() const { return m_volume; }
     [[nodiscard]] bool volumeTicked() const { return m_volumeTicked; }
+    [[nodiscard]] bool rightBrightness() const { return m_rightBrightness; }
     [[nodiscard]] bool monitorTicked() const { return target(galleond::BrightnessTarget::MainMonitor).selected; }
     [[nodiscard]] bool moduleTicked() const { return target(galleond::BrightnessTarget::Module).selected; }
     [[nodiscard]] bool rgbTicked() const { return target(galleond::BrightnessTarget::Rgb).selected; }
@@ -51,14 +53,15 @@ public:
     [[nodiscard]] int lcdLevel() const;
 
     void setVolumeTicked(bool ticked);
+    void setRightBrightness(bool brightness);
     void setMonitorTicked(bool ticked);
     void setModuleTicked(bool ticked);
     void setRgbTicked(bool ticked);
     void setMonitorAnswers(bool answers);
     void setRgbCurveOn(bool on);
 
-    // Turns of the dials, in notches (positive: clockwise). The left dial does nothing when the volume is not ticked, the right one nothing when no target
-    // takes part (as the real dials will leave their other action alone then).
+    // Turns of the dials, in notches (positive: clockwise). The left dial does nothing when the volume is not ticked, the right one nothing unless the brightness
+    // mode is chosen and a target takes part (in the seek mode the real dial scrolls the media, which this preview does not show).
     Q_INVOKABLE void turnLeft(int notches);
     Q_INVOKABLE void turnRight(int notches);
 
@@ -75,6 +78,7 @@ private:
 
     int m_volume = 45;
     bool m_volumeTicked = true;
+    bool m_rightBrightness = true; // the preview exists to show the brightness: it starts in that mode
     bool m_rgbCurveOn = false;
     galleond::BrightnessState m_brightness;
     Shown m_shown = Shown::Nothing;
