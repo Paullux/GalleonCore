@@ -12,10 +12,13 @@ class TestLauncherCache : public QObject
     Q_OBJECT
 private Q_SLOTS:
     void installedCatalogueSurvivesTheIsolatedChildBoundary() {
-        LauncherCache cache(QStringLiteral(GALLEON_TEST_LAUNCHER), 1000);
+        // This test is about the catalogue, not the deadline: a generous one, because starting the child can take over a second on a loaded machine
+        // under ASan (seen on 27 December). The deadline itself is tested below with a short one.
+        constexpr int CatalogueDeadlineMs = 15000;
+        LauncherCache cache(QStringLiteral(GALLEON_TEST_LAUNCHER), CatalogueDeadlineMs);
         const auto reference = QStringLiteral("galleon:installed-games");
         QVERIFY(cache.lookup(reference).isEmpty());
-        QTRY_VERIFY_WITH_TIMEOUT(cache.contains(reference), 5000);
+        QTRY_VERIFY_WITH_TIMEOUT(cache.contains(reference), 20000);
         const auto games = cache.lookup(reference).value("games").toArray();
         QCOMPARE(games.size(), 2);
         QCOMPARE(games[0].toObject().value("title").toString(), QStringLiteral("My GOG Game"));
