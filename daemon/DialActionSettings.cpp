@@ -14,7 +14,8 @@
 namespace galleond {
 namespace {
 
-constexpr int Version = 1;
+constexpr int Version = 2;
+constexpr int VersionWithoutRightMode = 1;
 
 void explain(QString *why, const QString &reason)
 {
@@ -24,9 +25,13 @@ void explain(QString *why, const QString &reason)
 
 } // namespace
 
-bool dialTurnIsAllowed(const DialActionSettings &settings, int dial, bool changesVolume)
+bool dialTurnIsAllowed(const DialActionSettings &settings, int dial, TurnKind kind)
 {
-    return !changesVolume || dial != LeftDial || settings.volume;
+    if (kind == TurnKind::Volume && dial == LeftDial)
+        return settings.volume;
+    if (kind == TurnKind::Seek && dial == RightDial)
+        return !settings.brightnessActive();
+    return true;
 }
 
 QByteArray encodeDialActionSettings(const DialActionSettings &settings)
@@ -34,6 +39,7 @@ QByteArray encodeDialActionSettings(const DialActionSettings &settings)
     QJsonObject object;
     object.insert(QStringLiteral("version"), Version);
     object.insert(QStringLiteral("volume"), settings.volume);
+    object.insert(QStringLiteral("right"), settings.right == RightDialMode::Brightness ? QStringLiteral("brightness") : QStringLiteral("seek"));
     object.insert(QStringLiteral("monitor"), settings.monitor);
     object.insert(QStringLiteral("module"), settings.module);
     object.insert(QStringLiteral("rgb"), settings.rgb);
@@ -53,12 +59,18 @@ std::optional<DialActionSettings> parseDialActionSettings(const QByteArray &byte
         return std::nullopt;
     }
     const QJsonObject object = document.object();
-    if (wholeNumber(object.value(QStringLiteral("version")), Version, Version) != Version) {
+    // The version first: it says which keys the file has. Version 1 is the file of before the right dial had a mode.
+    const auto version = wholeNumber(object.value(QStringLiteral("version")), VersionWithoutRightMode, Version);
+    if (!version) {
         explain(why, QStringLiteral("an unknown version"));
         return std::nullopt;
     }
+    const bool withRightMode = *version == Version;
     const QStringList flags = {QStringLiteral("volume"), QStringLiteral("monitor"), QStringLiteral("module"), QStringLiteral("rgb")};
-    if (!hasExactlyKeys(object, QStringList{QStringLiteral("version")} + flags)) {
+    QStringList keys = QStringList{QStringLiteral("version")} + flags;
+    if (withRightMode)
+        keys << QStringLiteral("right");
+    if (!hasExactlyKeys(object, keys)) {
         explain(why, QStringLiteral("unexpected or missing keys"));
         return std::nullopt;
     }
@@ -68,10 +80,22 @@ std::optional<DialActionSettings> parseDialActionSettings(const QByteArray &byte
             return std::nullopt;
         }
     }
-    return DialActionSettings{.volume = object.value(QStringLiteral("volume")).toBool(),
-                              .monitor = object.value(QStringLiteral("monitor")).toBool(),
-                              .module = object.value(QStringLiteral("module")).toBool(),
-                              .rgb = object.value(QStringLiteral("rgb")).toBool()};
+    DialActionSettings settings{.volume = object.value(QStringLiteral("volume")).toBool(),
+                                .monitor = object.value(QStringLiteral("monitor")).toBool(),
+                                .module = object.value(QStringLiteral("module")).toBool(),
+                                .rgb = object.value(QStringLiteral("rgb")).toBool()};
+    if (withRightMode) {
+        const QJsonValue right = object.value(QStringLiteral("right"));
+        if (!right.isString() || (right.toString() != QLatin1String("seek") && right.toString() != QLatin1String("brightness"))) {
+            explain(why, QStringLiteral("the right dial mode is not \"seek\" or \"brightness\""));
+            return std::nullopt;
+        }
+        settings.right = right.toString() == QLatin1String("brightness") ? RightDialMode::Brightness : RightDialMode::Seek;
+    } else {
+        // What a file of version 1 meant: the brightness when a target was ticked, else what the dial always did.
+        settings.right = settings.monitor || settings.module || settings.rgb ? RightDialMode::Brightness : RightDialMode::Seek;
+    }
+    return settings;
 }
 
 QString dialActionSettingsPath()

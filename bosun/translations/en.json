@@ -1055,6 +1055,11 @@
   "Light rings": "Light rings",
   "Turn a dial to see its level here.": "Turn a dial to see its level here.",
   "Through DDC/CI, when the screen answers it.": "Through DDC/CI, when the screen answers it.",
-  "Your choices are saved. The volume choice applies to the left dial now; the brightness choices are not applied yet.": "Your choices are saved. The volume choice applies to the left dial now; the brightness choices are not applied yet.",
-  "The choices for the dials could not be saved.": "The choices for the dials could not be saved."
+  "The choices for the dials could not be saved.": "The choices for the dials could not be saved.",
+  "Right dial: one mode or the other": "Right dial: one mode or the other",
+  "Move forward and back in the media": "Move forward and back in the media",
+  "What the dial always did: 5 seconds per notch.": "What the dial always did: 5 seconds per notch.",
+  "Change the brightness": "Change the brightness",
+  "The media is then no longer scrolled by this dial. Switch back here at any time.": "The media is then no longer scrolled by this dial. Switch back here at any time.",
+  "Your choices are saved. The volume choice and the mode of the right dial apply now; the brightness itself is not applied yet.": "Your choices are saved. The volume choice and the mode of the right dial apply now; the brightness itself is not applied yet."
 }

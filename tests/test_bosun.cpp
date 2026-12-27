@@ -4322,6 +4322,14 @@ QtObject {
         QCOMPARE(sim.moduleLevel(), 40);
         QCOMPARE(sim.monitorLevel(), 50);
 
+        sim.setRightBrightness(false); // the seek mode: the right dial no longer changes any brightness
+        const int atSeek = sim.moduleLevel();
+        sim.turnRight(3);
+        QCOMPARE(sim.moduleLevel(), atSeek);
+        sim.setRightBrightness(true); // and switched back, it does again
+        sim.turnRight(1);
+        QVERIFY(sim.moduleLevel() != atSeek);
+
         sim.setModuleTicked(false); // nothing takes part: the right dial does nothing
         const int before = sim.moduleLevel();
         sim.turnRight(3);
@@ -4346,6 +4354,13 @@ QtObject {
             QCOMPARE(changed.count(), 1);
             QCOMPARE(store.setVolume(false), QString());
         }
+        {
+            bosun::DialActionsStore modes(dir.filePath("modes.json"));
+            QVERIFY(!modes.rightBrightness()); // the right dial scrolls the media until the brightness is chosen
+            QCOMPARE(modes.setRightBrightness(true), QString());
+            QVERIFY(modes.rightBrightness());
+        }
+        QVERIFY(bosun::DialActionsStore(dir.filePath("modes.json")).rightBrightness()); // saved
         const bosun::DialActionsStore again(file);
         QVERIFY(!again.volume());
         QVERIFY(again.module());
@@ -4402,9 +4417,19 @@ QtObject {
             QCOMPARE(curve->isVisible(), simulating);
             QVERIFY(volume->property("ticked").toBool());
             QCOMPARE(module->property("ticked").toBool(), simulating); // the simulation starts with everything ticked, the saved choices as before the file
-            QVERIFY(rgb->property("usable").toBool());
+            QCOMPARE(rgb->property("usable").toBool(), simulating); // the targets only count in the brightness mode: saved choices start in the seek mode
+            auto *rightSeek = root->findChild<QQuickItem *>("actionsRightSeek");
+            auto *rightBrightness = root->findChild<QQuickItem *>("actionsRightBrightness");
+            QVERIFY(rightSeek);
+            QVERIFY(rightBrightness);
+            QCOMPARE(rightSeek->property("ticked").toBool(), !simulating); // one mode or the other, never both
+            QCOMPARE(rightBrightness->property("ticked").toBool(), simulating);
 
             if (!simulating) {
+                QVERIFY(QMetaObject::invokeMethod(rightBrightness, "toggled")); // the switch: saved, and the targets become usable
+                QVERIFY(choices.rightBrightness());
+                QVERIFY(!rightSeek->property("ticked").toBool());
+                QVERIFY(module->property("usable").toBool());
                 QVERIFY(QMetaObject::invokeMethod(module, "toggled")); // saved, not simulated
                 QVERIFY(choices.module());
                 QVERIFY(module->property("ticked").toBool());
@@ -4429,7 +4454,7 @@ QtObject {
         // What was saved is what the section left in the file: the module ticked and the volume not, nothing else written.
         const auto saved = galleond::readDialActionSettings(choicesFile);
         QVERIFY(saved.has_value());
-        QCOMPARE(saved.value_or(galleond::DialActionSettings{}), (galleond::DialActionSettings{.volume = false, .monitor = false, .module = true, .rgb = false}));
+        QCOMPARE(saved.value_or(galleond::DialActionSettings{}), (galleond::DialActionSettings{.volume = false, .right = galleond::RightDialMode::Brightness, .monitor = false, .module = true, .rgb = false}));
         QVERIFY(!QFile::exists(ringsFile)); // the rings file is not touched
     }
 

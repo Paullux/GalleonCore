@@ -1055,6 +1055,11 @@
   "Light rings": "Leuchtringe",
   "Turn a dial to see its level here.": "Drehen Sie einen Drehregler, um seinen Wert hier zu sehen.",
   "Through DDC/CI, when the screen answers it.": "Über DDC/CI, wenn der Bildschirm es unterstützt.",
-  "Your choices are saved. The volume choice applies to the left dial now; the brightness choices are not applied yet.": "Ihre Auswahl wird gespeichert. Die Auswahl der Lautstärke gilt bereits für den linken Drehregler; die der Helligkeit wird noch nicht angewendet.",
-  "The choices for the dials could not be saved.": "Die Auswahl für die Drehregler konnte nicht gespeichert werden."
+  "The choices for the dials could not be saved.": "Die Auswahl für die Drehregler konnte nicht gespeichert werden.",
+  "Right dial: one mode or the other": "Rechter Drehregler: der eine oder der andere Modus",
+  "Move forward and back in the media": "Im Medium vor- und zurückspulen",
+  "What the dial always did: 5 seconds per notch.": "Das hat der Drehregler schon immer getan: 5 Sekunden pro Raststufe.",
+  "Change the brightness": "Helligkeit ändern",
+  "The media is then no longer scrolled by this dial. Switch back here at any time.": "Das Medium wird dann nicht mehr mit diesem Drehregler vor- und zurückgespult. Du kannst jederzeit hier zurückwechseln.",
+  "Your choices are saved. The volume choice and the mode of the right dial apply now; the brightness itself is not applied yet.": "Deine Auswahl wird gespeichert. Die Lautstärke-Auswahl und der Modus des rechten Drehreglers gelten jetzt; die Helligkeit selbst wird noch nicht angewendet."
 }

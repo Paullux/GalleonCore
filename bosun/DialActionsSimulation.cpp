@@ -35,6 +35,14 @@ int DialActionsSimulation::lcdLevel() const
     return -1;
 }
 
+void DialActionsSimulation::setRightBrightness(bool brightness)
+{
+    if (brightness == m_rightBrightness)
+        return;
+    m_rightBrightness = brightness;
+    Q_EMIT changed();
+}
+
 void DialActionsSimulation::setVolumeTicked(bool ticked)
 {
     if (ticked == m_volumeTicked)
@@ -85,7 +93,7 @@ void DialActionsSimulation::turnLeft(int notches)
 
 void DialActionsSimulation::turnRight(int notches)
 {
-    if (notches == 0 || !galleond::lowestLevel(m_brightness))
+    if (notches == 0 || !m_rightBrightness || !galleond::lowestLevel(m_brightness))
         return;
     m_brightness = galleond::turnBrightness(m_brightness, notches);
     m_shown = Shown::Brightness;
