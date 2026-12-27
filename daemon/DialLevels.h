@@ -40,8 +40,8 @@ struct BrightnessState
     friend bool operator==(const BrightnessState &, const BrightnessState &) = default;
 };
 
-// The state the daemon starts with: every level full, nothing ticked, and only the module available; the main screen and the keyboard lighting are not applied
-// yet, so they never take part. Pure.
+// The state the daemon starts with: every level full, nothing ticked, and only the module available: the keyboard lighting takes part once its level is known and
+// the 24-hour curve is not in charge (the daemon says so), the main screen is not applied yet so it never takes part. Pure.
 [[nodiscard]] BrightnessState moduleOnlyBrightness();
 
 // Whether a target takes part in the dial: ticked and available. Pure.
@@ -53,6 +53,9 @@ struct BrightnessState
 
 // Ticks or unticks one target: the targets are no longer aligned (the next notch aligns them again). Pure.
 [[nodiscard]] BrightnessState withSelection(BrightnessState state, BrightnessTarget target, bool selected);
+// A device that reports a level of its own (the keyboard, read back; a Web Hub change): the new level, and the targets are no longer aligned when it is not the one
+// held (the next notch aligns them again). A level outside 0..100 is clamped. Pure.
+[[nodiscard]] BrightnessState withLevel(BrightnessState state, BrightnessTarget target, int level);
 // A device that answers or stops answering: not aligned any more when what takes part changed. Pure.
 [[nodiscard]] BrightnessState withAvailability(BrightnessState state, BrightnessTarget target, bool available);
 
@@ -60,6 +63,12 @@ struct BrightnessState
 // selection changed only aligns the targets on their lowest level (it does not step); each following notch moves the shared level by DialBrightnessStep,
 // kept between DialBrightnessFloor and 100 (the alignment too: a target under the floor is raised to it). Only the targets that take part change. Pure.
 [[nodiscard]] BrightnessState turnBrightness(BrightnessState state, int notches);
+
+// The keyboard counts its brightness in steps of 100 from 0 to 1000 (KeyboardController::acceptedBrightness) and the dial in percent: the nearest tenth of the
+// scale, and back. Whatever the keyboard holds (it may have been set elsewhere to a value that is not a step) gives a level the dial can use, and a level of the
+// dial gives a value the keyboard accepts. Pure.
+[[nodiscard]] int percentOfKeyboardBrightness(int keyboardValue);
+[[nodiscard]] int keyboardBrightnessOfPercent(int percent);
 
 // The volume after `notches` turns of the left dial, `step` points each, kept between 0 and 100. Pure.
 [[nodiscard]] int turnVolume(int level, int notches, int step = DialVolumeStep);

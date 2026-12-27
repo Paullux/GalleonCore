@@ -64,6 +64,28 @@ BrightnessState withSelection(BrightnessState state, BrightnessTarget target, bo
     return state;
 }
 
+BrightnessState withLevel(BrightnessState state, BrightnessTarget target, int level)
+{
+    LevelTarget &entry = state.targets.at(static_cast<std::size_t>(target));
+    const int clamped = clampLevel(level);
+    if (entry.level != clamped) {
+        entry.level = clamped;
+        state.aligned = false;
+    }
+    return state;
+}
+
+int percentOfKeyboardBrightness(int keyboardValue)
+{
+    const long long tenths = (static_cast<long long>(std::clamp(keyboardValue, 0, 1000)) + 50) / 100; // the nearest step of 100
+    return clampLevel(tenths * 10);
+}
+
+int keyboardBrightnessOfPercent(int percent)
+{
+    return std::clamp(percent, 0, DialLevelMax) / 10 * 100;
+}
+
 BrightnessState withAvailability(BrightnessState state, BrightnessTarget target, bool available)
 {
     LevelTarget &entry = state.targets.at(static_cast<std::size_t>(target));

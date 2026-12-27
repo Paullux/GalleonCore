@@ -1227,6 +1227,60 @@ private Q_SLOTS:
         QCOMPARE(chosen.count(), count);
     }
 
+    void theKeyboardLightingJoinsTheBrightnessDialOnlyOnceAllowedAndReadAndFollowsTheSharedLevel()
+    {
+        Fixture f;
+        const auto parsed = parsePagesConfig(defaultPagesJson());
+        QVERIFY(parsed.config.has_value());
+        f.controller->setConfig(required(parsed.config));
+        QSignalSpy keyboard(f.controller.get(), &PagesController::keyboardBrightnessChosen);
+        QSignalSpy module(f.controller.get(), &PagesController::moduleBrightnessChosen);
+        QSignalSpy shown(f.controller.get(), &PagesController::brightnessChosen);
+        const QSignalSpy wanted(f.controller.get(), &PagesController::rgbLevelWanted);
+
+        // Ticked, but its level is not known and nobody said it is allowed: the keyboard is asked for its level (a read), and the dial does nothing.
+        f.controller->setDialActionSettings({.volume = true, .right = RightDialMode::Brightness, .rgb = true});
+        QCOMPARE(wanted.count(), 1);
+        f.turnDial(1, -1);
+        QCOMPARE(keyboard.count(), 0);
+        QCOMPARE(shown.count(), 0);
+        QVERIFY(wanted.count() >= 2); // asked again while it is not known
+
+        // Allowed and read at 30 %: the first notch aligns on it (nothing steps), the next ones move it by 10 points, and nothing of the module changes.
+        f.controller->setRgbAllowed(true);
+        f.controller->setRgbLevel(30);
+        f.turnDial(1, -1);
+        QCOMPARE(keyboard.count(), 1);
+        QCOMPARE(keyboard.last().first().toInt(), 30);
+        f.turnDial(1, -1);
+        QCOMPARE(keyboard.last().first().toInt(), 20);
+        QCOMPARE(shown.last().first().toInt(), 20);
+        QCOMPARE(module.count(), 0);
+
+        // Both ticked: the module (at full level) and the keyboard (at 20 %) are aligned on the lowest, then move together.
+        f.controller->setDialActionSettings({.volume = true, .right = RightDialMode::Brightness, .module = true, .rgb = true});
+        f.turnDial(1, 1);
+        QCOMPARE(module.last().first().toInt(), 20);
+        QCOMPARE(keyboard.last().first().toInt(), 20);
+        f.turnDial(1, 1);
+        QCOMPARE(module.last().first().toInt(), 30);
+        QCOMPARE(keyboard.last().first().toInt(), 30);
+
+        // The keyboard was changed elsewhere (the Web Hub): the next notch aligns again on the lowest.
+        f.controller->setRgbLevel(70);
+        f.turnDial(1, 1);
+        QCOMPARE(module.last().first().toInt(), 30);
+        QCOMPARE(keyboard.last().first().toInt(), 30);
+
+        // The 24-hour curve (or the live lighting) takes the keyboard: it no longer takes part, the module goes on alone.
+        f.controller->setRgbAllowed(false);
+        const auto keyboardSignals = keyboard.count();
+        f.turnDial(1, 1);
+        f.turnDial(1, 1);
+        QCOMPARE(keyboard.count(), keyboardSignals);
+        QCOMPARE(module.last().first().toInt(), 40); // the first notch aligns again (the targets changed), the second steps
+    }
+
     void theRightDialScrollsTheMediaOrChangesTheBrightnessButNeverBothAndTheModeCanBeSwitchedBack()
     {
         Fixture f;

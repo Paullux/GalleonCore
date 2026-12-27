@@ -74,6 +74,34 @@ private Q_SLOTS:
         QVERIFY(!rig.scheduler->applied());
     }
 
+    void theSchedulerSaysWhenTheCurveIsSwitchedOnOrOffAndNotWhenAFileIsDamaged()
+    {
+        Rig rig;
+        QVERIFY(writeBrightnessCurve(rig.path, curveWith(BrightnessCurve::Mode::Slider)));
+        rig.start();
+        QVERIFY(!rig.scheduler->curveActive());
+        const QSignalSpy changed(rig.scheduler.get(), &BrightnessScheduler::curveActiveChanged);
+        QVERIFY(writeBrightnessCurve(rig.path, curveWith(BrightnessCurve::Mode::Curve)));
+        rig.scheduler->reload();
+        QVERIFY(rig.scheduler->curveActive());
+        QCOMPARE(changed.count(), 1);
+        QVERIFY(changed.first().first().toBool());
+        rig.scheduler->reload(); // the same file again: nothing to say
+        QCOMPARE(changed.count(), 1);
+        QFile damaged(rig.path);
+        QVERIFY(damaged.open(QIODevice::WriteOnly | QIODevice::Truncate));
+        QVERIFY(damaged.write("not a curve") > 0);
+        damaged.close();
+        rig.scheduler->reload(); // a damaged file leaves the curve in force: nothing to say
+        QVERIFY(rig.scheduler->curveActive());
+        QCOMPARE(changed.count(), 1);
+        QVERIFY(writeBrightnessCurve(rig.path, curveWith(BrightnessCurve::Mode::Slider)));
+        rig.scheduler->reload();
+        QVERIFY(!rig.scheduler->curveActive());
+        QCOMPARE(changed.count(), 2);
+        QVERIFY(!changed.last().first().toBool());
+    }
+
     void withoutAFileNothingIsReadOrWritten()
     {
         Rig rig;

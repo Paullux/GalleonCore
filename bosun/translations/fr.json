@@ -1060,6 +1060,6 @@
   "What the dial always did: 5 seconds per notch.": "Ce que la molette a toujours fait : 5 secondes par cran.",
   "Change the brightness": "Changer la luminosité",
   "The media is then no longer scrolled by this dial. Switch back here at any time.": "Le média n'est alors plus défilé par cette molette. Tu peux revenir ici à tout moment.",
-  "Your choices are saved. The volume, the mode of the right dial and the brightness of the module apply now; the main screen and the RGB part are not applied yet.": "Tes choix sont enregistrés. Le volume, le mode de la molette droite et la luminosité du module s'appliquent maintenant ; l'écran principal et la partie RGB ne sont pas encore appliqués.",
-  "At the first notch, the chosen targets go to their lowest level. Then they change together by steps of 10 points, never below 10 %.": "Au premier cran, les cibles choisies passent à leur niveau le plus bas. Puis elles changent ensemble par pas de 10 points, jamais sous 10 %."
+  "At the first notch, the chosen targets go to their lowest level. Then they change together by steps of 10 points, never below 10 %.": "Au premier cran, les cibles choisies passent à leur niveau le plus bas. Puis elles changent ensemble par pas de 10 points, jamais sous 10 %.",
+  "Your choices are saved. The volume, the mode of the right dial and the brightness of the module and of the RGB part apply now; the main screen is not applied yet.": "Tes choix sont enregistrés. Le volume, le mode de la molette droite et la luminosité du module et de la partie RGB s'appliquent maintenant ; l'écran principal n'est pas encore appliqué."
 }

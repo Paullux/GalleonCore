@@ -150,9 +150,14 @@ public:
     void setRingSettings(const RingSettings &settings);
     [[nodiscard]] RingSettings ringSettings() const { return m_rings; }
     // What the dials do when turned without a press (DialActionSettings.h). The left dial changes the system volume only when it is chosen (the default, as before
-    // the file existed); the right dial scrolls the media or, in the brightness mode, changes the brightness of the module when its box is ticked (the main screen and the
-    // keyboard lighting are not applied yet). Nothing is redrawn.
+    // the file existed); the right dial scrolls the media or, in the brightness mode, changes the brightness of the module and of the keyboard lighting when their boxes are ticked (the
+    // main screen is not applied yet). Nothing is redrawn.
     void setDialActionSettings(const DialActionSettings &settings);
+    // The keyboard lighting as a target of the brightness dial (the keyboard half of the daemon is not known here: main.cpp says what it learns). `allowed` is false
+    // while the 24-hour curve or the live lighting holds the keyboard's brightness; the level (0 to 100, the nearest tenth) is what the keyboard holds, read back.
+    // The target takes part once it is allowed AND its level is known; a level that is not the one held breaks the alignment (the Web Hub changed it).
+    void setRgbAllowed(bool allowed);
+    void setRgbLevel(int percent);
     [[nodiscard]] DialActionSettings dialActionSettings() const { return m_dialActions; }
 
 Q_SIGNALS:
@@ -175,6 +180,12 @@ Q_SIGNALS:
     void screensaverConfigChanged();
     // The right dial, in the brightness mode, chose a level for the module (0 to 100): the module's brightness (ModuleBrightness) and the screen's level display follow.
     void moduleBrightnessChosen(int percent);
+    // The same for the keyboard lighting (0 to 100, in tenths): main.cpp writes it to the keyboard, after a rest of the dial.
+    void keyboardBrightnessChosen(int percent);
+    // The level shared by the targets after a turn: the screen of the module shows it for a moment, as for the volume.
+    void brightnessChosen(int percent);
+    // The keyboard lighting is ticked in the brightness mode and its level is not known: main.cpp reads it from the keyboard (a read, never a write).
+    void rgbLevelWanted();
 
 private:
     // The configuration of the key on the current page, or nullptr. Points
@@ -200,10 +211,12 @@ private:
     QStringList m_beforeGameStack;
     galleon::StreamDeck *m_deck;
     RingSettings m_rings;
-    // `steps` turns of the right dial in the brightness mode: the level of the module changes (DialLevels.h) when its box is ticked.
-    void turnModuleBrightness(int steps);
+    // `steps` turns of the right dial in the brightness mode: the targets that are ticked and available change together (DialLevels.h) and say so by signals.
+    void turnBrightnessTargets(int steps);
     DialActionSettings m_dialActions;
-    BrightnessState m_brightness = moduleOnlyBrightness(); // the targets of the right dial in the brightness mode; only the module is applied so far
+    BrightnessState m_brightness = moduleOnlyBrightness(); // the targets of the right dial in the brightness mode: the module, and the keyboard lighting once allowed and read
+    bool m_rgbAllowed = false; // the 24-hour curve and the live lighting are not in charge, as main.cpp says
+    bool m_rgbKnown = false;   // the level of the keyboard was read
     int m_moduleLevel = DialLevelMax;                   // the level of the module, 0 to 100: the rings are dimmed by it (the screen and keys by ModuleBrightness)
     MediaController *m_media;
     TileRenderer m_tiles;
