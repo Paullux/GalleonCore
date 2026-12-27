@@ -42,4 +42,36 @@ inline constexpr int MaxProbeTextLength = 128;
 // The text the person copies back: one block per monitor, with the level as a percentage of the screen's own range when it answered. Pure.
 [[nodiscard]] QString formatProbe(const MonitorProbeResult &result);
 
+// The measurement of a WRITE, for `galleond --measure-monitor-write`: the one thing the read cannot say is how long a write takes and whether the screen follows
+// it. It writes three values in a row, each a step under the one the screen holds (or over it when there is no room under), reads the screen back after each, times
+// every call, and puts the original value back in every case, even after a failure. The screen of the main display only. Run it only on purpose: it changes the
+// brightness of the screen for a second or two, and some screens keep what they are given in their own memory (the original is restored for that reason).
+struct MonitorWriteStep
+{
+    int written = -1;          // the value sent (the screen's own units)
+    bool accepted = false;     // the system said the write was done
+    int writeMilliseconds = -1;
+    std::optional<int> readBack; // what the screen held right after, when it answered
+    int readMilliseconds = -1;
+};
+
+struct MonitorWriteProbe
+{
+    QString platform;
+    QString problem;           // set when nothing could be measured (no screen that answers, no room in its range, no backend)
+    int original = -1;
+    int minimum = -1;
+    int maximum = -1;
+    std::vector<MonitorWriteStep> steps;
+    MonitorWriteStep restore;  // putting the original value back
+    bool restored = false;     // the screen holds the original value again, read back
+};
+
+// The three values to try for a screen at `current` in [minimum, maximum]: steps of a tenth of the range (at least 1) away from the current value, under it if
+// there is room, else over it. Empty when the range is too small for three distinct values. Pure.
+[[nodiscard]] std::vector<int> writeProbeValues(int current, int minimum, int maximum);
+
+[[nodiscard]] MonitorWriteProbe probeMonitorWrite();
+[[nodiscard]] QString formatWriteProbe(const MonitorWriteProbe &probe);
+
 } // namespace galleond

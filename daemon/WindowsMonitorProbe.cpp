@@ -107,3 +107,71 @@ MonitorProbeResult probeMonitors()
 }
 
 } // namespace galleond
+
+// The measurement of a write (see MonitorProbe.h). The screen of the main display only; the original value is put back whatever happens.
+namespace galleond {
+namespace {
+
+MonitorWriteStep writeAndReadBack(HANDLE monitor, int value)
+{
+    MonitorWriteStep step;
+    step.written = value;
+    QElapsedTimer clock;
+    clock.start();
+    step.accepted = SetMonitorBrightness(monitor, static_cast<DWORD>(value)) != FALSE;
+    step.writeMilliseconds = static_cast<int>(clock.elapsed());
+    DWORD minimum = 0;
+    DWORD current = 0;
+    DWORD maximum = 0;
+    clock.restart();
+    const BOOL answered = GetMonitorBrightness(monitor, &minimum, &current, &maximum);
+    step.readMilliseconds = static_cast<int>(clock.elapsed());
+    if (answered != FALSE)
+        step.readBack = static_cast<int>(current);
+    return step;
+}
+
+} // namespace
+
+MonitorWriteProbe probeMonitorWrite()
+{
+    MonitorWriteProbe probe;
+    probe.platform = QSysInfo::prettyProductName();
+    const POINT origin{0, 0};
+    const HMONITOR main = MonitorFromPoint(origin, MONITOR_DEFAULTTOPRIMARY);
+    DWORD count = 0;
+    if (main == nullptr || GetNumberOfPhysicalMonitorsFromHMONITOR(main, &count) == FALSE || count == 0) {
+        probe.problem = QStringLiteral("The system gives no physical monitor for the main display (error %1): nothing was written.").arg(GetLastError());
+        return probe;
+    }
+    count = std::min<DWORD>(count, static_cast<DWORD>(MaxProbedMonitors));
+    std::vector<PHYSICAL_MONITOR> physical(count);
+    if (GetPhysicalMonitorsFromHMONITOR(main, count, physical.data()) == FALSE) {
+        probe.problem = QStringLiteral("The physical monitors could not be listed (error %1): nothing was written.").arg(GetLastError());
+        return probe;
+    }
+    const HANDLE monitor = physical.front().hPhysicalMonitor;
+    DWORD minimum = 0;
+    DWORD current = 0;
+    DWORD maximum = 0;
+    if (GetMonitorBrightness(monitor, &minimum, &current, &maximum) == FALSE) {
+        probe.problem = QStringLiteral("The main screen does not give its brightness (error %1): nothing was written.").arg(GetLastError());
+    } else {
+        probe.original = static_cast<int>(current);
+        probe.minimum = static_cast<int>(minimum);
+        probe.maximum = static_cast<int>(maximum);
+        const std::vector<int> values = writeProbeValues(probe.original, probe.minimum, probe.maximum);
+        if (values.empty()) {
+            probe.problem = QStringLiteral("The range of the screen leaves no room for three distinct values: nothing was written.");
+        } else {
+            for (const int value : values)
+                probe.steps.push_back(writeAndReadBack(monitor, value));
+            probe.restore = writeAndReadBack(monitor, probe.original); // always, even if a write was refused
+            probe.restored = probe.restore.readBack && *probe.restore.readBack == probe.original;
+        }
+    }
+    DestroyPhysicalMonitors(count, physical.data());
+    return probe;
+}
+
+} // namespace galleond

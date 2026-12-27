@@ -599,6 +599,9 @@ int main(int argc, char *argv[])
     const QCommandLineOption measureMonitor(QStringLiteral("measure-monitor"),
         QStringLiteral("Read what the screens answer about their brightness (DDC/CI), write nothing, print it and exit without opening HID."));
     parser.addOption(measureMonitor);
+    const QCommandLineOption measureMonitorWrite(QStringLiteral("measure-monitor-write"),
+        QStringLiteral("Write three brightness values to the main screen, time them, put the original back, print it and exit without opening HID."));
+    parser.addOption(measureMonitorWrite);
 #ifndef Q_OS_WIN
     // --version and --help are answered here and main() returns, instead of QCommandLineParser::process() calling exit(): exit() ends the process
     // while `app` is still alive on this stack, so Qt's per-thread storage is destroyed before the end of the thread ("QThreadStorage: entry N
@@ -615,6 +618,14 @@ int main(int argc, char *argv[])
     }
 #endif
     parser.process(app);
+    if (parser.isSet(measureMonitorWrite)) {
+        // The one measurement that WRITES to a screen, only when asked by name: the original value is put back (MonitorProbe.h). No device, no lock, no bus name.
+        QFile output;
+        if (!output.open(stdout, QIODevice::WriteOnly))
+            return 1;
+        const QByteArray bytes = galleond::formatWriteProbe(galleond::probeMonitorWrite()).toUtf8();
+        return output.write(bytes) == bytes.size() && output.flush() ? 0 : 1;
+    }
     if (parser.isSet(measureMonitor)) {
         // A read only measurement for the owner's screens (nothing about the main screen is filled in without one): no device, no instance lock, no bus name.
         QFile output;

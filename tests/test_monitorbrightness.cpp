@@ -137,6 +137,43 @@ private Q_SLOTS:
         QVERIFY(!rawOfPercentInRange(50, 60, 20).has_value());
     }
 
+    void theWriteMeasurementTriesThreeValuesAwayFromTheCurrentOneAndNeverOutsideTheRange()
+    {
+        QCOMPARE(writeProbeValues(100, 0, 100), (std::vector<int>{90, 80, 70})); // the screen that was measured: under the current value
+        QCOMPARE(writeProbeValues(20, 0, 100), (std::vector<int>{30, 40, 50})); // no room under: over it
+        QCOMPARE(writeProbeValues(50, 0, 100), (std::vector<int>{40, 30, 20}));
+        QCOMPARE(writeProbeValues(0, 0, 100), (std::vector<int>{10, 20, 30}));
+        QCOMPARE(writeProbeValues(5, 0, 5), (std::vector<int>{4, 3, 2})); // a small range with room under
+        QVERIFY(writeProbeValues(1, 0, 3).empty());   // a range too small for three steps on either side
+        QVERIFY(writeProbeValues(50, 60, 20).empty()); // an empty range
+        QVERIFY(writeProbeValues(150, 0, 100).empty()); // a value outside the range is not trusted
+        for (const int value : writeProbeValues(1, 0, 3))
+            QVERIFY(value >= 0 && value <= 3);
+    }
+
+    void theWriteMeasurementTextSaysWhetherTheOriginalValueIsBack()
+    {
+        MonitorWriteProbe probe;
+        probe.platform = QStringLiteral("Test system");
+        probe.original = 100;
+        probe.minimum = 0;
+        probe.maximum = 100;
+        probe.steps.push_back({.written = 90, .accepted = true, .writeMilliseconds = 180, .readBack = 90, .readMilliseconds = 60});
+        probe.restore = {.written = 100, .accepted = true, .writeMilliseconds = 170, .readBack = 100, .readMilliseconds = 61};
+        probe.restored = true;
+        QString text = formatWriteProbe(probe);
+        QVERIFY(text.contains(QStringLiteral("Write 1: wrote 90: accepted in 180 ms, read back 90 in 60 ms")));
+        QVERIFY(text.contains(QStringLiteral("The original value 100 is held again: yes")));
+        probe.restored = false;
+        probe.steps.front().accepted = false;
+        text = formatWriteProbe(probe);
+        QVERIFY(text.contains(QStringLiteral("REFUSED")));
+        QVERIFY(text.contains(QStringLiteral("NO, set the brightness back")));
+        MonitorWriteProbe none;
+        none.problem = QStringLiteral("No backend.");
+        QVERIFY(formatWriteProbe(none).contains(QStringLiteral("Result: No backend.")));
+    }
+
     void theMeasurementTextGivesTheRangeThePercentAndTheDurationOfAScreenThatAnswered()
     {
         MonitorProbeResult result;
