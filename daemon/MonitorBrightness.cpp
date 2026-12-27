@@ -28,6 +28,28 @@ std::optional<int> rawOfPercent(int percent, int maximum)
     return static_cast<int>((static_cast<long long>(clamped) * maximum + 50) / 100);
 }
 
+std::optional<int> percentOfRange(int raw, int minimum, int maximum)
+{
+    if (maximum <= minimum)
+        return std::nullopt;
+    return percentOfRaw(std::clamp(raw, minimum, maximum) - minimum, maximum - minimum);
+}
+
+std::optional<int> rawOfPercentInRange(int percent, int minimum, int maximum)
+{
+    if (maximum <= minimum)
+        return std::nullopt;
+    const std::optional<int> offset = rawOfPercent(percent, maximum - minimum);
+    return offset ? std::optional<int>(minimum + *offset) : std::nullopt;
+}
+
+#ifndef Q_OS_WIN
+std::unique_ptr<MonitorDevice> createMainMonitor()
+{
+    return std::make_unique<NoMonitor>();
+}
+#endif
+
 MonitorBrightnessLink::MonitorBrightnessLink(PagesController &pages, MonitorDevice &device, int restMs, QObject *parent)
     : QObject(parent), m_pages(pages), m_device(device)
 {

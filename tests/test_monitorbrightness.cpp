@@ -125,6 +125,18 @@ private Q_SLOTS:
         QVERIFY(!rawOfPercent(50, -1).has_value());
     }
 
+    void aRangeThatDoesNotStartAtZeroIsConvertedWithItsOwnMinimum()
+    {
+        QCOMPARE(percentOfRange(100, 0, 100), 100); // the screen that was measured
+        QCOMPARE(percentOfRange(30, 20, 60), 25);
+        QCOMPARE(percentOfRange(10, 20, 60), 0); // under the minimum is held at it
+        QVERIFY(!percentOfRange(5, 40, 40).has_value()); // an empty range is not a screen that answered
+        QCOMPARE(rawOfPercentInRange(50, 20, 60), 40);
+        QCOMPARE(rawOfPercentInRange(0, 20, 60), 20);
+        QCOMPARE(rawOfPercentInRange(100, 20, 60), 60);
+        QVERIFY(!rawOfPercentInRange(50, 60, 20).has_value());
+    }
+
     void theMeasurementTextGivesTheRangeThePercentAndTheDurationOfAScreenThatAnswered()
     {
         MonitorProbeResult result;

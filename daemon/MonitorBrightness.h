@@ -39,6 +39,13 @@ public:
 // pure, rounded to the nearest, and clamped; a maximum that is not above 0 is not a screen that answered, so there is no level.
 [[nodiscard]] std::optional<int> percentOfRaw(int raw, int maximum);
 [[nodiscard]] std::optional<int> rawOfPercent(int percent, int maximum);
+// The same for a range that does not start at 0 (the Windows API gives a minimum, a value and a maximum): the percentage of the range, and the value for a percentage.
+[[nodiscard]] std::optional<int> percentOfRange(int raw, int minimum, int maximum);
+[[nodiscard]] std::optional<int> rawOfPercentInRange(int percent, int minimum, int maximum);
+
+// The screen of this system as a MonitorDevice: on Windows the first physical monitor of the main display (daemon/WindowsMonitorDevice.cpp), elsewhere NoMonitor
+// (no backend yet). Every call asks the system again, so a screen that is plugged or unplugged is not left behind in a cache.
+[[nodiscard]] std::unique_ptr<MonitorDevice> createMainMonitor();
 
 // The main screen as a target of the brightness dial of the module. The module side (the pages) and the screen never call each other: this object is where
 // they meet, wired by main.cpp. The dial only decides a level; the screen is written ONCE, after the dial has rested (`restMs`), so that a long turn is one slow

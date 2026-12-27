@@ -36,7 +36,7 @@ QString formatProbe(const MonitorProbeResult &result)
                                                               monitor.primary ? QStringLiteral(" [main screen]") : QString());
         text += QStringLiteral("  Brightness in its capabilities: %1\n").arg(monitor.brightnessSupported ? QStringLiteral("yes") : QStringLiteral("no"));
         if (monitor.current && monitor.minimum && monitor.maximum) {
-            const std::optional<int> percent = percentOfRaw(*monitor.current - *monitor.minimum, *monitor.maximum - *monitor.minimum);
+            const std::optional<int> percent = percentOfRange(*monitor.current, *monitor.minimum, *monitor.maximum);
             text += QStringLiteral("  Answered: minimum %1, current %2, maximum %3").arg(*monitor.minimum).arg(*monitor.current).arg(*monitor.maximum);
             if (percent)
                 text += QStringLiteral(" (%1 % of its range)").arg(*percent);
