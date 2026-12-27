@@ -91,7 +91,7 @@ void NightController::end()
     if (!m_path.isEmpty() && !removeNightFile(m_path))
         qWarning() << "galleond: the night file could not be removed";
     // The brightness first, so that the pages drawn when the others wake up are seen.
-    if (m_deck && m_deck->isOpen() && !m_deck->setBrightness(NightDayBrightness))
+    if (m_deck && m_deck->isOpen() && !m_deck->setBrightness(m_dayBrightness))
         qWarning() << "galleond: could not give the brightness of the module back";
     qInfo() << "galleond: the night is over";
     Q_EMIT activeChanged(false);

@@ -1042,7 +1042,6 @@
   "Set the brightness of the RGB part": "Régler la luminosité de la partie RGB",
   "Keyboard lighting, outside the 24-hour brightness curve.": "Éclairage du clavier, hors courbe de luminosité 24 h.",
   "Not available while the 24-hour brightness curve is on.": "Indisponible tant que la courbe de luminosité 24 h est active.",
-  "At the first notch, the chosen targets go to their lowest level. Then they change together by steps of 10 points.": "Au premier cran, les cibles choisies passent à leur niveau le plus faible. Puis elles évoluent ensemble par pas de 10 points.",
   "Left dial": "Molette gauche",
   "Right dial": "Molette droite",
   "Turn the left dial down": "Tourner la molette gauche vers le bas",
@@ -1061,5 +1060,6 @@
   "What the dial always did: 5 seconds per notch.": "Ce que la molette a toujours fait : 5 secondes par cran.",
   "Change the brightness": "Changer la luminosité",
   "The media is then no longer scrolled by this dial. Switch back here at any time.": "Le média n'est alors plus défilé par cette molette. Tu peux revenir ici à tout moment.",
-  "Your choices are saved. The volume choice and the mode of the right dial apply now; the brightness itself is not applied yet.": "Tes choix sont enregistrés. Le choix du volume et le mode de la molette droite s'appliquent maintenant ; la luminosité elle-même n'est pas encore appliquée."
+  "Your choices are saved. The volume, the mode of the right dial and the brightness of the module apply now; the main screen and the RGB part are not applied yet.": "Tes choix sont enregistrés. Le volume, le mode de la molette droite et la luminosité du module s'appliquent maintenant ; l'écran principal et la partie RGB ne sont pas encore appliqués.",
+  "At the first notch, the chosen targets go to their lowest level. Then they change together by steps of 10 points, never below 10 %.": "Au premier cran, les cibles choisies passent à leur niveau le plus bas. Puis elles changent ensemble par pas de 10 points, jamais sous 10 %."
 }

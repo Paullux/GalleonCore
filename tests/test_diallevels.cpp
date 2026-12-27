@@ -70,13 +70,32 @@ private Q_SLOTS:
         QCOMPARE(sharedLevel(turned), std::optional<int>(40));
     }
 
-    void theLevelStaysBetweenZeroAndAHundred()
+    void theLevelStaysBetweenTheFloorAndAHundred()
     {
         const BrightnessState state = turnBrightness(allThree(), 1);
         QCOMPARE(sharedLevel(turnBrightness(state, 50)), std::optional<int>(100));
-        QCOMPARE(sharedLevel(turnBrightness(state, -50)), std::optional<int>(0));
+        QCOMPARE(sharedLevel(turnBrightness(state, -50)), std::optional<int>(DialBrightnessFloor)); // the dial never turns a device fully dark
         QCOMPARE(sharedLevel(turnBrightness(state, INT_MAX)), std::optional<int>(100)); // a burst of events cannot overflow
-        QCOMPARE(sharedLevel(turnBrightness(state, INT_MIN)), std::optional<int>(0));
+        QCOMPARE(sharedLevel(turnBrightness(state, INT_MIN)), std::optional<int>(DialBrightnessFloor));
+    }
+
+    void theDaemonStartsWithOnlyTheModuleAvailableAtFullLevel()
+    {
+        const BrightnessState state = moduleOnlyBrightness();
+        for (const LevelTarget &target : state.targets) {
+            QCOMPARE(target.level, 100);
+            QVERIFY(!target.selected);
+        }
+        QVERIFY(state.targets.at(static_cast<std::size_t>(BrightnessTarget::Module)).available);
+        QVERIFY(!state.targets.at(static_cast<std::size_t>(BrightnessTarget::MainMonitor)).available); // not applied yet: it never takes part
+        QVERIFY(!state.targets.at(static_cast<std::size_t>(BrightnessTarget::Rgb)).available);
+    }
+
+    void aTargetUnderTheFloorIsRaisedToItAtTheFirstNotch()
+    {
+        BrightnessState state = allThree();
+        state.targets.at(static_cast<std::size_t>(BrightnessTarget::Rgb)).level = 0; // a keyboard that was left dark
+        QCOMPARE(sharedLevel(turnBrightness(state, 1)), std::optional<int>(DialBrightnessFloor));
     }
 
     void aTargetThatIsNotTickedOrNotAvailableIsLeftAlone()

@@ -16,6 +16,9 @@ namespace galleond {
 inline constexpr int DialBrightnessStep = 10;
 inline constexpr int DialVolumeStep = 2; // the step of the volume dial in the pages (`"step": 2`)
 inline constexpr int DialLevelMax = 100;
+// The lowest level the brightness dial reaches: a module or a screen turned fully dark by a dial looks broken (and the person cannot see what they do). Below
+// it only the night mode or a setting of the device goes. Proposed by the project on 27 December 2026, to be confirmed by the owner.
+inline constexpr int DialBrightnessFloor = 10;
 
 enum class BrightnessTarget : std::uint8_t { MainMonitor, Module, Rgb };
 inline constexpr int BrightnessTargetCount = 3;
@@ -37,6 +40,10 @@ struct BrightnessState
     friend bool operator==(const BrightnessState &, const BrightnessState &) = default;
 };
 
+// The state the daemon starts with: every level full, nothing ticked, and only the module available; the main screen and the keyboard lighting are not applied
+// yet, so they never take part. Pure.
+[[nodiscard]] BrightnessState moduleOnlyBrightness();
+
 // Whether a target takes part in the dial: ticked and available. Pure.
 [[nodiscard]] bool takesPart(const LevelTarget &target);
 // The lowest level among the targets that take part; nothing when none does. Pure.
@@ -51,7 +58,7 @@ struct BrightnessState
 
 // `notches` turns of the right dial (positive: clockwise, negative: the other way); 0 or no target taking part changes nothing. The first notch since the
 // selection changed only aligns the targets on their lowest level (it does not step); each following notch moves the shared level by DialBrightnessStep,
-// kept between 0 and 100. Only the targets that take part change. Pure.
+// kept between DialBrightnessFloor and 100 (the alignment too: a target under the floor is raised to it). Only the targets that take part change. Pure.
 [[nodiscard]] BrightnessState turnBrightness(BrightnessState state, int notches);
 
 // The volume after `notches` turns of the left dial, `step` points each, kept between 0 and 100. Pure.

@@ -103,6 +103,19 @@ private Q_SLOTS:
         QVERIFY(ringReports(*rig.transport) > 0); // and the rings out
     }
 
+    void theEndGivesBackTheBrightnessThatTheRightDialChoseNotAlways100()
+    {
+        Rig rig;
+        rig.night->setDayBrightness(40);
+        QVERIFY(rig.night->start(7, 0));
+        rig.night->end();
+        QCOMPARE(brightnesses(*rig.transport).back(), 40);
+        rig.night->setDayBrightness(500); // outside the scale: clamped
+        QVERIFY(rig.night->start(7, 0));
+        rig.night->end();
+        QCOMPARE(brightnesses(*rig.transport).back(), 100);
+    }
+
     void theEndIsTheNextTimeOfThatNameAndIsKept()
     {
         Rig rig;

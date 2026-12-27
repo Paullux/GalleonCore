@@ -1179,6 +1179,54 @@ private Q_SLOTS:
         QCOMPARE(f.media.volumeTotal, 4); // chosen again
     }
 
+    void theRightDialChangesTheBrightnessOfTheModuleAndItsRingsOnlyInTheBrightnessModeWithTheModuleTickedAndNeverBelowTheFloor()
+    {
+        Fixture f;
+        const auto parsed = parsePagesConfig(defaultPagesJson());
+        QVERIFY(parsed.config.has_value());
+        f.controller->setConfig(required(parsed.config));
+        const auto rightRingRed = [&] {
+            for (auto &report : std::ranges::reverse_view(f.transport->featureReports)) {
+                if (report.size() > 5 && report[1] == 0x24 && report[2] < 4)
+                    return static_cast<int>(report[3]);
+            }
+            return -1;
+        };
+        QSignalSpy chosen(f.controller.get(), &PagesController::moduleBrightnessChosen);
+
+        // The brightness mode with the box of the module not ticked: nothing changes, and the seek is gone as well.
+        f.controller->setDialActionSettings({.volume = true, .right = RightDialMode::Brightness, .module = false});
+        f.turnDial(1, -1);
+        QCOMPARE(chosen.count(), 0);
+        QCOMPARE(f.media.seekTotal, 0);
+
+        // Ticked: the first notch only aligns (the module is at full level), the next one lowers it by 10 points.
+        f.controller->setDialActionSettings({.volume = true, .right = RightDialMode::Brightness, .module = true});
+        f.turnDial(1, -1);
+        QCOMPARE(chosen.count(), 1);
+        QCOMPARE(chosen.last().first().toInt(), 100);
+        QCOMPARE(rightRingRed(), 255);
+        f.turnDial(1, -1);
+        QCOMPARE(chosen.last().first().toInt(), 90);
+        QCOMPARE(rightRingRed(), 230); // the white ring follows the level of the module (to the nearest)
+        QCOMPARE(f.media.seekTotal, 0); // the media was not scrolled
+
+        // Never below the floor, whatever the burst of notches.
+        f.turnDial(1, -20); // the most a report can say is galleon::protocol::MaxDialSteps
+        QCOMPARE(chosen.last().first().toInt(), 10);
+        QCOMPARE(rightRingRed(), 26);
+        f.turnDial(1, -1);
+        const int count = static_cast<int>(chosen.count());
+        f.turnDial(1, -1); // already at the floor: nothing more to say
+        QCOMPARE(chosen.count(), count);
+
+        // Back in the seek mode: the dial scrolls the media again, and the rings keep the level of the module (the brightness is not undone by the mode).
+        f.controller->setDialActionSettings({.volume = true, .right = RightDialMode::Seek, .module = true});
+        f.turnDial(1, 1);
+        QCOMPARE(f.media.seekTotal, 5);
+        QCOMPARE(chosen.count(), count);
+    }
+
     void theRightDialScrollsTheMediaOrChangesTheBrightnessButNeverBothAndTheModeCanBeSwitchedBack()
     {
         Fixture f;

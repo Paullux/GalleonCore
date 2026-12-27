@@ -170,7 +170,7 @@ Column {
         color: "#ffb74d"
         font.pixelSize: 14
         text: panel.sim !== null ? qsTr("Simulation: nothing is changed on your computer, the module or the keyboard.")
-            : qsTr("Your choices are saved. The volume choice and the mode of the right dial apply now; the brightness itself is not applied yet.")
+            : qsTr("Your choices are saved. The volume, the mode of the right dial and the brightness of the module apply now; the main screen and the RGB part are not applied yet.")
     }
     Row {
         width: parent.width
@@ -260,7 +260,7 @@ Column {
                 wrapMode: Text.Wrap
                 color: "#9aa0a6"
                 font.pixelSize: 13
-                text: qsTr("At the first notch, the chosen targets go to their lowest level. Then they change together by steps of 10 points.")
+                text: qsTr("At the first notch, the chosen targets go to their lowest level. Then they change together by steps of 10 points, never below 10 %.")
             }
         }
     }

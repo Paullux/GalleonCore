@@ -1042,7 +1042,6 @@
   "Set the brightness of the RGB part": "Set the brightness of the RGB part",
   "Keyboard lighting, outside the 24-hour brightness curve.": "Keyboard lighting, outside the 24-hour brightness curve.",
   "Not available while the 24-hour brightness curve is on.": "Not available while the 24-hour brightness curve is on.",
-  "At the first notch, the chosen targets go to their lowest level. Then they change together by steps of 10 points.": "At the first notch, the chosen targets go to their lowest level. Then they change together by steps of 10 points.",
   "Left dial": "Left dial",
   "Right dial": "Right dial",
   "Turn the left dial down": "Turn the left dial down",
@@ -1061,5 +1060,6 @@
   "What the dial always did: 5 seconds per notch.": "What the dial always did: 5 seconds per notch.",
   "Change the brightness": "Change the brightness",
   "The media is then no longer scrolled by this dial. Switch back here at any time.": "The media is then no longer scrolled by this dial. Switch back here at any time.",
-  "Your choices are saved. The volume choice and the mode of the right dial apply now; the brightness itself is not applied yet.": "Your choices are saved. The volume choice and the mode of the right dial apply now; the brightness itself is not applied yet."
+  "Your choices are saved. The volume, the mode of the right dial and the brightness of the module apply now; the main screen and the RGB part are not applied yet.": "Your choices are saved. The volume, the mode of the right dial and the brightness of the module apply now; the main screen and the RGB part are not applied yet.",
+  "At the first notch, the chosen targets go to their lowest level. Then they change together by steps of 10 points, never below 10 %.": "At the first notch, the chosen targets go to their lowest level. Then they change together by steps of 10 points, never below 10 %."
 }
