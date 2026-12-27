@@ -43,6 +43,8 @@
 #include "LightingGlowTarget.h"
 #include "LightingRestore.h"
 #include "ModuleBrightness.h"
+#include "MonitorBrightness.h"
+#include "MonitorProbe.h"
 #include "RgbBrightnessLink.h"
 #include "NightController.h"
 #include "NightMode.h"
@@ -594,6 +596,9 @@ int main(int argc, char *argv[])
     const QCommandLineOption launcherInfo(QStringLiteral("launcher-info"),
         QStringLiteral("Read bounded launcher metadata and exit without opening HID."), QStringLiteral("reference"));
     parser.addOption(launcherInfo);
+    const QCommandLineOption measureMonitor(QStringLiteral("measure-monitor"),
+        QStringLiteral("Read what the screens answer about their brightness (DDC/CI), write nothing, print it and exit without opening HID."));
+    parser.addOption(measureMonitor);
 #ifndef Q_OS_WIN
     // --version and --help are answered here and main() returns, instead of QCommandLineParser::process() calling exit(): exit() ends the process
     // while `app` is still alive on this stack, so Qt's per-thread storage is destroyed before the end of the thread ("QThreadStorage: entry N
@@ -610,6 +615,14 @@ int main(int argc, char *argv[])
     }
 #endif
     parser.process(app);
+    if (parser.isSet(measureMonitor)) {
+        // A read only measurement for the owner's screens (nothing about the main screen is filled in without one): no device, no instance lock, no bus name.
+        QFile output;
+        if (!output.open(stdout, QIODevice::WriteOnly))
+            return 1;
+        const QByteArray bytes = galleond::formatProbe(galleond::probeMonitors()).toUtf8();
+        return output.write(bytes) == bytes.size() && output.flush() ? 0 : 1;
+    }
     if (parser.isSet(launcherInfo)) {
         const QString reference = parser.value(launcherInfo);
         QJsonObject result;
@@ -1191,6 +1204,11 @@ int main(int argc, char *argv[])
     galleond::LightingLevelScheduler lightingLevel(lighting, galleond::lightingLevelCurvePath(), [] { return QTime::currentTime(); });
     // The keyboard lighting as a target of the brightness dial of the module: the pages and the keyboard meet only in this object (RgbBrightnessLink.h). Made after the
     // keyboard is paused by the lighting above, which is the order the signals fire in.
+    // The main screen: no platform backend yet, so it never answers and the box stays unavailable (MonitorBrightness.h).
+    galleond::NoMonitor mainMonitor;
+    std::unique_ptr<galleond::MonitorBrightnessLink> monitorBrightness;
+    if (pages)
+        monitorBrightness = std::make_unique<galleond::MonitorBrightnessLink>(*pages, mainMonitor);
     std::unique_ptr<galleond::RgbBrightnessLink> rgbBrightness;
     if (pages)
         rgbBrightness = std::make_unique<galleond::RgbBrightnessLink>(*pages, keyboard, brightnessCurve, lighting, lightingLevel);

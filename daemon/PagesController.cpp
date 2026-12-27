@@ -872,6 +872,7 @@ void PagesController::setDialActionSettings(const DialActionSettings &settings)
 {
     m_dialActions = settings;
     // A box ticked or unticked: the targets are no longer aligned (the next notch aligns them again, DialLevels.h).
+    m_brightness = withSelection(m_brightness, BrightnessTarget::MainMonitor, settings.monitor);
     m_brightness = withSelection(m_brightness, BrightnessTarget::Module, settings.module);
     m_brightness = withSelection(m_brightness, BrightnessTarget::Rgb, settings.rgb);
     if (settings.brightnessActive() && settings.rgb && !m_rgbKnown)
@@ -891,8 +892,27 @@ void PagesController::setRgbLevel(int percent)
     m_brightness = withAvailability(m_brightness, BrightnessTarget::Rgb, m_rgbAllowed && m_rgbKnown);
 }
 
+void PagesController::setMonitorLevel(int percent)
+{
+    m_monitorKnown = true;
+    m_monitorAsked = true;
+    m_brightness = withLevel(m_brightness, BrightnessTarget::MainMonitor, percent);
+    m_brightness = withAvailability(m_brightness, BrightnessTarget::MainMonitor, true);
+}
+
+void PagesController::setMonitorUnanswered()
+{
+    m_monitorKnown = false;
+    m_monitorAsked = true; // the screen does not answer DDC/CI: it is not asked again at every notch
+    m_brightness = withAvailability(m_brightness, BrightnessTarget::MainMonitor, false);
+}
+
 void PagesController::turnBrightnessTargets(int steps)
 {
+    if (!m_monitorAsked && m_dialActions.monitor) {
+        m_monitorAsked = true;
+        Q_EMIT monitorLevelWanted(); // once: the answer comes later, and a screen that does not answer stays unavailable
+    }
     if (!m_rgbKnown && m_dialActions.rgb)
         Q_EMIT rgbLevelWanted(); // asked again at every turn until the keyboard has answered
     const BrightnessState before = m_brightness;
@@ -913,6 +933,9 @@ void PagesController::turnBrightnessTargets(int steps)
     const LevelTarget &rgb = m_brightness.targets.at(static_cast<std::size_t>(BrightnessTarget::Rgb));
     if (takesPart(rgb))
         Q_EMIT keyboardBrightnessChosen(rgb.level);
+    const LevelTarget &monitor = m_brightness.targets.at(static_cast<std::size_t>(BrightnessTarget::MainMonitor));
+    if (takesPart(monitor))
+        Q_EMIT monitorBrightnessChosen(monitor.level);
     Q_EMIT brightnessChosen(*shared);
 }
 
