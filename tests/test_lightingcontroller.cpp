@@ -33,6 +33,12 @@
 #include "NightController.h"
 #include "SessionEnding.h"
 #include "LightingLevelScheduler.h"
+#include "MediaController.h"
+#include "TileRenderer.h"
+#include "RgbBrightnessLink.h"
+#include "KeyboardController.h"
+#include "BrightnessScheduler.h"
+#include "PagesController.h"
 #include "LightingRestore.h"
 #include "LightingSkyDay.h"
 #include "SkySun.h"
@@ -102,6 +108,28 @@ public:
 private:
     mutable std::mutex m_mutex;
     std::vector<std::string> m_entries;
+};
+
+// A media player that does nothing: the pages need one to be built (the brightness dial never uses it).
+class IdleMedia final : public MediaController
+{
+public:
+    [[nodiscard]] State state() const override { return State::Stopped; }
+    [[nodiscard]] NowPlaying nowPlaying() const override { return {}; }
+    void playPause() override {}
+    void next() override {}
+    void previous() override {}
+    void stop() override {}
+    void changeVolume(int /*percent*/) override {}
+    void seek(int /*seconds*/) override {}
+    void toggleShuffle() override {}
+    void cycleRepeat() override {}
+    void toggleMute() override {}
+    void raisePlayer() override {}
+    void toggleFullscreen() override {}
+    void restartTrack() override {}
+    [[nodiscard]] bool shuffleOn() const override { return false; }
+    [[nodiscard]] Loop loopMode() const override { return Loop::None; }
 };
 
 class FakeWatchdog final : public WatchdogGuard
@@ -2361,6 +2389,113 @@ private Q_SLOTS:
         damaged.close();
         missing.reload();
         QCOMPARE(rig.controller->effectiveLevel(), 400); // a half-written file changes nothing: the curve in force stays
+    }
+
+    void theLevelOfTheDialStaysInForceOverTheTicksInSliderModeAndTheCurveWinsAndDropsIt()
+    {
+        const QTemporaryDir dir;
+        const QString path = dir.filePath("lighting-level-curve.json");
+        Rig rig;
+        QTime now(10, 0);
+        galleond::LightingLevelScheduler scheduler(*rig.controller, path, [&now] { return now; }, 3600000);
+        QVERIFY(!scheduler.curveActive());
+        QCOMPARE(rig.controller->effectiveLevel(), 1000); // the appearance's own
+        scheduler.setDialLevel(400);
+        QCOMPARE(rig.controller->effectiveLevel(), 400);
+        scheduler.evaluate(); // a tick of the timer must not give the appearance's level back
+        QCOMPARE(rig.controller->effectiveLevel(), 400);
+        scheduler.setDialLevel(std::nullopt);
+        QCOMPARE(rig.controller->effectiveLevel(), 1000);
+
+        scheduler.setDialLevel(700);
+        const QSignalSpy changed(&scheduler, &galleond::LightingLevelScheduler::curveActiveChanged);
+        galleond::BrightnessCurve curve;
+        curve.mode = galleond::BrightnessCurve::Mode::Curve;
+        curve.hours.fill(300);
+        QVERIFY(galleond::writeBrightnessCurve(path, curve));
+        scheduler.reload();
+        QVERIFY(scheduler.curveActive());
+        QCOMPARE(changed.count(), 1);
+        QCOMPARE(rig.controller->effectiveLevel(), 300); // the curve wins
+        scheduler.setDialLevel(900);                      // and the dial has nothing to say while it is in charge
+        QCOMPARE(rig.controller->effectiveLevel(), 300);
+        curve.mode = galleond::BrightnessCurve::Mode::Slider;
+        QVERIFY(galleond::writeBrightnessCurve(path, curve));
+        scheduler.reload();
+        QCOMPARE(changed.count(), 2);
+        QCOMPARE(rig.controller->effectiveLevel(), 1000); // the level the dial chose before the curve is not brought back
+    }
+
+    // ---- the keyboard lighting as a target of the brightness dial of the module (RgbBrightnessLink)
+
+    void theBrightnessDialChangesTheLevelOfTheColoursInDirectLightingAndWritesNothingToTheKeyboard()
+    {
+        Rig rig;
+        rig.hold(); // the direct lighting is on
+        const QTemporaryDir dir;
+        auto fake = std::make_unique<FakeTransport>();
+        galleon::StreamDeck deck(std::move(fake));
+        IdleMedia media;
+        PagesController pages(&deck, &media, TileRenderer(dir.path()));
+        int keyboardOpens = 0;
+        KeyboardController keyboard([&keyboardOpens]() -> std::unique_ptr<galleon::Transport> {
+            ++keyboardOpens;
+            return nullptr;
+        });
+        const QTime now(10, 0);
+        BrightnessScheduler brightnessCurve(keyboard, dir.filePath("brightness-curve.json"), [now] { return now; }, 3600000);
+        LightingLevelScheduler lightingLevel(*rig.controller, dir.filePath("lighting-level-curve.json"), [now] { return now; }, 3600000);
+        const RgbBrightnessLink link(pages, keyboard, brightnessCurve, *rig.controller, lightingLevel, 50);
+
+        // Ticked in the brightness mode: its level is the level of the colours (full), read, and it takes part.
+        pages.setDialActionSettings({.volume = true, .right = RightDialMode::Brightness, .rgb = true});
+        QVERIFY(pages.rgbTakesPart());
+        QCOMPARE(rig.controller->effectiveLevel(), 1000);
+
+        Q_EMIT pages.keyboardBrightnessChosen(30); // what the dial chose
+        QCOMPARE(rig.controller->effectiveLevel(), 300); // a factor on the colours, at once (nothing to wait for)
+        QTest::qWait(300);
+        QCOMPARE(keyboardOpens, 0); // and the keyboard's own brightness (which may reach its memory) was not touched
+
+        // The curve of the level is in charge: the box does not take part, and the level the dial chose is not brought back when the curve goes.
+        galleond::BrightnessCurve curve;
+        curve.mode = galleond::BrightnessCurve::Mode::Curve;
+        curve.hours.fill(600);
+        QVERIFY(galleond::writeBrightnessCurve(dir.filePath("lighting-level-curve.json"), curve));
+        lightingLevel.reload();
+        QVERIFY(!pages.rgbTakesPart());
+        QCOMPARE(rig.controller->effectiveLevel(), 600);
+        curve.mode = galleond::BrightnessCurve::Mode::Slider;
+        QVERIFY(galleond::writeBrightnessCurve(dir.filePath("lighting-level-curve.json"), curve));
+        lightingLevel.reload();
+        QVERIFY(pages.rgbTakesPart());
+        QCOMPARE(rig.controller->effectiveLevel(), 1000);
+        QCOMPARE(keyboardOpens, 0);
+    }
+
+    void theBrightnessDialWritesTheKeyboardOnceAfterTheRestInLegacyLightingAndNotWhileItsCurveIsOn()
+    {
+        Rig rig; // the direct lighting is off: the legacy lighting
+        const QTemporaryDir dir;
+        galleon::StreamDeck deck(std::make_unique<FakeTransport>());
+        IdleMedia media;
+        PagesController pages(&deck, &media, TileRenderer(dir.path()));
+        int keyboardOpens = 0;
+        KeyboardController keyboard([&keyboardOpens]() -> std::unique_ptr<galleon::Transport> {
+            ++keyboardOpens;
+            return nullptr;
+        });
+        const QTime now(10, 0);
+        BrightnessScheduler brightnessCurve(keyboard, dir.filePath("brightness-curve.json"), [now] { return now; }, 3600000);
+        LightingLevelScheduler lightingLevel(*rig.controller, dir.filePath("lighting-level-curve.json"), [now] { return now; }, 3600000);
+        const RgbBrightnessLink link(pages, keyboard, brightnessCurve, *rig.controller, lightingLevel, 100);
+
+        Q_EMIT pages.keyboardBrightnessChosen(30);
+        Q_EMIT pages.keyboardBrightnessChosen(20); // a turn of several notches: one write, after the rest
+        QTest::qWait(30);
+        QCOMPARE(keyboardOpens, 0); // not yet: the dial has not rested
+        QTRY_VERIFY_WITH_TIMEOUT(keyboardOpens >= 1, 3000);
+        QCOMPARE(rig.controller->effectiveLevel(), 1000); // and the colours' own level is not the one that changed
     }
 
     // ---- the hidden green rain on the keys (the easter egg)

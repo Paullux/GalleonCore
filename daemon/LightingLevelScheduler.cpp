@@ -23,17 +23,30 @@ LightingLevelScheduler::LightingLevelScheduler(LightingController &controller, c
 
 void LightingLevelScheduler::reload()
 {
+    const bool wasActive = curveActive();
     if (const auto fresh = readBrightnessCurve(m_path))
         m_curve = fresh; // an invalid or missing file leaves the curve in force (a half-written file changes nothing)
+    if (curveActive() != wasActive)
+        Q_EMIT curveActiveChanged(curveActive());
     evaluate();
 }
 
 void LightingLevelScheduler::evaluate()
 {
-    if (m_curve && m_curve->mode == BrightnessCurve::Mode::Curve)
+    if (m_curve && m_curve->mode == BrightnessCurve::Mode::Curve) {
+        m_dialLevel.reset(); // the curve is in charge: the level the dial chose is no longer in force
         static_cast<void>(m_controller.setLevelOverride(brightnessAt(*m_curve, m_clock())));
-    else
-        static_cast<void>(m_controller.setLevelOverride(std::nullopt));
+    } else {
+        static_cast<void>(m_controller.setLevelOverride(m_dialLevel));
+    }
+}
+
+void LightingLevelScheduler::setDialLevel(std::optional<int> level)
+{
+    if (level && curveActive())
+        return; // the curve is in charge: the dial has nothing to say
+    m_dialLevel = level;
+    evaluate();
 }
 
 QString lightingLevelCurvePath()
