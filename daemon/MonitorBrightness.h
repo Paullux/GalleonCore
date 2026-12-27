@@ -4,6 +4,7 @@
 #pragma once
 
 #include <QObject>
+#include <QElapsedTimer>
 #include <QThreadPool>
 #include <QTimer>
 
@@ -48,27 +49,32 @@ public:
 [[nodiscard]] std::unique_ptr<MonitorDevice> createMainMonitor();
 
 // The main screen as a target of the brightness dial of the module. The module side (the pages) and the screen never call each other: this object is where
-// they meet, wired by main.cpp. The dial only decides a level; the screen is written ONCE, after the dial has rested (`restMs`), so that a long turn is one slow
-// write and not one per notch, and never twice with the level it already holds. The read and the write run on one thread of their own, one at a time, and the
-// answer is brought back to the event loop; a write that is waiting is replaced by the newest level, so the queue cannot grow. Lifetime: the device and the
-// pages must outlive this object; its destructor waits for the call that is under way.
+// they meet, wired by main.cpp. The dial only decides a level; the screen follows it with a BOUNDED rate (the owner's screen takes about 61 ms to write, measured
+// with --measure-monitor-write): the first level is written at once, the next ones at most once every `intervalMs`, always with the newest level (the ones in
+// between are dropped, so a fast turn is a few writes and not one per notch), and the last level is always written. Never twice with the level the screen already
+// holds; a refused write is not repeated until the dial moves again. The read and the write run on one thread of their own, one at a time, and the answer is
+// brought back to the event loop. Lifetime: the device and the pages must outlive this object; its destructor waits for the call that is under way.
 class MonitorBrightnessLink : public QObject
 {
     Q_OBJECT
 
 public:
-    MonitorBrightnessLink(PagesController &pages, MonitorDevice &device, int restMs = 500, QObject *parent = nullptr);
+    MonitorBrightnessLink(PagesController &pages, MonitorDevice &device, int intervalMs = 120, QObject *parent = nullptr);
     ~MonitorBrightnessLink() override;
 
 private:
     void read();
     void onChosen(int percent);
+    void schedule();
     void write();
 
     PagesController &m_pages;
     MonitorDevice &m_device;
     QThreadPool m_pool; // one thread: the calls of the device never overlap
-    QTimer m_rest;
+    QTimer m_next; // when the next write may start
+    QElapsedTimer m_sinceWrite;
+    int m_intervalMs;
+    bool m_hasWritten = false;
     int m_chosen = -1;
     int m_held = -1;
     bool m_writing = false; // a write is under way: the next one waits for it

@@ -50,13 +50,12 @@ std::unique_ptr<MonitorDevice> createMainMonitor()
 }
 #endif
 
-MonitorBrightnessLink::MonitorBrightnessLink(PagesController &pages, MonitorDevice &device, int restMs, QObject *parent)
-    : QObject(parent), m_pages(pages), m_device(device)
+MonitorBrightnessLink::MonitorBrightnessLink(PagesController &pages, MonitorDevice &device, int intervalMs, QObject *parent)
+    : QObject(parent), m_pages(pages), m_device(device), m_intervalMs(intervalMs)
 {
     m_pool.setMaxThreadCount(1);
-    m_rest.setSingleShot(true);
-    m_rest.setInterval(restMs);
-    connect(&m_rest, &QTimer::timeout, this, &MonitorBrightnessLink::write);
+    m_next.setSingleShot(true);
+    connect(&m_next, &QTimer::timeout, this, &MonitorBrightnessLink::write);
     connect(&m_pages, &PagesController::monitorLevelWanted, this, &MonitorBrightnessLink::read);
     connect(&m_pages, &PagesController::monitorBrightnessChosen, this, &MonitorBrightnessLink::onChosen);
 }
@@ -88,18 +87,24 @@ void MonitorBrightnessLink::read()
 void MonitorBrightnessLink::onChosen(int percent)
 {
     m_chosen = percent;
-    m_rest.start(); // every notch restarts the rest
+    schedule();
+}
+
+void MonitorBrightnessLink::schedule()
+{
+    if (m_writing || m_next.isActive() || m_chosen < 0 || m_chosen == m_held)
+        return; // under way (it schedules the next one when it ends), already planned, or nothing to change
+    const qint64 wait = m_hasWritten ? std::max<qint64>(0, m_intervalMs - m_sinceWrite.elapsed()) : 0;
+    m_next.start(static_cast<int>(wait)); // the first write goes at once; the next ones keep the interval
 }
 
 void MonitorBrightnessLink::write()
 {
-    if (m_writing) {
-        m_rest.start(); // the one under way finishes first; then the newest level goes
-        return;
-    }
-    if (m_chosen < 0 || m_chosen == m_held)
+    if (m_writing || m_chosen < 0 || m_chosen == m_held)
         return; // nothing to change
     m_writing = true;
+    m_hasWritten = true;
+    m_sinceWrite.start();
     const int wanted = m_chosen;
     m_pool.start([self = QPointer<MonitorBrightnessLink>(this), &device = m_device, wanted] {
         const bool done = device.writePercent(wanted);
@@ -109,8 +114,10 @@ void MonitorBrightnessLink::write()
             if (!self)
                 return;
             self->m_writing = false;
-            if (done)
-                self->m_held = wanted; // a refused write leaves what the screen holds as it was known
+            if (done) {
+                self->m_held = wanted;
+                self->schedule(); // the dial may have moved on meanwhile: the newest level goes next, after the interval
+            } // a refused write leaves what the screen holds as it was known, and is not repeated until the dial moves again
         }, Qt::QueuedConnection);
     });
 }

@@ -11,6 +11,7 @@
 
 #include <galleon/StreamDeck.h>
 
+#include <QSignalSpy>
 #include <QTest>
 
 #include <atomic>
@@ -89,7 +90,7 @@ struct Rig
         deck = std::make_unique<galleon::StreamDeck>(std::move(fake));
         QVERIFY(deck->open());
         pages = std::make_unique<PagesController>(deck.get(), &media, TileRenderer(QString()));
-        link = std::make_unique<MonitorBrightnessLink>(*pages, screen, 700);
+        link = std::make_unique<MonitorBrightnessLink>(*pages, screen, 150);
         pages->setDialActionSettings({.volume = true, .right = RightDialMode::Brightness, .monitor = true});
     }
 
@@ -211,20 +212,39 @@ private Q_SLOTS:
         QVERIFY(formatProbe(none).contains(QStringLiteral("Result: No backend.")));
     }
 
-    void aScreenThatAnswersIsReadOnceAtTheFirstTurnAndWrittenOnceAfterTheDialRests()
+    void aScreenThatAnswersIsReadOnceAtTheFirstTurnAndFollowsTheDialAtOnceAndIsLeftAtItsLastLevel()
     {
         Rig rig;
         QVERIFY(!rig.pages->monitorTakesPart());
+        QSignalSpy chosen(rig.pages.get(), &PagesController::monitorBrightnessChosen);
         rig.turn(-1); // the first notch asks for the level (a read, never a write)
         QTRY_VERIFY_WITH_TIMEOUT(rig.screen.reads == 1, 2000);
         QTRY_VERIFY_WITH_TIMEOUT(rig.pages->monitorTakesPart(), 2000);
         rig.turn(-1);
         rig.turn(-1); // a turn of several notches
-        QVERIFY(rig.screen.writes().empty()); // not yet: the dial has not rested
-        QTRY_COMPARE_WITH_TIMEOUT(rig.screen.writes().size(), static_cast<std::size_t>(1), 3000);
+        QTRY_VERIFY_WITH_TIMEOUT(!rig.screen.writes().empty(), 2000); // the screen followed, without waiting for the dial to rest
+        QVERIFY(!chosen.isEmpty());
+        QTRY_COMPARE_WITH_TIMEOUT(rig.screen.held.load(), chosen.last().at(0).toInt(), 3000); // and it is left at the last level the dial chose
         QCOMPARE(rig.screen.reads.load(), 1);
-        QTest::qWait(900);
-        QCOMPARE(rig.screen.writes().size(), static_cast<std::size_t>(1)); // one write for the whole turn
+    }
+
+    void aFastTurnIsFewerWritesThanNotchesButTheLastLevelAlwaysGoesAndNoLevelIsWrittenTwiceInARow()
+    {
+        Rig rig;
+        rig.turn(-1);
+        QTRY_VERIFY_WITH_TIMEOUT(rig.pages->monitorTakesPart(), 2000);
+        const int firstWrites = static_cast<int>(rig.screen.writes().size());
+        for (int level = 60; level >= 20; level -= 2) // 21 notches, one every 10 ms
+        {
+            Q_EMIT rig.pages->monitorBrightnessChosen(level);
+            QTest::qWait(10);
+        }
+        QTRY_COMPARE_WITH_TIMEOUT(rig.screen.held.load(), 20, 3000);
+        const std::vector<int> writes = rig.screen.writes();
+        QVERIFY(static_cast<int>(writes.size()) - firstWrites < 21); // the notches in between were dropped
+        QCOMPARE(writes.back(), 20);
+        for (std::size_t i = 1; i < writes.size(); ++i)
+            QVERIFY(writes[i] != writes[i - 1]);
     }
 
     void aScreenThatDoesNotAnswerStaysUnavailableAndIsNeverWritten()
