@@ -5,6 +5,7 @@
 
 #include "CoverLoader.h"
 #include "HomeWidgets.h"
+#include "InterfaceLanguage.h"
 #include "MediaController.h"
 #include "PagesConfig.h"
 #include "VideoThumbnails.h"
@@ -154,6 +155,12 @@ public Q_SLOTS:
     // Shows a level (0 to 100, clamped) over the screen for a moment, under the name `label` that the caller wrote in its own language
     // ("Volume"). The volume dial uses it today; the brightness dial will. Every call keeps it on the screen a little longer.
     void showLevel(const QString &label, int percent);
+    // Shows the brightness the right dial chose, named in the language of Bosun (InterfaceLanguage.h; English until a source is given).
+    void showBrightness(int percent);
+    // What the level shown over the screen is named now (empty before any), for the tests.
+    [[nodiscard]] QString levelText() const { return m_levelLabel; }
+    // Where the language of the few words written here comes from: not owned, must outlive this controller; null (the default) means English.
+    void setInterfaceLanguage(InterfaceLanguageSource *source) { m_language = source; }
     // Stops drawing; the screen keeps what it shows.
     void ClearWallpaper();
     [[nodiscard]] QStringList Wallpapers() const;
@@ -204,6 +211,8 @@ private:
     bool drawNowPlaying();
     void onNowPlayingChanged();
     void showVolume(int percent);
+    [[nodiscard]] QString levelName(LevelKind kind);
+    InterfaceLanguageSource *m_language = nullptr;
     // Picks what the cover square shows: the cover, else the player's icon.
     void updateCoverImage();
     [[nodiscard]] QImage iconImage(const QString &iconName);

@@ -9,6 +9,7 @@
 #include <galleon/StreamDeck.h>
 
 #include <QDir>
+#include <QFile>
 #include <QIcon>
 #include <QImage>
 #include <QTemporaryDir>
@@ -816,6 +817,34 @@ private Q_SLOTS:
         QVERIFY(!near(pixelOf(f.lastScreen(), PanelX, PanelY), panelBefore));             // the dark panel covers the wallpaper
         QTRY_VERIFY_WITH_TIMEOUT(near(pixelOf(f.lastScreen(), FilledX, BarRow), filledBefore), 4000); // gone after a moment
         QVERIFY(near(pixelOf(f.lastScreen(), PanelX, PanelY), panelBefore));
+    }
+
+    void theBrightnessAndTheVolumeAreNamedInTheLanguageOfBosunOnceItIsKnownAndInEnglishBefore()
+    {
+        const QTemporaryDir settings;
+        const QString file = settings.filePath("bosun.conf");
+        {
+            QFile out(file);
+            QVERIFY(out.open(QIODevice::WriteOnly));
+            QVERIFY(out.write("[interface]\nlanguage=fr\n") > 0);
+        }
+        galleond::InterfaceLanguageSource language(file, [] { return QStringList{QStringLiteral("en-US")}; });
+        Fixture f;
+        // Without a source the levels are named in English (the volume is the same word in French).
+        f.controller->showBrightness(45);
+        QCOMPARE(f.controller->levelText(), QStringLiteral("Brightness"));
+        // In the language of Bosun once the source is given, and followed when the file changes.
+        f.controller->setInterfaceLanguage(&language);
+        f.controller->showBrightness(45);
+        QCOMPARE(f.controller->levelText(), QStringLiteral("Luminosité"));
+        f.controller->showBrightness(60);
+        QCOMPARE(f.controller->levelText(), QStringLiteral("Luminosité"));
+        {
+            QFile out(file);
+            QVERIFY(out.open(QIODevice::WriteOnly | QIODevice::Truncate));
+            QVERIFY(out.write("[interface]\nlanguage=de\n") > 0);
+        }
+        QTRY_COMPARE_WITH_TIMEOUT((f.controller->showBrightness(60), f.controller->levelText()), QStringLiteral("Helligkeit"), 3000);
     }
 
     void aLevelWithAnotherNameIsDrawnWithThatNameAndNotWithTheVolumeOne()
