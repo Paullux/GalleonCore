@@ -59,6 +59,7 @@ MonitorBrightnessLink::MonitorBrightnessLink(PagesController &pages, MonitorDevi
     m_next.setSingleShot(true);
     connect(&m_next, &QTimer::timeout, this, &MonitorBrightnessLink::write);
     connect(&m_pages, &PagesController::monitorLevelWanted, this, &MonitorBrightnessLink::read);
+    connect(&m_pages, &PagesController::rightDialTurnDescribed, this, [this](const QString &what) { trace(QStringLiteral("right dial: ") + what); });
     connect(&m_pages, &PagesController::monitorBrightnessChosen, this, &MonitorBrightnessLink::onChosen);
 }
 

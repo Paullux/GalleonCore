@@ -270,6 +270,7 @@ private Q_SLOTS:
         rig.turn(-1); // the first notch aligns on the level the screen holds, the next ones change it
         QTRY_VERIFY_WITH_TIMEOUT(!rig.screen.writes().empty(), 2000);
         const QString all = lines.join(QLatin1Char('\n'));
+        QVERIFY(all.contains(QStringLiteral("right dial: brightness mode, -1 notch(es): main screen ticked=")));
         QVERIFY(all.contains(QStringLiteral("asked for the level of the main screen")));
         QVERIFY(all.contains(QStringLiteral("read: 70 %")));
         QVERIFY(all.contains(QStringLiteral("the dial chose")));
