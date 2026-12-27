@@ -1055,6 +1055,6 @@
   "Light rings": "Anneaux lumineux",
   "Turn a dial to see its level here.": "Tournez une molette pour voir son niveau ici.",
   "Through DDC/CI, when the screen answers it.": "Par DDC/CI, quand l’écran y répond.",
-  "Your choices are saved. Nothing uses them yet: the dials still behave as before.": "Vos choix sont enregistrés. Rien ne les utilise encore : les molettes se comportent comme avant.",
+  "Your choices are saved. The volume choice applies to the left dial now; the brightness choices are not applied yet.": "Vos choix sont enregistrés. Le choix du volume s’applique déjà à la molette gauche ; ceux de la luminosité ne sont pas encore appliqués.",
   "The choices for the dials could not be saved.": "Les choix pour les molettes n’ont pas pu être enregistrés."
 }

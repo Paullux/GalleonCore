@@ -30,6 +30,7 @@
 #include "LightingAppearanceApplier.h"
 #include "KeysFxApplier.h"
 #include "RingSettings.h"
+#include "DialActionSettingsApplier.h"
 #include "RingSettingsApplier.h"
 #include "KeyGlowAccess.h"
 #include "KeyGlowDriver.h"
@@ -937,6 +938,7 @@ int main(int argc, char *argv[])
     galleond::RecordingController recording;
     std::unique_ptr<galleond::PagesController> pages;
     std::unique_ptr<galleond::RingSettingsApplier> ringSettings; // the rings of the dials, as the settings window left them (dial-rings.json)
+    std::unique_ptr<galleond::DialActionSettingsApplier> dialActions; // what the dials do when turned, as the settings window left it (dial-actions.json)
     if (usePages) {
         const QString pagesFile = defaultPagesFile(parser.value(pagesOption));
         pages = std::make_unique<galleond::PagesController>(&deck, media.get(),
@@ -948,6 +950,7 @@ int main(int argc, char *argv[])
                             + QStringLiteral("/galleoncore/usage.json"));
         galleond::connectPagesToScreen(*pages, controller);
         ringSettings = std::make_unique<galleond::RingSettingsApplier>(*pages, galleond::ringSettingsPath());
+        dialActions = std::make_unique<galleond::DialActionSettingsApplier>(*pages, galleond::dialActionSettingsPath());
         // Without --pages, the profiles are the files of the configuration folder (pages.json is "default"); with it, the one file that was asked for.
         if (parser.value(pagesOption).isEmpty())
             pages->useProfiles(QFileInfo(pagesFile).absolutePath());

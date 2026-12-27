@@ -9,6 +9,7 @@
 #endif
 #include "KeyInjector.h"
 #include "RecordingController.h"
+#include "DialActionSettings.h"
 #include "RingSettings.h"
 #include "PageOrder.h"
 #include "MediaController.h"
@@ -147,6 +148,10 @@ public:
     // or at 0 (answerRingColour). Applied at once when the module is open, also while the wallpaper is being chosen.
     void setRingSettings(const RingSettings &settings);
     [[nodiscard]] RingSettings ringSettings() const { return m_rings; }
+    // What the dials do when turned without a press (DialActionSettings.h). Only the choice of the volume is used so far: the left dial changes the system
+    // volume only when it is chosen (the default, as before the file existed). Nothing is redrawn.
+    void setDialActionSettings(const DialActionSettings &settings) { m_dialActions = settings; }
+    [[nodiscard]] DialActionSettings dialActionSettings() const { return m_dialActions; }
 
 Q_SIGNALS:
     // The active profile changed (its name).
@@ -191,6 +196,7 @@ private:
     QStringList m_beforeGameStack;
     galleon::StreamDeck *m_deck;
     RingSettings m_rings;
+    DialActionSettings m_dialActions;
     MediaController *m_media;
     TileRenderer m_tiles;
     PagesConfig m_config;

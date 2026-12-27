@@ -168,7 +168,7 @@ Column {
         color: "#ffb74d"
         font.pixelSize: 14
         text: panel.sim !== null ? qsTr("Simulation: nothing is changed on your computer, the module or the keyboard.")
-            : qsTr("Your choices are saved. Nothing uses them yet: the dials still behave as before.")
+            : qsTr("Your choices are saved. The volume choice applies to the left dial now; the brightness choices are not applied yet.")
     }
     Row {
         width: parent.width

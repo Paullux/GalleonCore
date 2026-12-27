@@ -35,6 +35,11 @@ struct DialActionSettings
     friend bool operator==(const DialActionSettings &, const DialActionSettings &) = default;
 };
 
+// Whether a turn of a dial goes through. Only the left dial (dial 0) changes the system volume, and only when the volume is chosen; everything else
+// (the seek of the right dial, the choice of a theme or of a wallpaper) is not decided by this file. Pure.
+inline constexpr int LeftDial = 0;
+[[nodiscard]] bool dialTurnIsAllowed(const DialActionSettings &settings, int dial, bool changesVolume);
+
 [[nodiscard]] QByteArray encodeDialActionSettings(const DialActionSettings &settings);
 // nullopt for anything out of shape; `why`, when given, receives a short reason for the log (never the file's content).
 [[nodiscard]] std::optional<DialActionSettings> parseDialActionSettings(const QByteArray &bytes, QString *why = nullptr);

@@ -24,6 +24,11 @@ void explain(QString *why, const QString &reason)
 
 } // namespace
 
+bool dialTurnIsAllowed(const DialActionSettings &settings, int dial, bool changesVolume)
+{
+    return !changesVolume || dial != LeftDial || settings.volume;
+}
+
 QByteArray encodeDialActionSettings(const DialActionSettings &settings)
 {
     QJsonObject object;

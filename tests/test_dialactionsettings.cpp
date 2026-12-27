@@ -79,6 +79,17 @@ private Q_SLOTS:
         QVERIFY(!readDialActionSettings(dir.path()).has_value()); // a folder is not a file of settings
     }
 
+    void onlyTheLeftDialLosesItsVolumeWhenTheVolumeIsNotChosen()
+    {
+        const DialActionSettings chosen{.volume = true};
+        const DialActionSettings notChosen{.volume = false};
+        QVERIFY(dialTurnIsAllowed(chosen, 0, true));
+        QVERIFY(!dialTurnIsAllowed(notChosen, 0, true));      // the volume of the left dial is the only thing that is taken away
+        QVERIFY(dialTurnIsAllowed(notChosen, 0, false));      // the same dial, another action (a seek)
+        QVERIFY(dialTurnIsAllowed(notChosen, 1, true));       // the right dial, even if it were set to a volume
+        QVERIFY(dialTurnIsAllowed(notChosen, 1, false));
+    }
+
     void theFileHoldsOnlyTheChoicesAndNoLevelNorKey()
     {
         const QByteArray text = encodeDialActionSettings({.volume = true, .monitor = true, .module = true, .rgb = true});
