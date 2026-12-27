@@ -1063,7 +1063,13 @@ void PagesController::onDialRotated(int dial, int steps)
         Q_EMIT wallpaperStep(counted);
         return;
     }
-    perform(m_config.dials.at(static_cast<std::size_t>(dial)).turn, steps);
+    const Action &turn = m_config.dials.at(static_cast<std::size_t>(dial)).turn;
+    const bool changesVolume = turn.type == ActionType::Media && turn.command == MediaCommand::Volume;
+    if (!dialTurnIsAllowed(m_dialActions, dial, changesVolume)) {
+        qInfo() << "galleond: dial" << dial << "step" << steps << "ignored: the volume is not chosen for this dial";
+        return;
+    }
+    perform(turn, steps);
 }
 
 void PagesController::onDialReleased(int dial)

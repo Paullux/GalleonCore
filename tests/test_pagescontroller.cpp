@@ -4,6 +4,7 @@
 #include "Bytes.h"
 #include "Required.h"
 #include "FakeTransport.h"
+#include "DialActionSettingsApplier.h"
 #include "RingSettingsApplier.h"
 
 #include <InitialPages.h>
@@ -1158,6 +1159,53 @@ private Q_SLOTS:
         f.pressDial(1, false);
         QVERIFY(!f.controller->wallpaperMode());
         QCOMPARE(lastRing(false), (std::array<int, 3>{0xff, 0xd6, 0x00}));
+    }
+
+    void theLeftDialLeavesTheVolumeAloneWhenItIsNotChosenAndTheSeekOfTheRightDialKeepsWorking()
+    {
+        Fixture f;
+        const auto parsed = parsePagesConfig(defaultPagesJson());
+        QVERIFY(parsed.config.has_value());
+        f.controller->setConfig(required(parsed.config));
+        f.turnDial(0, 3); // before anything is chosen: the volume, +2 per click
+        QCOMPARE(f.media.volumeTotal, 6);
+        f.controller->setDialActionSettings({.volume = false});
+        f.turnDial(0, 3);
+        QCOMPARE(f.media.volumeTotal, 6); // not chosen: the volume is left alone
+        f.turnDial(1, 2);
+        QCOMPARE(f.media.seekTotal, 10); // the seek of the other dial is not decided by this file
+        f.controller->setDialActionSettings({.volume = true});
+        f.turnDial(0, -1);
+        QCOMPARE(f.media.volumeTotal, 4); // chosen again
+    }
+
+    void theChoicesFileIsReadAtTheStartAndAgainWhenItChangesAndADamagedOrMissingFileKeepsWhatIsApplied()
+    {
+        const QTemporaryDir dir;
+        const QString path = dir.filePath("dial-actions.json");
+        Fixture f;
+        {
+            const DialActionSettingsApplier none(*f.controller, path); // no file: what the dials did before it existed
+            QVERIFY(f.controller->dialActionSettings().volume);
+        }
+        QVERIFY(writeDialActionSettings(path, {.volume = false, .monitor = true}));
+        DialActionSettingsApplier applier(*f.controller, path);
+        QCOMPARE(f.controller->dialActionSettings(), (DialActionSettings{.volume = false, .monitor = true})); // read at the start
+
+        QVERIFY(writeFile(path, "{ broken"));
+        applier.onFileMaybeChanged();
+        QCOMPARE(f.controller->dialActionSettings(), (DialActionSettings{.volume = false, .monitor = true})); // damaged: what is applied stays
+
+        QVERIFY(writeFile(path, R"({"version":1,"volume":"yes","monitor":false,"module":false,"rgb":false})"));
+        applier.onFileMaybeChanged();
+        QVERIFY(!f.controller->dialActionSettings().volume); // a wrong type is damaged too
+
+        QVERIFY(writeDialActionSettings(path, {.volume = true}));
+        applier.onFileMaybeChanged();
+        QCOMPARE(f.controller->dialActionSettings(), (DialActionSettings{.volume = true}));
+        QVERIFY(QFile::remove(path));
+        applier.onFileMaybeChanged();
+        QVERIFY(f.controller->dialActionSettings().volume); // removed: what is applied stays
     }
 
     void theColoursOfTheRingsFileAreAppliedWhenItIsReadAndAFileOfBeforeTheColoursStillMeansTheDefaults()
