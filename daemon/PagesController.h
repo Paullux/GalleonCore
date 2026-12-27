@@ -158,6 +158,10 @@ public:
     // The target takes part once it is allowed AND its level is known; a level that is not the one held breaks the alignment (the Web Hub changed it).
     void setRgbAllowed(bool allowed);
     void setRgbLevel(int percent);
+    // The main screen, read through DDC/CI by the platform (main.cpp wires it, MonitorBrightnessLink.h): its level once read, or that it does not answer.
+    void setMonitorLevel(int percent);
+    void setMonitorUnanswered();
+    [[nodiscard]] bool monitorTakesPart() const { return takesPart(m_brightness.targets.at(static_cast<std::size_t>(BrightnessTarget::MainMonitor))); }
     // Whether the keyboard lighting takes part in the brightness dial now: ticked, allowed and its level known (for the tests and the diagnostics).
     [[nodiscard]] bool rgbTakesPart() const { return takesPart(m_brightness.targets.at(static_cast<std::size_t>(BrightnessTarget::Rgb))); }
     [[nodiscard]] DialActionSettings dialActionSettings() const { return m_dialActions; }
@@ -188,6 +192,10 @@ Q_SIGNALS:
     void brightnessChosen(int percent);
     // The keyboard lighting is ticked in the brightness mode and its level is not known: main.cpp reads it from the keyboard (a read, never a write).
     void rgbLevelWanted();
+    // The right dial chose a level for the main screen (0 to 100): main.cpp writes it, after a rest of the dial and off the device loop.
+    void monitorBrightnessChosen(int percent);
+    // The main screen is ticked in the brightness mode and its level is not known: main.cpp reads it (a read, never a write).
+    void monitorLevelWanted();
 
 private:
     // The configuration of the key on the current page, or nullptr. Points
@@ -219,6 +227,8 @@ private:
     BrightnessState m_brightness = moduleOnlyBrightness(); // the targets of the right dial in the brightness mode: the module, and the keyboard lighting once allowed and read
     bool m_rgbAllowed = false; // the 24-hour curve and the live lighting are not in charge, as main.cpp says
     bool m_rgbKnown = false;   // the level of the keyboard was read
+    bool m_monitorKnown = false;     // the level of the main screen was read
+    bool m_monitorAsked = false;     // a read is on its way, or the screen said it does not answer: not asked at every notch
     int m_moduleLevel = DialLevelMax;                   // the level of the module, 0 to 100: the rings are dimmed by it (the screen and keys by ModuleBrightness)
     MediaController *m_media;
     TileRenderer m_tiles;

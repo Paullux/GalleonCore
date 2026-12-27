@@ -43,6 +43,7 @@
 #include "LightingGlowTarget.h"
 #include "LightingRestore.h"
 #include "ModuleBrightness.h"
+#include "MonitorBrightness.h"
 #include "RgbBrightnessLink.h"
 #include "NightController.h"
 #include "NightMode.h"
@@ -1191,6 +1192,11 @@ int main(int argc, char *argv[])
     galleond::LightingLevelScheduler lightingLevel(lighting, galleond::lightingLevelCurvePath(), [] { return QTime::currentTime(); });
     // The keyboard lighting as a target of the brightness dial of the module: the pages and the keyboard meet only in this object (RgbBrightnessLink.h). Made after the
     // keyboard is paused by the lighting above, which is the order the signals fire in.
+    // The main screen: no platform backend yet, so it never answers and the box stays unavailable (MonitorBrightness.h).
+    galleond::NoMonitor mainMonitor;
+    std::unique_ptr<galleond::MonitorBrightnessLink> monitorBrightness;
+    if (pages)
+        monitorBrightness = std::make_unique<galleond::MonitorBrightnessLink>(*pages, mainMonitor);
     std::unique_ptr<galleond::RgbBrightnessLink> rgbBrightness;
     if (pages)
         rgbBrightness = std::make_unique<galleond::RgbBrightnessLink>(*pages, keyboard, brightnessCurve, lighting, lightingLevel);

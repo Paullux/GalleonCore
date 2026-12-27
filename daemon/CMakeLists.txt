@@ -73,6 +73,7 @@ add_library(galleond_core STATIC
     NightController.h NightController.cpp
     ModuleBrightness.h ModuleBrightness.cpp
     RgbBrightnessLink.h RgbBrightnessLink.cpp
+    MonitorBrightness.h MonitorBrightness.cpp
     InterfaceLanguage.h InterfaceLanguage.cpp
     MatrixRing.h MatrixRing.cpp
     RingSettingsApplier.h RingSettingsApplier.cpp
