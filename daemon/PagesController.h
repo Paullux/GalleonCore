@@ -158,6 +158,8 @@ public:
     // The target takes part once it is allowed AND its level is known; a level that is not the one held breaks the alignment (the Web Hub changed it).
     void setRgbAllowed(bool allowed);
     void setRgbLevel(int percent);
+    // Whether the keyboard lighting takes part in the brightness dial now: ticked, allowed and its level known (for the tests and the diagnostics).
+    [[nodiscard]] bool rgbTakesPart() const { return takesPart(m_brightness.targets.at(static_cast<std::size_t>(BrightnessTarget::Rgb))); }
     [[nodiscard]] DialActionSettings dialActionSettings() const { return m_dialActions; }
 
 Q_SIGNALS:

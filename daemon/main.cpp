@@ -43,6 +43,7 @@
 #include "LightingGlowTarget.h"
 #include "LightingRestore.h"
 #include "ModuleBrightness.h"
+#include "RgbBrightnessLink.h"
 #include "NightController.h"
 #include "NightMode.h"
 #include "Profiles.h"
@@ -1093,7 +1094,7 @@ int main(int argc, char *argv[])
     // listens to `keyboard`; a failed read or write publishes nothing.
     // The brightness curve of the day, when the user chose it in Bosun (slider mode: it does nothing). It reads the
     // keyboard before writing and writes at most once an hour; it only talks to `keyboard`.
-    const galleond::BrightnessScheduler brightnessCurve(keyboard, galleond::brightnessCurvePath(), [] { return QTime::currentTime(); });
+    galleond::BrightnessScheduler brightnessCurve(keyboard, galleond::brightnessCurvePath(), [] { return QTime::currentTime(); });
     const galleond::KeyboardStatePublisher keyboardState(keyboard, galleond::keyboardStatePath(), [] { return QDateTime::currentSecsSinceEpoch(); });
 
     // The live per-key lighting: EXPERIMENTAL and OFF until someone asks (org.galleoncore.Lighting.Enable). It is refused
@@ -1156,40 +1157,6 @@ int main(int argc, char *argv[])
         keyboard.setPaused(active, QCoreApplication::translate("main", "The lighting holds the keyboard: switch it off to change the brightness."));
     });
 
-    // The keyboard lighting as a target of the brightness dial of the module. The module side (the pages, which own the dials) and the keyboard side (`keyboard`) never
-    // call each other: they meet here, in the wiring. The dial only decides a level; the keyboard is written to once, after the dial has rested, so that a long turn
-    // is one write and not one per notch (the value may reach the keyboard's own memory). Read back, never assumed; refused while the 24-hour curve or the live lighting
-    // holds the brightness (then the box is not available, and nothing is sent).
-    QTimer keyboardDialRest;
-    keyboardDialRest.setSingleShot(true);
-    keyboardDialRest.setInterval(500);
-    int keyboardDialPercent = -1; // the level the dial chose, waiting for the rest
-    int keyboardHeldPercent = -1; // what the keyboard held when last read or written
-    if (pages) {
-        const auto refreshRgbAllowed = [&pages, &brightnessCurve, &keyboard] { pages->setRgbAllowed(!brightnessCurve.curveActive() && !keyboard.paused()); };
-        QObject::connect(&brightnessCurve, &galleond::BrightnessScheduler::curveActiveChanged, pages.get(), refreshRgbAllowed);
-        QObject::connect(&lighting, &galleond::LightingController::activeChanged, pages.get(), refreshRgbAllowed); // after the one that pauses `keyboard`
-        refreshRgbAllowed();
-        const auto keyboardLevelKnown = [&pages, &keyboardHeldPercent](int value, bool ok, const QString &) {
-            if (!ok) return;
-            keyboardHeldPercent = galleond::percentOfKeyboardBrightness(value);
-            pages->setRgbLevel(keyboardHeldPercent);
-        };
-        QObject::connect(&keyboard, &galleond::KeyboardController::brightnessRead, pages.get(), keyboardLevelKnown);
-        QObject::connect(&keyboard, &galleond::KeyboardController::brightnessWritten, pages.get(), keyboardLevelKnown);
-        QObject::connect(pages.get(), &galleond::PagesController::rgbLevelWanted, &keyboard, [&keyboard] { keyboard.ReadBrightness(); });
-        QObject::connect(pages.get(), &galleond::PagesController::keyboardBrightnessChosen, &keyboardDialRest, [&keyboardDialRest, &keyboardDialPercent](int percent) {
-            keyboardDialPercent = percent;
-            keyboardDialRest.start(); // every notch restarts the rest
-        });
-        QObject::connect(&keyboardDialRest, &QTimer::timeout, &keyboard, [&keyboard, &brightnessCurve, &keyboardDialPercent, &keyboardHeldPercent] {
-            if (keyboardDialPercent < 0 || keyboardDialPercent == keyboardHeldPercent || brightnessCurve.curveActive())
-                return; // nothing to change, or the curve took over meanwhile
-            if (!keyboard.SetBrightness(galleond::keyboardBrightnessOfPercent(keyboardDialPercent)))
-                qWarning() << "galleond: the keyboard brightness chosen by the dial was refused";
-        });
-    }
-
     // On Linux and on Windows. The appearance of the lighting (written by the settings window): read when the lighting is switched on, and again when the file changes while it is on.
     const galleond::LightingAppearanceApplier lightingAppearance(lighting, galleond::appearancePath());
     // The effect that is played as the base of the lighting (keys-fx/active.keys-fx), read the same way, after the appearance: it moves the base over it.
@@ -1221,7 +1188,12 @@ int main(int argc, char *argv[])
         });
     }
     // The curve of the level of the colours through the day (a software factor, not the keyboard's brightness).
-    const galleond::LightingLevelScheduler lightingLevel(lighting, galleond::lightingLevelCurvePath(), [] { return QTime::currentTime(); });
+    galleond::LightingLevelScheduler lightingLevel(lighting, galleond::lightingLevelCurvePath(), [] { return QTime::currentTime(); });
+    // The keyboard lighting as a target of the brightness dial of the module: the pages and the keyboard meet only in this object (RgbBrightnessLink.h). Made after the
+    // keyboard is paused by the lighting above, which is the order the signals fire in.
+    std::unique_ptr<galleond::RgbBrightnessLink> rgbBrightness;
+    if (pages)
+        rgbBrightness = std::make_unique<galleond::RgbBrightnessLink>(*pages, keyboard, brightnessCurve, lighting, lightingLevel);
 
     // The keys that other programs may light, on every platform: off unless the person allowed it in Bosun (key-signals.json). Linux reaches it by D-Bus
     // (KeySignalsBus below), Windows by the local endpoint (connectKeySignals).

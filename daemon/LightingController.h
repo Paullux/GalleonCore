@@ -139,7 +139,9 @@ public:
     // False, and nothing done, when the lighting is off.
     bool setMatrixRain(bool on);
     [[nodiscard]] bool matrixRain() const { return m_matrix; }
-    [[nodiscard]] int effectiveLevel() const { return m_night ? 0 : m_levelOverride.value_or(m_appearance.level); }
+    // The level the colours are shown at, the night's dark included; and the level without the night (what the person last chose, for the brightness dial).
+    [[nodiscard]] int effectiveLevel() const { return m_night ? 0 : chosenLevel(); }
+    [[nodiscard]] int chosenLevel() const { return m_levelOverride.value_or(m_appearance.level); }
 
     // "Lights off until morning" (NightController.h) for the keyboard: while it lasts the keys show black WHATEVER the appearance, the level override (the curve of
     // the day) or a tool says, and they stay HELD by galleond with black pictures, as the lesson of Aaryush1 on #111 asks (stopping the program would let the keyboard

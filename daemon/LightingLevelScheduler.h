@@ -40,6 +40,16 @@ public:
     void evaluate(); // decides now; called by the timer
 
     [[nodiscard]] std::optional<BrightnessCurve> curve() const { return m_curve; }
+    // Whether the curve is in charge of the level (the file says "curve").
+    [[nodiscard]] bool curveActive() const { return m_curve && m_curve->mode == BrightnessCurve::Mode::Curve; }
+    // The level the brightness dial of the module chose for the keyboard in direct lighting (0 to 1000, runtime only, nothing is written): in force in slider mode,
+    // in place of the appearance's own, and kept over the ticks (without it the next tick would give the appearance's level back). The curve, when it is in
+    // charge, wins and drops it. `std::nullopt` gives the appearance's level back.
+    void setDialLevel(std::optional<int> level);
+
+Q_SIGNALS:
+    // The curve was switched on or off by the file (not emitted when a damaged file leaves it as it was).
+    void curveActiveChanged(bool active);
 
 private:
     LightingController &m_controller;
@@ -48,6 +58,7 @@ private:
     ReplacedFileWatcher m_watcher;
     QTimer m_tick;
     std::optional<BrightnessCurve> m_curve;
+    std::optional<int> m_dialLevel;
 };
 
 // ~/.config/galleoncore/lighting-level-curve.json, next to brightness-curve.json.

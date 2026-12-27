@@ -72,6 +72,7 @@ add_library(galleond_core STATIC
     ProfileNames.h ProfileNames.cpp Profiles.h Profiles.cpp ProfileStore.h ProfileStore.cpp
     NightController.h NightController.cpp
     ModuleBrightness.h ModuleBrightness.cpp
+    RgbBrightnessLink.h RgbBrightnessLink.cpp
     InterfaceLanguage.h InterfaceLanguage.cpp
     MatrixRing.h MatrixRing.cpp
     RingSettingsApplier.h RingSettingsApplier.cpp
