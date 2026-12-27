@@ -5,6 +5,7 @@
 // once after the dial has rested and never twice with the same level, and a screen that does not answer stays unavailable. Never touches a real screen.
 #include "FakeTransport.h"
 #include "MonitorBrightness.h"
+#include "MonitorProbe.h"
 #include "PagesController.h"
 #include "TileRenderer.h"
 
@@ -122,6 +123,43 @@ private Q_SLOTS:
         QCOMPARE(rawOfPercent(100, 255), 255);
         QCOMPARE(rawOfPercent(250, 100), 100);
         QVERIFY(!rawOfPercent(50, -1).has_value());
+    }
+
+    void theMeasurementTextGivesTheRangeThePercentAndTheDurationOfAScreenThatAnswered()
+    {
+        MonitorProbeResult result;
+        result.platform = QStringLiteral("Test system");
+        MonitorProbeEntry entry;
+        entry.description = QStringLiteral("Generic PnP Monitor");
+        entry.primary = true;
+        entry.brightnessSupported = true;
+        entry.minimum = 0;
+        entry.current = 30;
+        entry.maximum = 60;
+        entry.readMilliseconds = 120;
+        result.monitors.push_back(entry);
+        const QString text = formatProbe(result);
+        QVERIFY(text.contains(QStringLiteral("Generic PnP Monitor [main screen]")));
+        QVERIFY(text.contains(QStringLiteral("minimum 0, current 30, maximum 60 (50 % of its range)")));
+        QVERIFY(text.contains(QStringLiteral("The read took 120 ms")));
+        QVERIFY(text.contains(QStringLiteral("nothing was written")));
+    }
+
+    void theMeasurementTextSaysWhyAScreenDidNotAnswerAndNeverInventsALevel()
+    {
+        MonitorProbeResult result;
+        result.platform = QStringLiteral("Test system");
+        MonitorProbeEntry entry;
+        entry.note = QStringLiteral("The monitor does not give its brightness (error 5).");
+        result.monitors.push_back(entry);
+        const QString text = formatProbe(result);
+        QVERIFY(text.contains(QStringLiteral("Answered: no")));
+        QVERIFY(text.contains(QStringLiteral("(no name)")));
+        QVERIFY(text.contains(QStringLiteral("error 5")));
+        QVERIFY(!text.contains(QStringLiteral("% of its range")));
+        MonitorProbeResult none;
+        none.problem = QStringLiteral("No backend.");
+        QVERIFY(formatProbe(none).contains(QStringLiteral("Result: No backend.")));
     }
 
     void aScreenThatAnswersIsReadOnceAtTheFirstTurnAndWrittenOnceAfterTheDialRests()
