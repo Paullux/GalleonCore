@@ -53,8 +53,14 @@ public:
 
     // The curve in force, if any valid file was read.
     [[nodiscard]] std::optional<BrightnessCurve> curve() const { return m_curve; }
+    // Whether the curve is in charge of the keyboard's brightness (the file says "curve"): the dial of the module then leaves the keyboard alone.
+    [[nodiscard]] bool curveActive() const { return active(); }
     // The value this object last got the keyboard to hold (confirmed), if any.
     [[nodiscard]] std::optional<int> applied() const { return m_applied; }
+
+Q_SIGNALS:
+    // The curve was switched on or off (by the file). Not emitted when a damaged file leaves things as they were.
+    void curveActiveChanged(bool active);
 
 private:
     void onRead(int value, bool ok);

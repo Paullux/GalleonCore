@@ -1060,6 +1060,6 @@
   "What the dial always did: 5 seconds per notch.": "Lo que la rueda siempre hizo: 5 segundos por paso.",
   "Change the brightness": "Cambiar el brillo",
   "The media is then no longer scrolled by this dial. Switch back here at any time.": "Entonces esta rueda ya no desplaza el medio. Puedes volver aquí en cualquier momento.",
-  "Your choices are saved. The volume, the mode of the right dial and the brightness of the module apply now; the main screen and the RGB part are not applied yet.": "Tus elecciones se guardan. El volumen, el modo de la rueda derecha y el brillo del módulo se aplican ya; la pantalla principal y la parte RGB aún no se aplican.",
-  "At the first notch, the chosen targets go to their lowest level. Then they change together by steps of 10 points, never below 10 %.": "En el primer paso, los destinos elegidos pasan a su nivel más bajo. Después cambian juntos en pasos de 10 puntos, nunca por debajo del 10 %."
+  "At the first notch, the chosen targets go to their lowest level. Then they change together by steps of 10 points, never below 10 %.": "En el primer paso, los destinos elegidos pasan a su nivel más bajo. Después cambian juntos en pasos de 10 puntos, nunca por debajo del 10 %.",
+  "Your choices are saved. The volume, the mode of the right dial and the brightness of the module and of the RGB part apply now; the main screen is not applied yet.": "Tus elecciones se guardan. El volumen, el modo de la rueda derecha y el brillo del módulo y de la parte RGB se aplican ya; la pantalla principal aún no se aplica."
 }

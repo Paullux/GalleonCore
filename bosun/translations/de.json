@@ -1060,6 +1060,6 @@
   "What the dial always did: 5 seconds per notch.": "Das hat der Drehregler schon immer getan: 5 Sekunden pro Raststufe.",
   "Change the brightness": "Helligkeit ändern",
   "The media is then no longer scrolled by this dial. Switch back here at any time.": "Das Medium wird dann nicht mehr mit diesem Drehregler vor- und zurückgespult. Du kannst jederzeit hier zurückwechseln.",
-  "Your choices are saved. The volume, the mode of the right dial and the brightness of the module apply now; the main screen and the RGB part are not applied yet.": "Deine Auswahl wird gespeichert. Die Lautstärke, der Modus des rechten Drehreglers und die Helligkeit des Moduls gelten jetzt; der Hauptbildschirm und der RGB-Teil werden noch nicht angewendet.",
-  "At the first notch, the chosen targets go to their lowest level. Then they change together by steps of 10 points, never below 10 %.": "Bei der ersten Raststufe gehen die gewählten Ziele auf ihren niedrigsten Wert. Danach ändern sie sich gemeinsam in Schritten von 10 Punkten, nie unter 10 %."
+  "At the first notch, the chosen targets go to their lowest level. Then they change together by steps of 10 points, never below 10 %.": "Bei der ersten Raststufe gehen die gewählten Ziele auf ihren niedrigsten Wert. Danach ändern sie sich gemeinsam in Schritten von 10 Punkten, nie unter 10 %.",
+  "Your choices are saved. The volume, the mode of the right dial and the brightness of the module and of the RGB part apply now; the main screen is not applied yet.": "Deine Auswahl wird gespeichert. Die Lautstärke, der Modus des rechten Drehreglers und die Helligkeit des Moduls und des RGB-Teils gelten jetzt; der Hauptbildschirm wird noch nicht angewendet."
 }

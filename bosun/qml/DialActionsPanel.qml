@@ -170,7 +170,7 @@ Column {
         color: "#ffb74d"
         font.pixelSize: 14
         text: panel.sim !== null ? qsTr("Simulation: nothing is changed on your computer, the module or the keyboard.")
-            : qsTr("Your choices are saved. The volume, the mode of the right dial and the brightness of the module apply now; the main screen and the RGB part are not applied yet.")
+            : qsTr("Your choices are saved. The volume, the mode of the right dial and the brightness of the module and of the RGB part apply now; the main screen is not applied yet.")
     }
     Row {
         width: parent.width

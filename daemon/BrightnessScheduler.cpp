@@ -36,6 +36,8 @@ void BrightnessScheduler::reload()
     }
     const bool wasActive = active();
     m_curve = fresh;
+    if (active() != wasActive)
+        Q_EMIT curveActiveChanged(active());
     if (!active()) {
         // The slider is in charge again: forget what was applied, so switching the curve back on starts afresh.
         m_applied.reset();

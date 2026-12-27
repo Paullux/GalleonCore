@@ -873,22 +873,47 @@ void PagesController::setDialActionSettings(const DialActionSettings &settings)
     m_dialActions = settings;
     // A box ticked or unticked: the targets are no longer aligned (the next notch aligns them again, DialLevels.h).
     m_brightness = withSelection(m_brightness, BrightnessTarget::Module, settings.module);
+    m_brightness = withSelection(m_brightness, BrightnessTarget::Rgb, settings.rgb);
+    if (settings.brightnessActive() && settings.rgb && !m_rgbKnown)
+        Q_EMIT rgbLevelWanted(); // so that the first notch aligns on what the keyboard really holds
 }
 
-void PagesController::turnModuleBrightness(int steps)
+void PagesController::setRgbAllowed(bool allowed)
 {
+    m_rgbAllowed = allowed;
+    m_brightness = withAvailability(m_brightness, BrightnessTarget::Rgb, m_rgbAllowed && m_rgbKnown);
+}
+
+void PagesController::setRgbLevel(int percent)
+{
+    m_rgbKnown = true;
+    m_brightness = withLevel(m_brightness, BrightnessTarget::Rgb, percent);
+    m_brightness = withAvailability(m_brightness, BrightnessTarget::Rgb, m_rgbAllowed && m_rgbKnown);
+}
+
+void PagesController::turnBrightnessTargets(int steps)
+{
+    if (!m_rgbKnown && m_dialActions.rgb)
+        Q_EMIT rgbLevelWanted(); // asked again at every turn until the keyboard has answered
     const BrightnessState before = m_brightness;
     m_brightness = turnBrightness(m_brightness, steps);
-    const LevelTarget &module = m_brightness.targets.at(static_cast<std::size_t>(BrightnessTarget::Module));
-    if (!takesPart(module)) {
-        qInfo() << "galleond: dial 1 step" << steps << "ignored: the brightness of the module is not chosen";
+    const std::optional<int> shared = lowestLevel(m_brightness); // the targets that take part share one level once aligned
+    if (!shared) {
+        qInfo() << "galleond: dial 1 step" << steps << "ignored: no brightness target takes part";
         return;
     }
     if (m_brightness == before)
         return;
-    m_moduleLevel = module.level;
-    applyRings(); // the rings follow the level; the screen and the keys follow it through ModuleBrightness
-    Q_EMIT moduleBrightnessChosen(m_moduleLevel);
+    const LevelTarget &module = m_brightness.targets.at(static_cast<std::size_t>(BrightnessTarget::Module));
+    if (takesPart(module)) {
+        m_moduleLevel = module.level;
+        applyRings(); // the rings follow the level; the screen and the keys follow it through ModuleBrightness
+        Q_EMIT moduleBrightnessChosen(m_moduleLevel);
+    }
+    const LevelTarget &rgb = m_brightness.targets.at(static_cast<std::size_t>(BrightnessTarget::Rgb));
+    if (takesPart(rgb))
+        Q_EMIT keyboardBrightnessChosen(rgb.level);
+    Q_EMIT brightnessChosen(*shared);
 }
 
 void PagesController::applyRings()
@@ -1097,7 +1122,7 @@ void PagesController::onDialRotated(int dial, int steps)
         kind = TurnKind::Seek;
     if (!dialTurnIsAllowed(m_dialActions, dial, kind)) {
         if (dial == RightDial && m_dialActions.brightnessActive()) {
-            turnModuleBrightness(counted); // the brightness mode: the turn that would have been a seek is the brightness of the module
+            turnBrightnessTargets(counted); // the brightness mode: the turn that would have been a seek is the brightness of the targets
             return;
         }
         qInfo() << "galleond: dial" << dial << "step" << steps << "ignored: this dial does something else in the mode that is chosen";

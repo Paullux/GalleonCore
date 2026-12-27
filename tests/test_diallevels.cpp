@@ -91,6 +91,33 @@ private Q_SLOTS:
         QVERIFY(!state.targets.at(static_cast<std::size_t>(BrightnessTarget::Rgb)).available);
     }
 
+    void aLevelReportedByADeviceBreaksTheAlignmentOnlyWhenItIsNotTheOneHeld()
+    {
+        const BrightnessState aligned = turnBrightness(allThree(), 1);
+        QVERIFY(aligned.aligned);
+        QVERIFY(withLevel(aligned, BrightnessTarget::Rgb, sharedLevel(aligned).value_or(-1)).aligned); // the same level: nothing happened
+        const BrightnessState changed = withLevel(aligned, BrightnessTarget::Rgb, 70); // changed elsewhere (the Web Hub)
+        QVERIFY(!changed.aligned);
+        QCOMPARE(changed.targets.at(static_cast<std::size_t>(BrightnessTarget::Rgb)).level, 70);
+        QCOMPARE(withLevel(aligned, BrightnessTarget::Rgb, 500).targets.at(static_cast<std::size_t>(BrightnessTarget::Rgb)).level, 100); // clamped
+    }
+
+    void theKeyboardCountsInStepsOfAHundredAndTheDialInPercent()
+    {
+        QCOMPARE(percentOfKeyboardBrightness(0), 0);
+        QCOMPARE(percentOfKeyboardBrightness(1000), 100);
+        QCOMPARE(percentOfKeyboardBrightness(300), 30);
+        QCOMPARE(percentOfKeyboardBrightness(249), 20); // a value that is not a step (set elsewhere): the nearest tenth
+        QCOMPARE(percentOfKeyboardBrightness(250), 30);
+        QCOMPARE(percentOfKeyboardBrightness(-40), 0);
+        QCOMPARE(percentOfKeyboardBrightness(INT_MAX), 100);
+        QCOMPARE(keyboardBrightnessOfPercent(30), 300);
+        QCOMPARE(keyboardBrightnessOfPercent(35), 300); // never a value the keyboard would refuse
+        QCOMPARE(keyboardBrightnessOfPercent(100), 1000);
+        QCOMPARE(keyboardBrightnessOfPercent(250), 1000);
+        QCOMPARE(keyboardBrightnessOfPercent(-5), 0);
+    }
+
     void aTargetUnderTheFloorIsRaisedToItAtTheFirstNotch()
     {
         BrightnessState state = allThree();
