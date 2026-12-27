@@ -4433,6 +4433,21 @@ QtObject {
                 QVERIFY(QMetaObject::invokeMethod(module, "toggled")); // saved, not simulated
                 QVERIFY(choices.module());
                 QVERIFY(module->property("ticked").toBool());
+                // The three targets hang under the brightness choice: set to its right, and kept (but greyed out) when the seek is chosen again.
+                QCOMPARE(module->property("indent").toInt(), 28);
+                QCOMPARE(rgb->property("indent").toInt(), 28);
+                QCOMPARE(root->findChild<QQuickItem *>("actionsMonitor")->property("indent").toInt(), 28);
+                QCOMPARE(rightSeek->property("indent").toInt(), 0); // the two choices are on the same line
+                QVERIFY(QMetaObject::invokeMethod(rightSeek, "toggled"));
+                QVERIFY(!choices.rightBrightness());
+                QVERIFY(rightSeek->property("ticked").toBool()); // one of the two is always chosen, never both
+                QVERIFY(!rightBrightness->property("ticked").toBool());
+                QVERIFY(!module->property("usable").toBool());
+                QVERIFY(module->property("ticked").toBool()); // the choice is kept for when the brightness comes back
+                QVERIFY(choices.module());
+                QVERIFY(QMetaObject::invokeMethod(rightBrightness, "toggled"));
+                QVERIFY(module->property("usable").toBool());
+                QVERIFY(module->property("ticked").toBool());
                 QVERIFY(QMetaObject::invokeMethod(volume, "toggled"));
                 QVERIFY(!choices.volume());
                 continue;

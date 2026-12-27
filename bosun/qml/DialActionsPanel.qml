@@ -35,6 +35,7 @@ Column {
         property bool ticked: false
         property bool usable: true
         property int level: -1 // shown on the right when 0 or more
+        property int indent: 0 // moves the box, the label and the hint to the right: the option belongs to the choice above
         signal toggled()
         width: parent ? parent.width : 300
         height: box.height + hintText.height + 8
@@ -48,6 +49,7 @@ Column {
         Keys.onSpacePressed: if (usable) toggled()
         Row {
             id: box
+            x: check.indent
             spacing: 10
             Rectangle {
                 width: 20
@@ -63,7 +65,7 @@ Column {
                 }
             }
             Text {
-                width: check.width - 30 - levelText.width
+                width: check.width - 30 - check.indent - levelText.width
                 wrapMode: Text.Wrap
                 textFormat: Text.PlainText
                 color: "white"
@@ -84,8 +86,8 @@ Column {
             id: hintText
             anchors.top: box.bottom
             anchors.topMargin: 4
-            x: 30
-            width: check.width - 30
+            x: 30 + check.indent
+            width: check.width - 30 - check.indent
             wrapMode: Text.Wrap
             textFormat: Text.PlainText
             color: "#9aa0a6"
@@ -96,6 +98,72 @@ Column {
             anchors.fill: parent
             enabled: check.usable
             onClicked: { check.forceActiveFocus(); check.toggled() }
+        }
+    }
+
+    // One of two exclusive choices, drawn as a radio button (a ring with a dot) with its hint below, as Check draws a box. The parent decides what is chosen
+    // (`ticked`); choosing only says `toggled`, so a choice is never left without an answer and the other one lets go because the parent's state changes.
+    component Radio: Item {
+        id: radio
+        property string label: ""
+        property string hint: ""
+        property bool ticked: false
+        property bool usable: true
+        signal toggled()
+        width: parent ? parent.width : 300
+        height: line.height + hintText.height + 8
+        opacity: usable ? 1 : 0.55
+        activeFocusOnTab: usable
+        Accessible.role: Accessible.RadioButton
+        Accessible.name: label
+        Accessible.checkable: true
+        Accessible.checked: ticked
+        Accessible.onPressAction: if (usable) toggled()
+        Keys.onSpacePressed: if (usable) toggled()
+        Row {
+            id: line
+            spacing: 10
+            Rectangle {
+                width: 20
+                height: 20
+                radius: 10
+                color: "transparent"
+                border.width: radio.activeFocus ? 3 : 2
+                border.color: radio.activeFocus ? "#64b5f6" : radio.ticked ? "#2e7d32" : "#7d8591"
+                Rectangle {
+                    anchors.centerIn: parent
+                    width: 8
+                    height: 8
+                    radius: 4
+                    color: "#a5d6a7"
+                    visible: radio.ticked
+                }
+            }
+            Text {
+                width: radio.width - 30
+                wrapMode: Text.Wrap
+                textFormat: Text.PlainText
+                color: "white"
+                font.pixelSize: 14
+                text: radio.label
+            }
+        }
+        Text {
+            id: hintText
+            anchors.top: line.bottom
+            anchors.topMargin: 4
+            x: 30
+            width: radio.width - 30
+            wrapMode: Text.Wrap
+            textFormat: Text.PlainText
+            color: "#9aa0a6"
+            font.pixelSize: 13
+            text: radio.hint
+        }
+        MouseArea {
+            anchors.fill: parent
+            enabled: radio.usable
+            onClicked: { radio.forceActiveFocus(); radio.toggled() }
         }
     }
 
@@ -213,14 +281,14 @@ Column {
                 font.bold: true
                 text: qsTr("Right dial: one mode or the other")
             }
-            Check {
+            Radio {
                 objectName: "actionsRightSeek"
                 label: qsTr("Move forward and back in the media")
                 hint: qsTr("What the dial always did: 5 seconds per notch.")
                 ticked: !panel.rightBrightnessOn
                 onToggled: panel.setRightBrightness(false)
             }
-            Check {
+            Radio {
                 objectName: "actionsRightBrightness"
                 label: qsTr("Change the brightness")
                 hint: qsTr("The media is then no longer scrolled by this dial. Switch back here at any time.")
@@ -229,6 +297,7 @@ Column {
             }
             Check {
                 objectName: "actionsMonitor"
+                indent: 28
                 label: qsTr("Set the brightness of the main screen")
                 hint: panel.sim === null ? qsTr("Through DDC/CI, when the screen answers it.")
                     : panel.sim.monitorAnswers ? qsTr("DDC/CI control available.") : qsTr("Not available: this screen does not answer DDC/CI.")
@@ -239,6 +308,7 @@ Column {
             }
             Check {
                 objectName: "actionsModule"
+                indent: 28
                 usable: panel.rightBrightnessOn
                 label: qsTr("Set the brightness of the module")
                 hint: qsTr("LCD screen, LCD keys and lit rings.")
@@ -248,6 +318,7 @@ Column {
             }
             Check {
                 objectName: "actionsRgb"
+                indent: 28
                 label: qsTr("Set the brightness of the RGB part")
                 hint: panel.sim === null || panel.sim.rgbAvailable ? qsTr("Keyboard lighting, outside the 24-hour brightness curve.") : qsTr("Not available while the 24-hour brightness curve is on.")
                 usable: panel.rightBrightnessOn && (panel.sim === null || panel.sim.rgbAvailable)
