@@ -247,6 +247,18 @@ private Q_SLOTS:
             QVERIFY(writes[i] != writes[i - 1]);
     }
 
+    void theScreenFollowsTheDialWhenTheModuleAndTheKeyboardAreTickedToo()
+    {
+        Rig rig;
+        rig.pages->setDialActionSettings({.volume = true, .right = RightDialMode::Brightness, .monitor = true, .module = true, .rgb = true});
+        rig.turn(-1);
+        QTRY_VERIFY_WITH_TIMEOUT(rig.screen.reads == 1, 2000);
+        rig.turn(-1);
+        rig.turn(-1);
+        rig.turn(-1);
+        QTRY_VERIFY_WITH_TIMEOUT(!rig.screen.writes().empty(), 3000);
+    }
+
     void aScreenThatDoesNotAnswerStaysUnavailableAndIsNeverWritten()
     {
         Rig rig;

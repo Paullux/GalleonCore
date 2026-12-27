@@ -5,6 +5,8 @@
 
 #include "PagesController.h"
 
+#include <QDebug>
+#include <QElapsedTimer>
 #include <QMetaObject>
 #include <QPointer>
 
@@ -68,12 +70,19 @@ MonitorBrightnessLink::~MonitorBrightnessLink()
 void MonitorBrightnessLink::read()
 {
     m_pool.start([self = QPointer<MonitorBrightnessLink>(this), &device = m_device] {
+        QElapsedTimer clock;
+        clock.start();
         const std::optional<int> level = device.readPercent();
+        const qint64 took = clock.elapsed();
         if (!self)
             return;
-        QMetaObject::invokeMethod(self.data(), [self, level] {
+        QMetaObject::invokeMethod(self.data(), [self, level, took] {
             if (!self)
                 return;
+            if (level)
+                qInfo() << "galleond: main screen brightness read:" << *level << "% in" << took << "ms";
+            else
+                qInfo() << "galleond: the main screen does not give its brightness (no DDC/CI?): the box stays unavailable";
             if (level) {
                 self->m_held = *level;
                 self->m_pages.setMonitorLevel(*level);
@@ -107,12 +116,19 @@ void MonitorBrightnessLink::write()
     m_sinceWrite.start();
     const int wanted = m_chosen;
     m_pool.start([self = QPointer<MonitorBrightnessLink>(this), &device = m_device, wanted] {
+        QElapsedTimer clock;
+        clock.start();
         const bool done = device.writePercent(wanted);
+        const qint64 took = clock.elapsed();
         if (!self)
             return;
-        QMetaObject::invokeMethod(self.data(), [self, wanted, done] {
+        QMetaObject::invokeMethod(self.data(), [self, wanted, done, took] {
             if (!self)
                 return;
+            if (done)
+                qInfo() << "galleond: main screen brightness written:" << wanted << "% in" << took << "ms";
+            else
+                qWarning() << "galleond: the main screen refused the brightness" << wanted << "% (" << took << "ms)";
             self->m_writing = false;
             if (done) {
                 self->m_held = wanted;

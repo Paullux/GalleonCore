@@ -1061,5 +1061,6 @@
   "Change the brightness": "Change the brightness",
   "The media is then no longer scrolled by this dial. Switch back here at any time.": "The media is then no longer scrolled by this dial. Switch back here at any time.",
   "At the first notch, the chosen targets go to their lowest level. Then they change together by steps of 10 points, never below 10 %.": "At the first notch, the chosen targets go to their lowest level. Then they change together by steps of 10 points, never below 10 %.",
-  "Your choices are saved. The volume, the mode of the right dial and the brightness of the module and of the RGB part apply now; the main screen is not applied yet.": "Your choices are saved. The volume, the mode of the right dial and the brightness of the module and of the RGB part apply now; the main screen is not applied yet."
+  "Your choices are saved. The volume, the mode of the right dial and the brightness of the module, of the RGB part and of the main screen apply now.": "Your choices are saved. The volume, the mode of the right dial and the brightness of the module, of the RGB part and of the main screen apply now.",
+  "Your choices are saved. The volume, the mode of the right dial and the brightness of the module and of the RGB part apply now; the main screen is applied on Windows only for now.": "Your choices are saved. The volume, the mode of the right dial and the brightness of the module and of the RGB part apply now; the main screen is applied on Windows only for now."
 }
