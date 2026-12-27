@@ -33,7 +33,7 @@ void LightingLevelScheduler::reload()
 
 void LightingLevelScheduler::evaluate()
 {
-    if (curveActive()) {
+    if (m_curve && m_curve->mode == BrightnessCurve::Mode::Curve) {
         m_dialLevel.reset(); // the curve is in charge: the level the dial chose is no longer in force
         static_cast<void>(m_controller.setLevelOverride(brightnessAt(*m_curve, m_clock())));
     } else {
