@@ -259,6 +259,23 @@ private Q_SLOTS:
         QTRY_VERIFY_WITH_TIMEOUT(!rig.screen.writes().empty(), 3000);
     }
 
+    void theTraceSaysWhatTheLinkAskedReadAndWroteWithoutAnythingAboutKeys()
+    {
+        Rig rig;
+        QStringList lines;
+        rig.link->setTrace([&lines](const QString &line) { lines.append(line); });
+        rig.turn(-1);
+        QTRY_VERIFY_WITH_TIMEOUT(rig.pages->monitorTakesPart(), 2000);
+        rig.turn(-1);
+        rig.turn(-1); // the first notch aligns on the level the screen holds, the next ones change it
+        QTRY_VERIFY_WITH_TIMEOUT(!rig.screen.writes().empty(), 2000);
+        const QString all = lines.join(QLatin1Char('\n'));
+        QVERIFY(all.contains(QStringLiteral("asked for the level of the main screen")));
+        QVERIFY(all.contains(QStringLiteral("read: 70 %")));
+        QVERIFY(all.contains(QStringLiteral("the dial chose")));
+        QVERIFY(all.contains(QStringLiteral("accepted in")));
+    }
+
     void aScreenThatDoesNotAnswerStaysUnavailableAndIsNeverWritten()
     {
         Rig rig;

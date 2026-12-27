@@ -1220,6 +1220,25 @@ int main(int argc, char *argv[])
     std::unique_ptr<galleond::MonitorBrightnessLink> monitorBrightness;
     if (pages)
         monitorBrightness = std::make_unique<galleond::MonitorBrightnessLink>(*pages, *mainMonitor);
+#ifdef Q_OS_WIN
+    // A short record of what the main screen's link does (levels and durations only, never a key press), next to the HID record: it is the only way to see it
+    // without a console. Bounded to 64 KiB, opened at the first line.
+    if (monitorBrightness) {
+        auto monitorLog = std::make_shared<QFile>(diagnosticFolder + QStringLiteral("/monitor-%1-%2.log")
+            .arg(QDateTime::currentDateTimeUtc().toString(QStringLiteral("yyyyMMddTHHmmsszzz")))
+            .arg(QCoreApplication::applicationPid()));
+        auto monitorClock = std::make_shared<QElapsedTimer>();
+        monitorClock->start();
+        monitorBrightness->setTrace([monitorLog, monitorClock](const QString &line) {
+            if (!monitorLog->isOpen() && !monitorLog->open(QIODevice::WriteOnly | QIODevice::Text))
+                return;
+            if (monitorLog->size() >= 64 * 1024)
+                return;
+            monitorLog->write(QStringLiteral("t_ms=%1 %2\n").arg(monitorClock->elapsed()).arg(line).toUtf8());
+            monitorLog->flush();
+        });
+    }
+#endif
     std::unique_ptr<galleond::RgbBrightnessLink> rgbBrightness;
     if (pages)
         rgbBrightness = std::make_unique<galleond::RgbBrightnessLink>(*pages, keyboard, brightnessCurve, lighting, lightingLevel);
