@@ -8,6 +8,7 @@
 #include <QString>
 #include <QTimer>
 
+#include <algorithm>
 #include <functional>
 
 namespace galleon {
@@ -50,6 +51,9 @@ public:
     // The module came back (unplugged, replugged): the black and the brightness are sent again while the night lasts.
     void reapply();
 
+    // The brightness given back when the night ends: 100 (NightDayBrightness) unless the right dial chose another one (ModuleBrightness.h). Clamped to 0..100.
+    void setDayBrightness(int percent) { m_dayBrightness = std::clamp(percent, 0, 100); }
+
     [[nodiscard]] bool isActive() const { return m_until > 0; }
     // The end, in seconds since 1970; 0 when there is no night.
     [[nodiscard]] qint64 until() const { return m_until; }
@@ -71,6 +75,7 @@ private:
     Clock m_now;
     QTimer m_tick;
     qint64 m_until = 0;
+    int m_dayBrightness = 100; // NightDayBrightness, or what the right dial chose
 };
 
 } // namespace galleond

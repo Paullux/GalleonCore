@@ -71,6 +71,7 @@ add_library(galleond_core STATIC
     NightMode.h NightMode.cpp
     ProfileNames.h ProfileNames.cpp Profiles.h Profiles.cpp ProfileStore.h ProfileStore.cpp
     NightController.h NightController.cpp
+    ModuleBrightness.h ModuleBrightness.cpp
     MatrixRing.h MatrixRing.cpp
     RingSettingsApplier.h RingSettingsApplier.cpp
     LedPositions.h LedPositions.cpp

@@ -42,6 +42,7 @@
 #include "LightingController.h"
 #include "LightingGlowTarget.h"
 #include "LightingRestore.h"
+#include "ModuleBrightness.h"
 #include "NightController.h"
 #include "NightMode.h"
 #include "Profiles.h"
@@ -1032,6 +1033,17 @@ int main(int argc, char *argv[])
                          }
                      });
     QObject::connect(&controller, &galleond::ScreenController::deckAvailableChanged, &nightMode, &galleond::NightController::reapply);
+
+    // The brightness of the module chosen by the right dial (brightness mode): sent once chosen and again when the module comes back, never in the night, which gives
+    // it back at its end; the screen shows the level for a moment, as it does for the volume.
+    galleond::ModuleBrightness moduleBrightness(moduleDeck); // NOLINT(misc-const-correctness) -- it is driven through the connected signals
+    QObject::connect(&nightMode, &galleond::NightController::activeChanged, &moduleBrightness, &galleond::ModuleBrightness::setNight);
+    QObject::connect(&moduleBrightness, &galleond::ModuleBrightness::levelChosen, &nightMode, &galleond::NightController::setDayBrightness);
+    QObject::connect(&moduleBrightness, &galleond::ModuleBrightness::levelChosen, &controller,
+                     [&controller](int percent) { controller.showLevel(QStringLiteral("Brightness"), percent); });
+    QObject::connect(&controller, &galleond::ScreenController::deckAvailableChanged, &moduleBrightness, &galleond::ModuleBrightness::reapply);
+    if (pages)
+        QObject::connect(pages.get(), &galleond::PagesController::moduleBrightnessChosen, &moduleBrightness, &galleond::ModuleBrightness::set);
 
     const auto updateGamingPad = [&pages, &screensaver](bool active) {
         if (active && screensaver) screensaver->notifyActivity();

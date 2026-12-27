@@ -868,6 +868,29 @@ void PagesController::setRingSettings(const RingSettings &settings)
     applyRings();
 }
 
+void PagesController::setDialActionSettings(const DialActionSettings &settings)
+{
+    m_dialActions = settings;
+    // A box ticked or unticked: the targets are no longer aligned (the next notch aligns them again, DialLevels.h).
+    m_brightness = withSelection(m_brightness, BrightnessTarget::Module, settings.module);
+}
+
+void PagesController::turnModuleBrightness(int steps)
+{
+    const BrightnessState before = m_brightness;
+    m_brightness = turnBrightness(m_brightness, steps);
+    const LevelTarget &module = m_brightness.targets.at(static_cast<std::size_t>(BrightnessTarget::Module));
+    if (!takesPart(module)) {
+        qInfo() << "galleond: dial 1 step" << steps << "ignored: the brightness of the module is not chosen";
+        return;
+    }
+    if (m_brightness == before)
+        return;
+    m_moduleLevel = module.level;
+    applyRings(); // the rings follow the level; the screen and the keys follow it through ModuleBrightness
+    Q_EMIT moduleBrightnessChosen(m_moduleLevel);
+}
+
 void PagesController::applyRings()
 {
     if (!m_deck->isOpen() || m_suspended)
@@ -875,13 +898,16 @@ void PagesController::applyRings()
     // The left ring shows the theme (dark without one) and the right ring is white, for the music player control, unless the person chose a colour for
     // a ring (RingSettings.h). Both are ambient colours: the settings of the rings put them out or dim them, the chosen colour included.
     const Theme *theme = currentTheme();
-    const std::uint32_t left = ambientRingColour(leftRingBase(theme ? theme->rgb : 0, m_rings), m_rings);
+    // The rings are dimmed by the level of the module (the right dial, brightness mode) on top of the level of their own settings.
+    RingSettings rings = m_rings;
+    rings.level = rings.level * m_moduleLevel / DialLevelMax;
+    const std::uint32_t left = ambientRingColour(leftRingBase(theme ? theme->rgb : 0, rings), rings);
     if (!m_deck->setDialRing(0, static_cast<std::uint8_t>(left >> 16), static_cast<std::uint8_t>(left >> 8),
                             static_cast<std::uint8_t>(left)))
         qWarning() << "galleond: could not update the left dial ring";
     // The right ring: its ambient colour, magenta while it chooses the wallpaper. The magenta answers an action of the person, whatever colour the
     // ring has: it follows the level of the rings, raised to the minimum when it is low; with the rings put out, or at 0, nothing relights them.
-    const std::uint32_t right = wallpaperMode() ? answerRingColour(WallpaperModeRgb, m_rings) : ambientRingColour(rightRingBase(m_rings), m_rings);
+    const std::uint32_t right = wallpaperMode() ? answerRingColour(WallpaperModeRgb, rings) : ambientRingColour(rightRingBase(rings), rings);
     if (!m_deck->setDialRing(1, static_cast<std::uint8_t>(right >> 16), static_cast<std::uint8_t>(right >> 8),
                             static_cast<std::uint8_t>(right)))
         qWarning() << "galleond: could not update the right dial ring";
@@ -1070,6 +1096,10 @@ void PagesController::onDialRotated(int dial, int steps)
     else if (turn.type == ActionType::Media && turn.command == MediaCommand::Seek)
         kind = TurnKind::Seek;
     if (!dialTurnIsAllowed(m_dialActions, dial, kind)) {
+        if (dial == RightDial && m_dialActions.brightnessActive()) {
+            turnModuleBrightness(counted); // the brightness mode: the turn that would have been a seek is the brightness of the module
+            return;
+        }
         qInfo() << "galleond: dial" << dial << "step" << steps << "ignored: this dial does something else in the mode that is chosen";
         return;
     }

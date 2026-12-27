@@ -15,7 +15,22 @@ constexpr int clampLevel(long long level)
     return static_cast<int>(std::clamp<long long>(level, 0, DialLevelMax));
 }
 
+constexpr int clampBrightness(long long level)
+{
+    return static_cast<int>(std::clamp<long long>(level, DialBrightnessFloor, DialLevelMax));
+}
+
 } // namespace
+
+BrightnessState moduleOnlyBrightness()
+{
+    BrightnessState state;
+    for (LevelTarget &target : state.targets)
+        target.level = DialLevelMax;
+    state.targets.at(static_cast<std::size_t>(BrightnessTarget::MainMonitor)).available = false;
+    state.targets.at(static_cast<std::size_t>(BrightnessTarget::Rgb)).available = false;
+    return state;
+}
 
 bool takesPart(const LevelTarget &target)
 {
@@ -77,11 +92,11 @@ BrightnessState turnBrightness(BrightnessState state, int notches)
         if (!lowest)
             break; // nothing takes part
         if (!state.aligned) {
-            apply(*lowest); // the first notch only aligns
+            apply(clampBrightness(*lowest)); // the first notch only aligns
             state.aligned = true;
             continue;
         }
-        apply(clampLevel(static_cast<long long>(*lowest) + static_cast<long long>(direction) * DialBrightnessStep));
+        apply(clampBrightness(static_cast<long long>(*lowest) + static_cast<long long>(direction) * DialBrightnessStep));
     }
     return state;
 }
