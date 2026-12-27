@@ -387,7 +387,17 @@ QString ScreenController::choosingLabel()
 
 void ScreenController::showVolume(int percent)
 {
-    showLevel(QStringLiteral("Volume"), percent);
+    showLevel(levelName(LevelKind::Volume), percent);
+}
+
+void ScreenController::showBrightness(int percent)
+{
+    showLevel(levelName(LevelKind::Brightness), percent);
+}
+
+QString ScreenController::levelName(LevelKind kind)
+{
+    return levelLabel(kind, m_language ? m_language->language() : QStringLiteral("en"));
 }
 
 void ScreenController::showLevel(const QString &label, int percent)

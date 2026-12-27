@@ -917,6 +917,9 @@ int main(int argc, char *argv[])
     galleond::ScreenController controller(moduleDeck, &renderer, galleond::WallpaperCatalog(wallpaperRoots), widgetFile,
                                           media.get(), nowPlayingRenderer.isValid() ? &nowPlayingRenderer : nullptr,
                                           thumbnails.get());
+    // The few words galleond writes itself on the module's screen ("Volume", "Brightness") follow the language chosen in Bosun (read, never written: InterfaceLanguage.h).
+    galleond::InterfaceLanguageSource interfaceLanguage(galleond::interfaceSettingsPath());
+    controller.setInterfaceLanguage(&interfaceLanguage);
     // "Lights off until morning" for the module and the dial rings (NightController.h): built here, wired below, on every platform.
     galleond::NightController nightMode(moduleDeck, galleond::nightModePath());
 #ifdef Q_OS_WIN
@@ -1041,7 +1044,7 @@ int main(int argc, char *argv[])
     QObject::connect(&moduleBrightness, &galleond::ModuleBrightness::levelChosen, &nightMode, &galleond::NightController::setDayBrightness);
     if (pages) {
         QObject::connect(pages.get(), &galleond::PagesController::brightnessChosen, &controller,
-                         [&controller](int percent) { controller.showLevel(QStringLiteral("Brightness"), percent); });
+                         [&controller](int percent) { controller.showBrightness(percent); });
     }
     QObject::connect(&controller, &galleond::ScreenController::deckAvailableChanged, &moduleBrightness, &galleond::ModuleBrightness::reapply);
     if (pages)
