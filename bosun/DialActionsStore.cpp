@@ -3,6 +3,8 @@
 
 #include "DialActionsStore.h"
 
+#include "DialActionsSummary.h"
+
 #include <utility>
 
 namespace bosun {
@@ -13,6 +15,16 @@ DialActionsStore::DialActionsStore(QString path, QObject *parent) : QObject(pare
         return;
     if (const auto stored = galleond::readDialActionSettings(m_path))
         m_settings = *stored;
+}
+
+QString DialActionsStore::summary() const
+{
+#ifdef Q_OS_WIN
+    constexpr bool mainScreenApplied = true; // the Monitor Configuration API (daemon/WindowsMonitorDevice.cpp); no backend elsewhere yet
+#else
+    constexpr bool mainScreenApplied = false;
+#endif
+    return dialActionsSummary(m_settings, mainScreenApplied);
 }
 
 QString DialActionsStore::commit(const galleond::DialActionSettings &next)

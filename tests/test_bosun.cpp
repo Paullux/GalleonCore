@@ -9,6 +9,7 @@
 #include "AppearanceStore.h"
 #include "DialActionsSimulation.h"
 #include "DialActionsStore.h"
+#include "DialActionsSummary.h"
 #include "RingStore.h"
 #include "KeyCalibration.h"
 #include "KeyGlowStore.h"
@@ -4338,6 +4339,69 @@ QtObject {
         const int volume = sim.volume();
         sim.turnLeft(5);
         QCOMPARE(sim.volume(), volume);
+    }
+
+    void theSummaryOfTheDialsSaysWhatTheLeftDialDoes()
+    {
+        galleond::DialActionSettings settings;
+        QVERIFY(bosun::dialActionsSummary(settings, true).contains(QStringLiteral("Left dial: volume.")));
+        settings.volume = false;
+        QVERIFY(bosun::dialActionsSummary(settings, true).contains(QStringLiteral("Left dial: no action.")));
+    }
+
+    void theSummaryInMediaModeSaysNothingAboutBrightnessEvenWithTargetsTicked()
+    {
+        galleond::DialActionSettings settings;
+        settings.right = galleond::RightDialMode::Seek;
+        settings.module = settings.rgb = settings.monitor = true; // kept in the file, but they count only in the brightness mode
+        const QString text = bosun::dialActionsSummary(settings, true);
+        QVERIFY(text.contains(QStringLiteral("Right dial: moves forward and back in the media.")));
+        QVERIFY(!text.contains(QStringLiteral("brightness")));
+    }
+
+    void theSummaryInBrightnessModeListsOnlyTheTickedTargets()
+    {
+        galleond::DialActionSettings settings;
+        settings.right = galleond::RightDialMode::Brightness;
+        settings.module = true;
+        settings.monitor = true;
+        QVERIFY(bosun::dialActionsSummary(settings, true).contains(QStringLiteral("Right dial: brightness of: module, main screen.")));
+        settings.rgb = true;
+        settings.module = false;
+        QVERIFY(bosun::dialActionsSummary(settings, true).contains(QStringLiteral("Right dial: brightness of: RGB part, main screen.")));
+    }
+
+    void theSummaryInBrightnessModeWithNoTargetSaysTheDialDoesNothing()
+    {
+        galleond::DialActionSettings settings;
+        settings.right = galleond::RightDialMode::Brightness;
+        QVERIFY(bosun::dialActionsSummary(settings, true).contains(QStringLiteral("it does nothing.")));
+    }
+
+    void theSummaryLeavesTheMainScreenOutWhereItIsNotAppliedAndSaysSo()
+    {
+        galleond::DialActionSettings settings;
+        settings.right = galleond::RightDialMode::Brightness;
+        settings.module = true;
+        settings.monitor = true;
+        const QString text = bosun::dialActionsSummary(settings, false);
+        QVERIFY(text.contains(QStringLiteral("Right dial: brightness of: module.")));
+        QVERIFY(text.contains(QStringLiteral("applied on Windows only for now")));
+        settings.module = false; // the main screen alone, where it is not applied: no target that works
+        QVERIFY(bosun::dialActionsSummary(settings, false).contains(QStringLiteral("it does nothing.")));
+        settings.monitor = false; // not ticked: nothing to say about it
+        QVERIFY(!bosun::dialActionsSummary(settings, false).contains(QStringLiteral("Windows")));
+    }
+
+    void theStoreGivesTheSummaryOfItsChoicesAndItFollowsThem()
+    {
+        bosun::DialActionsStore store; // a preview run: in memory
+        const QSignalSpy changed(&store, &bosun::DialActionsStore::changed);
+        QVERIFY(store.summary().contains(QStringLiteral("moves forward and back in the media")));
+        QCOMPARE(store.setRightBrightness(true), QString());
+        QCOMPARE(store.setModule(true), QString());
+        QVERIFY(store.summary().contains(QStringLiteral("brightness of: module")));
+        QVERIFY(changed.count() >= 2);
     }
 
     void theChoicesForTheDialsAreSavedAndReadBackAndAMissingFileKeepsTheOldBehaviour()

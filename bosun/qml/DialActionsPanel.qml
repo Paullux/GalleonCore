@@ -20,6 +20,8 @@ Column {
     readonly property bool monitorOn: sim !== null ? sim.monitorTicked : (store !== null && store.monitor)
     readonly property bool moduleOn: sim !== null ? sim.moduleTicked : (store !== null && store.module)
     readonly property bool rgbOn: sim !== null ? sim.rgbTicked : (store !== null && store.rgb)
+    // Read again when the language changes: the sentence is built in C++ (DialActionsSummary), which QML does not know to retranslate.
+    function summaryText() { void Qt.uiLanguage; return store.summary }
     signal answered(string error)
     function setVolume(on) { if (sim !== null) sim.volumeTicked = on; else if (store !== null) answered(store.setVolume(on)) }
     function setRightBrightness(on) { if (sim !== null) sim.rightBrightness = on; else if (store !== null) answered(store.setRightBrightness(on)) }
@@ -238,8 +240,7 @@ Column {
         color: "#ffb74d"
         font.pixelSize: 14
         text: panel.sim !== null ? qsTr("Simulation: nothing is changed on your computer, the module or the keyboard.")
-            : Qt.platform.os === "windows" ? qsTr("Your choices are saved. The volume, the mode of the right dial and the brightness of the module, of the RGB part and of the main screen apply now.")
-            : qsTr("Your choices are saved. The volume, the mode of the right dial and the brightness of the module and of the RGB part apply now; the main screen is applied on Windows only for now.")
+            : panel.store !== null ? panel.summaryText() : ""
     }
     Row {
         width: parent.width

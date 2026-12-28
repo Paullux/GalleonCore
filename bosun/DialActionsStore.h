@@ -22,6 +22,7 @@ class DialActionsStore : public QObject
     Q_PROPERTY(bool monitor READ monitor NOTIFY changed)
     Q_PROPERTY(bool module READ module NOTIFY changed)
     Q_PROPERTY(bool rgb READ rgb NOTIFY changed)
+    Q_PROPERTY(QString summary READ summary NOTIFY changed) // what the two dials do now, one line each, in the language of the window
 
 public:
     explicit DialActionsStore(QString path = {}, QObject *parent = nullptr);
@@ -31,6 +32,7 @@ public:
     [[nodiscard]] bool monitor() const { return m_settings.monitor; }
     [[nodiscard]] bool module() const { return m_settings.module; }
     [[nodiscard]] bool rgb() const { return m_settings.rgb; }
+    [[nodiscard]] QString summary() const;
 
     // Each returns "" when done, else why not (the choices in memory are kept even if the file could not be written, as the window follows them).
     Q_INVOKABLE [[nodiscard]] QString setVolume(bool on);
