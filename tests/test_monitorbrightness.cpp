@@ -65,6 +65,7 @@ public:
         const std::scoped_lock lock(mutex);
         return written;
     }
+    [[nodiscard]] QString description() const override { return QStringLiteral("fake screen"); }
     [[nodiscard]] QString lastProblem() const override { return answers ? QString() : QStringLiteral("fake step failed, error 5"); }
     bool answers = true;
     std::atomic<int> held{70};
@@ -271,6 +272,7 @@ private Q_SLOTS:
         rig.turn(-1); // the first notch aligns on the level the screen holds, the next ones change it
         QTRY_VERIFY_WITH_TIMEOUT(!rig.screen.writes().empty(), 2000);
         const QString all = lines.join(QLatin1Char('\n'));
+        QVERIFY(all.contains(QStringLiteral("main screen backend: fake screen")));
         QVERIFY(all.contains(QStringLiteral("right dial: brightness mode, -1 notch(es): main screen ticked=")));
         QVERIFY(all.contains(QStringLiteral("asked for the level of the main screen")));
         QVERIFY(all.contains(QStringLiteral("read: 70 %")));
@@ -288,6 +290,26 @@ private Q_SLOTS:
         QTRY_VERIFY_WITH_TIMEOUT(rig.screen.reads == 1, 2000);
         QTRY_VERIFY_WITH_TIMEOUT(lines.join(QLatin1Char('\n')).contains(QStringLiteral("read: no answer")), 2000);
         QVERIFY(lines.join(QLatin1Char('\n')).contains(QStringLiteral("fake step failed, error 5")));
+    }
+
+    void aScreenThatDidNotAnswerIsAskedAgainAtALaterTurnAndThenFollowsTheDial()
+    {
+        Rig rig;
+        rig.pages->setMonitorRetryMs(1000); // each turn of the rig waits 350 ms by itself
+        rig.screen.answers = false;
+        rig.turn(-1);
+        QTRY_VERIFY_WITH_TIMEOUT(rig.screen.reads == 1, 2000);
+        QTest::qWait(100);
+        rig.turn(-1); // before the interval: not asked again
+        QCOMPARE(rig.screen.reads.load(), 1);
+        rig.screen.answers = true;
+        QTest::qWait(1100);
+        rig.turn(-1); // after it: asked again, and the screen answers
+        QTRY_VERIFY_WITH_TIMEOUT(rig.screen.reads == 2, 2000);
+        QTRY_VERIFY_WITH_TIMEOUT(rig.pages->monitorTakesPart(), 2000);
+        rig.turn(-1);
+        rig.turn(-1);
+        QTRY_VERIFY_WITH_TIMEOUT(!rig.screen.writes().empty(), 3000);
     }
 
     void aScreenThatDoesNotAnswerStaysUnavailableAndIsNeverWritten()

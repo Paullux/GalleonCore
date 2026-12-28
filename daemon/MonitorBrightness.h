@@ -31,6 +31,8 @@ public:
     // Why the last call did not succeed, for the record of diagnostics only (the step that failed and the system's error code); empty when it did. Called right
     // after the call, on the same thread.
     [[nodiscard]] virtual QString lastProblem() const { return {}; }
+    // Which backend this is, for the record of diagnostics (it is the first line the link writes).
+    [[nodiscard]] virtual QString description() const = 0;
 };
 
 // No platform backend: the screen never answers, so the box stays unavailable and nothing is ever written. What galleond uses where no backend is built.
@@ -39,6 +41,7 @@ class NoMonitor final : public MonitorDevice
 public:
     [[nodiscard]] std::optional<int> readPercent() override { return std::nullopt; }
     [[nodiscard]] bool writePercent(int /*percent*/) override { return false; }
+    [[nodiscard]] QString description() const override { return QStringLiteral("none (no backend on this system)"); }
 };
 
 // DDC/CI gives a value and a maximum of the screen's own (VCP 0x10 reports "current" and "maximum", often 100, not always). These are the two conversions:
@@ -68,7 +71,11 @@ public:
     ~MonitorBrightnessLink() override;
 
     // A line of record for the owner's diagnostics (levels and durations only, never a key press); main.cpp gives it where the file is. Called on the event loop.
-    void setTrace(std::function<void(const QString &)> trace) { m_trace = std::move(trace); }
+    void setTrace(std::function<void(const QString &)> trace)
+    {
+        m_trace = std::move(trace);
+        this->trace(QStringLiteral("main screen backend: %1").arg(m_device.description())); // the first line of the record
+    }
 
 private Q_SLOTS:
     // The answers of the calls to the screen, brought back to the event loop (queued, from the thread of the link; dropped if the link is gone).

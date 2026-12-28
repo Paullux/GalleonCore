@@ -161,6 +161,9 @@ public:
     // The main screen, read through DDC/CI by the platform (main.cpp wires it, MonitorBrightnessLink.h): its level once read, or that it does not answer.
     void setMonitorLevel(int percent);
     void setMonitorUnanswered();
+    // A screen that did not answer is asked again at a later turn of the dial, at most once per this interval (5 s by default; the tests shorten it): one failure
+    // (a screen that was not awake yet, a first call that went wrong) must not take the main screen out for the whole session.
+    void setMonitorRetryMs(int milliseconds) { m_monitorRetryMs = milliseconds; }
     [[nodiscard]] bool monitorTakesPart() const { return takesPart(m_brightness.targets.at(static_cast<std::size_t>(BrightnessTarget::MainMonitor))); }
     // Whether the keyboard lighting takes part in the brightness dial now: ticked, allowed and its level known (for the tests and the diagnostics).
     [[nodiscard]] bool rgbTakesPart() const { return takesPart(m_brightness.targets.at(static_cast<std::size_t>(BrightnessTarget::Rgb))); }
@@ -231,6 +234,9 @@ private:
     bool m_rgbKnown = false;   // the level of the keyboard was read
     bool m_monitorKnown = false;     // the level of the main screen was read
     bool m_monitorAsked = false;     // a read is on its way, or the screen said it does not answer: not asked at every notch
+    bool m_monitorFailed = false;    // the last read got no answer: asked again once m_monitorRetryMs have passed
+    QElapsedTimer m_monitorFailedAt; // since that answer
+    int m_monitorRetryMs = 5000;
     int m_moduleLevel = DialLevelMax;                   // the level of the module, 0 to 100: the rings are dimmed by it (the screen and keys by ModuleBrightness)
     MediaController *m_media;
     TileRenderer m_tiles;

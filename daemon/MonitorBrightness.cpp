@@ -76,7 +76,9 @@ void MonitorBrightnessLink::read()
         clock.start();
         const std::optional<int> level = device.readPercent();
         const qint64 took = clock.elapsed();
-        const QString problem = device.lastProblem(); // empty when the call succeeded; asked on this thread, right after the call
+        QString problem = device.lastProblem(); // empty when the call succeeded; asked on this thread, right after the call
+        if (!level && problem.isEmpty())
+            problem = QStringLiteral("backend: %1; it answered nothing and gave no step").arg(device.description());
         if (!self)
             return;
         QMetaObject::invokeMethod(self.data(), "onReadDone", Qt::QueuedConnection, Q_ARG(int, level.value_or(0)), Q_ARG(bool, level.has_value()),
