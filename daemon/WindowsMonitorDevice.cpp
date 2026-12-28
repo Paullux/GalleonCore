@@ -8,7 +8,6 @@
 #include "MonitorBrightness.h"
 
 #include <windows.h>
-#include <objbase.h>
 #include <highlevelmonitorconfigurationapi.h>
 #include <physicalmonitorenumerationapi.h>
 
@@ -16,26 +15,6 @@
 
 namespace galleond {
 namespace {
-
-// COM for the calling thread, for the length of one call. The Monitor Configuration API is called from MonitorBrightnessLink's own pool thread, which nobody
-// initialised for COM (the main thread of galleond.exe --measure-monitor, and PowerShell's threads, are). The owner's record shows the API answering success with an
-// empty monitor handle there; whether COM is what it lacks is not known, so the result is kept and written in the record next to the handle.
-class ComForThisThread
-{
-public:
-    ComForThisThread() : m_result(CoInitializeEx(nullptr, COINIT_MULTITHREADED)) {}
-    ComForThisThread(const ComForThisThread &) = delete;
-    ComForThisThread &operator=(const ComForThisThread &) = delete;
-    ~ComForThisThread()
-    {
-        if (SUCCEEDED(m_result)) // S_OK and S_FALSE both count one initialisation; RPC_E_CHANGED_MODE (a thread already set up as STA) counts none
-            CoUninitialize();
-    }
-    [[nodiscard]] HRESULT result() const { return m_result; }
-
-private:
-    HRESULT m_result;
-};
 
 // The first physical monitor of the main display, held for one call.
 class PhysicalMonitor
@@ -47,7 +26,6 @@ public:
         problem.clear();
         const POINT origin{0, 0};
         const HMONITOR main = MonitorFromPoint(origin, MONITOR_DEFAULTTOPRIMARY);
-        m_display = main;
         DWORD count = 0;
         if (main == nullptr) {
             problem = QStringLiteral("no main display (MonitorFromPoint)");
@@ -57,7 +35,6 @@ public:
             problem = QStringLiteral("GetNumberOfPhysicalMonitorsFromHMONITOR failed, error %1").arg(GetLastError());
             return;
         }
-        m_count = count;
         if (count == 0) {
             problem = QStringLiteral("the main display has no physical monitor");
             return;
@@ -66,7 +43,9 @@ public:
         if (GetPhysicalMonitorsFromHMONITOR(main, count, m_monitors.data()) == FALSE) {
             problem = QStringLiteral("GetPhysicalMonitorsFromHMONITOR failed, error %1").arg(GetLastError());
             m_monitors.clear();
+            return;
         }
+        m_found = true;
     }
     PhysicalMonitor(const PhysicalMonitor &) = delete;
     PhysicalMonitor &operator=(const PhysicalMonitor &) = delete;
@@ -75,20 +54,14 @@ public:
         if (!m_monitors.empty())
             DestroyPhysicalMonitors(static_cast<DWORD>(m_monitors.size()), m_monitors.data());
     }
-    [[nodiscard]] HANDLE handle() const { return m_monitors.empty() ? nullptr : m_monitors.front().hPhysicalMonitor; }
-    // What the steps gave, for the record of diagnostics when no handle came out of them (values of the handles, not their meaning).
-    [[nodiscard]] QString steps() const
-    {
-        return QStringLiteral("display handle 0x%1, %2 physical monitor(s), first handle 0x%3")
-            .arg(reinterpret_cast<quintptr>(m_display), 0, 16)
-            .arg(m_count)
-            .arg(reinterpret_cast<quintptr>(handle()), 0, 16);
-    }
+    // Whether the system gave a physical monitor. NOT whether its handle is non-zero: on the owner's machine (an LG screen on DisplayPort) the API answers success with
+    // a first handle of 0, and every call that takes it works (--measure-monitor, PowerShell); a test of the handle against zero made galleond refuse a screen that answers.
+    [[nodiscard]] bool found() const { return m_found; }
+    [[nodiscard]] HANDLE handle() const { return m_found ? m_monitors.front().hPhysicalMonitor : nullptr; }
 
 private:
     std::vector<PHYSICAL_MONITOR> m_monitors;
-    HMONITOR m_display = nullptr;
-    DWORD m_count = 0;
+    bool m_found = false;
 };
 
 class WindowsMonitorDevice final : public MonitorDevice
@@ -96,14 +69,13 @@ class WindowsMonitorDevice final : public MonitorDevice
 public:
     [[nodiscard]] std::optional<int> readPercent() override
     {
-        const ComForThisThread com;
         const PhysicalMonitor monitor(m_problem);
         DWORD minimum = 0;
         DWORD current = 0;
         DWORD maximum = 0;
-        if (monitor.handle() == nullptr) {
+        if (!monitor.found()) {
             if (m_problem.isEmpty())
-                m_problem = QStringLiteral("no usable handle from the steps (%1; COM init 0x%2)").arg(monitor.steps()).arg(static_cast<quint32>(com.result()), 0, 16);
+                m_problem = QStringLiteral("no physical monitor for the main display");
             return std::nullopt;
         }
         if (GetMonitorBrightness(monitor.handle(), &minimum, &current, &maximum) == FALSE) {
@@ -118,14 +90,13 @@ public:
 
     [[nodiscard]] bool writePercent(int percent) override
     {
-        const ComForThisThread com;
         const PhysicalMonitor monitor(m_problem);
         DWORD minimum = 0;
         DWORD current = 0;
         DWORD maximum = 0;
-        if (monitor.handle() == nullptr) {
+        if (!monitor.found()) {
             if (m_problem.isEmpty())
-                m_problem = QStringLiteral("no usable handle from the steps (%1; COM init 0x%2)").arg(monitor.steps()).arg(static_cast<quint32>(com.result()), 0, 16);
+                m_problem = QStringLiteral("no physical monitor for the main display");
             return false;
         }
         // The range is asked for again before a write: the value written is in the screen's own units.
