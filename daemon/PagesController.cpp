@@ -896,6 +896,7 @@ void PagesController::setMonitorLevel(int percent)
 {
     m_monitorKnown = true;
     m_monitorAsked = true;
+    m_monitorFailed = false;
     m_brightness = withLevel(m_brightness, BrightnessTarget::MainMonitor, percent);
     m_brightness = withAvailability(m_brightness, BrightnessTarget::MainMonitor, true);
 }
@@ -903,15 +904,19 @@ void PagesController::setMonitorLevel(int percent)
 void PagesController::setMonitorUnanswered()
 {
     m_monitorKnown = false;
-    m_monitorAsked = true; // the screen does not answer DDC/CI: it is not asked again at every notch
+    m_monitorAsked = true; // the screen does not answer DDC/CI: it is not asked again at every notch, but after the retry interval (see turnBrightnessTargets)
+    m_monitorFailed = true;
+    m_monitorFailedAt.start();
     m_brightness = withAvailability(m_brightness, BrightnessTarget::MainMonitor, false);
 }
 
 void PagesController::turnBrightnessTargets(int steps)
 {
-    if (!m_monitorAsked && m_dialActions.monitor) {
+    const bool retryDue = m_monitorFailed && m_monitorFailedAt.hasExpired(m_monitorRetryMs);
+    if ((!m_monitorAsked || retryDue) && m_dialActions.monitor) {
         m_monitorAsked = true;
-        Q_EMIT monitorLevelWanted(); // once: the answer comes later, and a screen that does not answer stays unavailable
+        m_monitorFailed = false; // the read is on its way: the notches that come before its answer do not ask again
+        Q_EMIT monitorLevelWanted(); // the answer comes later; a screen that does not answer is asked again after the retry interval, not at every notch
     }
     if (!m_rgbKnown && m_dialActions.rgb)
         Q_EMIT rgbLevelWanted(); // asked again at every turn until the keyboard has answered

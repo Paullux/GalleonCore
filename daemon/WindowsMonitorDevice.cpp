@@ -105,6 +105,7 @@ public:
     }
 
     [[nodiscard]] QString lastProblem() const override { return m_problem; }
+    [[nodiscard]] QString description() const override { return QStringLiteral("Windows dxva2 (first physical monitor of the main display)"); }
 
 private:
     QString m_problem; // written and read only on MonitorBrightnessLink's thread, one call at a time
