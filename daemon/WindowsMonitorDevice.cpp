@@ -26,6 +26,7 @@ public:
         problem.clear();
         const POINT origin{0, 0};
         const HMONITOR main = MonitorFromPoint(origin, MONITOR_DEFAULTTOPRIMARY);
+        m_display = main;
         DWORD count = 0;
         if (main == nullptr) {
             problem = QStringLiteral("no main display (MonitorFromPoint)");
@@ -35,6 +36,7 @@ public:
             problem = QStringLiteral("GetNumberOfPhysicalMonitorsFromHMONITOR failed, error %1").arg(GetLastError());
             return;
         }
+        m_count = count;
         if (count == 0) {
             problem = QStringLiteral("the main display has no physical monitor");
             return;
@@ -53,9 +55,19 @@ public:
             DestroyPhysicalMonitors(static_cast<DWORD>(m_monitors.size()), m_monitors.data());
     }
     [[nodiscard]] HANDLE handle() const { return m_monitors.empty() ? nullptr : m_monitors.front().hPhysicalMonitor; }
+    // What the steps gave, for the record of diagnostics when no handle came out of them (values of the handles, not their meaning).
+    [[nodiscard]] QString steps() const
+    {
+        return QStringLiteral("display handle 0x%1, %2 physical monitor(s), first handle 0x%3")
+            .arg(reinterpret_cast<quintptr>(m_display), 0, 16)
+            .arg(m_count)
+            .arg(reinterpret_cast<quintptr>(handle()), 0, 16);
+    }
 
 private:
     std::vector<PHYSICAL_MONITOR> m_monitors;
+    HMONITOR m_display = nullptr;
+    DWORD m_count = 0;
 };
 
 class WindowsMonitorDevice final : public MonitorDevice
@@ -67,8 +79,11 @@ public:
         DWORD minimum = 0;
         DWORD current = 0;
         DWORD maximum = 0;
-        if (monitor.handle() == nullptr)
+        if (monitor.handle() == nullptr) {
+            if (m_problem.isEmpty())
+                m_problem = QStringLiteral("no usable handle from the steps (%1)").arg(monitor.steps());
             return std::nullopt;
+        }
         if (GetMonitorBrightness(monitor.handle(), &minimum, &current, &maximum) == FALSE) {
             m_problem = QStringLiteral("GetMonitorBrightness failed, error %1").arg(GetLastError());
             return std::nullopt;
@@ -85,8 +100,11 @@ public:
         DWORD minimum = 0;
         DWORD current = 0;
         DWORD maximum = 0;
-        if (monitor.handle() == nullptr)
+        if (monitor.handle() == nullptr) {
+            if (m_problem.isEmpty())
+                m_problem = QStringLiteral("no usable handle from the steps (%1)").arg(monitor.steps());
             return false;
+        }
         // The range is asked for again before a write: the value written is in the screen's own units.
         if (GetMonitorBrightness(monitor.handle(), &minimum, &current, &maximum) == FALSE) {
             m_problem = QStringLiteral("GetMonitorBrightness failed, error %1").arg(GetLastError());
