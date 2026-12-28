@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Paul Woisard -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://galleoncore.xyz/</loc></url>
+  <url><loc>https://galleoncore.xyz/install</loc></url>
+  <url><loc>https://galleoncore.xyz/news</loc></url>
+  <url><loc>https://galleoncore.xyz/presentation</loc></url>
+  <url><loc>https://galleoncore.xyz/status</loc></url>
+  <url><loc>https://galleoncore.xyz/about</loc></url>
+  <url><loc>https://galleoncore.xyz/themes</loc></url>
+  <url><loc>https://galleoncore.xyz/keys-fx</loc></url>
+  <url><loc>https://galleoncore.xyz/theme-format</loc></url>
+  <url><loc>https://galleoncore.xyz/openrgb</loc></url>
+  <url><loc>https://galleoncore.xyz/key-signals</loc></url>
+  <url><loc>https://galleoncore.xyz/guide</loc></url>
+  <url><loc>https://galleoncore.xyz/guide/start/overview</loc></url>
+  <url><loc>https://galleoncore.xyz/guide/start/install</loc></url>
+  <url><loc>https://galleoncore.xyz/guide/start/quickstart</loc></url>
+  <url><loc>https://galleoncore.xyz/guide/start/window</loc></url>
+  <url><loc>https://galleoncore.xyz/guide/start/updates</loc></url>
+  <url><loc>https://galleoncore.xyz/guide/customize/theme-tabs</loc></url>
+  <url><loc>https://galleoncore.xyz/guide/customize/create-theme</loc></url>
+  <url><loc>https://galleoncore.xyz/guide/customize/key-actions</loc></url>
+  <url><loc>https://galleoncore.xyz/guide/customize/share-theme</loc></url>
+  <url><loc>https://galleoncore.xyz/guide/customize/wallpapers</loc></url>
+  <url><loc>https://galleoncore.xyz/guide/customize/own-wallpaper</loc></url>
+  <url><loc>https://galleoncore.xyz/guide/lighting/keyboard</loc></url>
+  <url><loc>https://galleoncore.xyz/guide/lighting/live-lighting</loc></url>
+  <url><loc>https://galleoncore.xyz/guide/lighting/custom-effects</loc></url>
+  <url><loc>https://galleoncore.xyz/guide/screens/widgets</loc></url>
+  <url><loc>https://galleoncore.xyz/guide/screens/widgets-howto</loc></url>
+  <url><loc>https://galleoncore.xyz/guide/screens/screensavers</loc></url>
+  <url><loc>https://galleoncore.xyz/guide/screens/screensaver-howto</loc></url>
+  <url><loc>https://galleoncore.xyz/guide/screens/dials</loc></url>
+  <url><loc>https://galleoncore.xyz/guide/gaming/gaming</loc></url>
+  <url><loc>https://galleoncore.xyz/guide/gaming/game-mode</loc></url>
+  <url><loc>https://galleoncore.xyz/guide/gaming/recording</loc></url>
+  <url><loc>https://galleoncore.xyz/guide/troubleshooting/troubleshooting</loc></url>
+  <url><loc>https://galleoncore.xyz/guide/troubleshooting/report-problem</loc></url>
+  <url><loc>https://galleoncore.xyz/privacy</loc></url>
+  <url><loc>https://galleoncore.xyz/terms</loc></url>
+</urlset>

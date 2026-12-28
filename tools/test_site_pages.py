@@ -96,6 +96,11 @@ class CrawlersTests(unittest.TestCase):
         urls = self.sitemap_urls()
         self.assertEqual(len(urls), len(set(urls)))
 
+    def test_the_copy_of_the_sitemap_under_another_name_is_the_same_file(self):
+        # sitemap-full.xml exists only to tell, in Google Search Console, an address stuck in a past failure from a file Google cannot read: it must
+        # never drift from sitemap.xml. Delete both this test and the copy once the question is settled.
+        self.assertEqual((SITE / 'sitemap-full.xml').read_bytes(), (SITE / 'sitemap.xml').read_bytes())
+
     def test_robots_txt_lets_every_crawler_in_search_engines_and_ai_alike_and_names_the_sitemap(self):
         robots = (SITE / 'robots.txt').read_text(encoding='utf-8')
         lines = [line.strip() for line in robots.splitlines() if line.strip() and not line.startswith('#')]
