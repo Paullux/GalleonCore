@@ -8,6 +8,7 @@
 #include "MonitorBrightness.h"
 
 #include <windows.h>
+#include <objbase.h>
 #include <highlevelmonitorconfigurationapi.h>
 #include <physicalmonitorenumerationapi.h>
 
@@ -15,6 +16,26 @@
 
 namespace galleond {
 namespace {
+
+// COM for the calling thread, for the length of one call. The Monitor Configuration API is called from MonitorBrightnessLink's own pool thread, which nobody
+// initialised for COM (the main thread of galleond.exe --measure-monitor, and PowerShell's threads, are). The owner's record shows the API answering success with an
+// empty monitor handle there; whether COM is what it lacks is not known, so the result is kept and written in the record next to the handle.
+class ComForThisThread
+{
+public:
+    ComForThisThread() : m_result(CoInitializeEx(nullptr, COINIT_MULTITHREADED)) {}
+    ComForThisThread(const ComForThisThread &) = delete;
+    ComForThisThread &operator=(const ComForThisThread &) = delete;
+    ~ComForThisThread()
+    {
+        if (SUCCEEDED(m_result)) // S_OK and S_FALSE both count one initialisation; RPC_E_CHANGED_MODE (a thread already set up as STA) counts none
+            CoUninitialize();
+    }
+    [[nodiscard]] HRESULT result() const { return m_result; }
+
+private:
+    HRESULT m_result;
+};
 
 // The first physical monitor of the main display, held for one call.
 class PhysicalMonitor
@@ -75,13 +96,14 @@ class WindowsMonitorDevice final : public MonitorDevice
 public:
     [[nodiscard]] std::optional<int> readPercent() override
     {
+        const ComForThisThread com;
         const PhysicalMonitor monitor(m_problem);
         DWORD minimum = 0;
         DWORD current = 0;
         DWORD maximum = 0;
         if (monitor.handle() == nullptr) {
             if (m_problem.isEmpty())
-                m_problem = QStringLiteral("no usable handle from the steps (%1)").arg(monitor.steps());
+                m_problem = QStringLiteral("no usable handle from the steps (%1; COM init 0x%2)").arg(monitor.steps()).arg(static_cast<quint32>(com.result()), 0, 16);
             return std::nullopt;
         }
         if (GetMonitorBrightness(monitor.handle(), &minimum, &current, &maximum) == FALSE) {
@@ -96,13 +118,14 @@ public:
 
     [[nodiscard]] bool writePercent(int percent) override
     {
+        const ComForThisThread com;
         const PhysicalMonitor monitor(m_problem);
         DWORD minimum = 0;
         DWORD current = 0;
         DWORD maximum = 0;
         if (monitor.handle() == nullptr) {
             if (m_problem.isEmpty())
-                m_problem = QStringLiteral("no usable handle from the steps (%1)").arg(monitor.steps());
+                m_problem = QStringLiteral("no usable handle from the steps (%1; COM init 0x%2)").arg(monitor.steps()).arg(static_cast<quint32>(com.result()), 0, 16);
             return false;
         }
         // The range is asked for again before a write: the value written is in the screen's own units.
