@@ -90,7 +90,7 @@ void MonitorBrightnessLink::onReadDone(int level, bool answered, qint64 took, co
 {
     if (answered) {
         qInfo() << "galleond: main screen brightness read:" << level << "% in" << took << "ms";
-        trace(QStringLiteral("read: %1 %% in %2 ms").arg(level).arg(took));
+        trace(QStringLiteral("read: %1 % in %2 ms").arg(level).arg(took));
         m_held = level;
         m_pages.setMonitorLevel(level);
         return;
@@ -103,7 +103,7 @@ void MonitorBrightnessLink::onReadDone(int level, bool answered, qint64 took, co
 void MonitorBrightnessLink::onChosen(int percent)
 {
     m_chosen = percent;
-    trace(QStringLiteral("the dial chose %1 %%").arg(percent));
+    trace(QStringLiteral("the dial chose %1 %").arg(percent));
     schedule();
 }
 
@@ -140,10 +140,10 @@ void MonitorBrightnessLink::onWriteDone(int wanted, bool done, qint64 took, cons
 {
     if (done) {
         qInfo() << "galleond: main screen brightness written:" << wanted << "% in" << took << "ms";
-        trace(QStringLiteral("write: %1 %% accepted in %2 ms").arg(wanted).arg(took));
+        trace(QStringLiteral("write: %1 % accepted in %2 ms").arg(wanted).arg(took));
     } else {
         qWarning() << "galleond: the main screen refused the brightness" << wanted << "% (" << took << "ms)";
-        trace(QStringLiteral("write: %1 %% REFUSED in %2 ms (%3)").arg(wanted).arg(took).arg(problem.isEmpty() ? QStringLiteral("no reason given") : problem));
+        trace(QStringLiteral("write: %1 % REFUSED in %2 ms (%3)").arg(wanted).arg(took).arg(problem.isEmpty() ? QStringLiteral("no reason given") : problem));
     }
     m_writing = false;
     if (done) {

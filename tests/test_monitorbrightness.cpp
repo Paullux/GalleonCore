@@ -278,6 +278,7 @@ private Q_SLOTS:
         QVERIFY(all.contains(QStringLiteral("read: 70 %")));
         QVERIFY(all.contains(QStringLiteral("the dial chose")));
         QVERIFY(all.contains(QStringLiteral("accepted in")));
+        QVERIFY2(!all.contains(QStringLiteral("%%")), "a percent sign is written once, not doubled"); // QString::arg does not turn %% into %
     }
 
     void theRecordGivesTheReasonWhyTheScreenDidNotAnswer()
