@@ -76,26 +76,26 @@ void MonitorBrightnessLink::read()
         clock.start();
         const std::optional<int> level = device.readPercent();
         const qint64 took = clock.elapsed();
+        const QString problem = device.lastProblem(); // empty when the call succeeded; asked on this thread, right after the call
         if (!self)
             return;
-        QMetaObject::invokeMethod(self.data(), [self, level, took] {
-            if (!self)
-                return;
-            if (level) {
-                qInfo() << "galleond: main screen brightness read:" << *level << "% in" << took << "ms";
-                self->trace(QStringLiteral("read: %1 %% in %2 ms").arg(*level).arg(took));
-            } else {
-                qInfo() << "galleond: the main screen does not give its brightness (no DDC/CI?): the box stays unavailable";
-                self->trace(QStringLiteral("read: no answer in %1 ms, the box stays unavailable").arg(took));
-            }
-            if (level) {
-                self->m_held = *level;
-                self->m_pages.setMonitorLevel(*level);
-            } else {
-                self->m_pages.setMonitorUnanswered();
-            }
-        }, Qt::QueuedConnection);
+        QMetaObject::invokeMethod(self.data(), "onReadDone", Qt::QueuedConnection, Q_ARG(int, level.value_or(0)), Q_ARG(bool, level.has_value()),
+                                  Q_ARG(qint64, took), Q_ARG(QString, problem));
     });
+}
+
+void MonitorBrightnessLink::onReadDone(int level, bool answered, qint64 took, const QString &problem)
+{
+    if (answered) {
+        qInfo() << "galleond: main screen brightness read:" << level << "% in" << took << "ms";
+        trace(QStringLiteral("read: %1 %% in %2 ms").arg(level).arg(took));
+        m_held = level;
+        m_pages.setMonitorLevel(level);
+        return;
+    }
+    qInfo() << "galleond: the main screen does not give its brightness (no DDC/CI?): the box stays unavailable";
+    trace(QStringLiteral("read: no answer in %1 ms (%2), the box stays unavailable").arg(took).arg(problem.isEmpty() ? QStringLiteral("no reason given") : problem));
+    m_pages.setMonitorUnanswered();
 }
 
 void MonitorBrightnessLink::onChosen(int percent)
@@ -126,25 +126,28 @@ void MonitorBrightnessLink::write()
         clock.start();
         const bool done = device.writePercent(wanted);
         const qint64 took = clock.elapsed();
+        const QString problem = device.lastProblem(); // empty when the call succeeded; asked on this thread, right after the call
         if (!self)
             return;
-        QMetaObject::invokeMethod(self.data(), [self, wanted, done, took] {
-            if (!self)
-                return;
-            if (done) {
-                qInfo() << "galleond: main screen brightness written:" << wanted << "% in" << took << "ms";
-                self->trace(QStringLiteral("write: %1 %% accepted in %2 ms").arg(wanted).arg(took));
-            } else {
-                qWarning() << "galleond: the main screen refused the brightness" << wanted << "% (" << took << "ms)";
-                self->trace(QStringLiteral("write: %1 %% REFUSED in %2 ms").arg(wanted).arg(took));
-            }
-            self->m_writing = false;
-            if (done) {
-                self->m_held = wanted;
-                self->schedule(); // the dial may have moved on meanwhile: the newest level goes next, after the interval
-            } // a refused write leaves what the screen holds as it was known, and is not repeated until the dial moves again
-        }, Qt::QueuedConnection);
+        QMetaObject::invokeMethod(self.data(), "onWriteDone", Qt::QueuedConnection, Q_ARG(int, wanted), Q_ARG(bool, done), Q_ARG(qint64, took),
+                                  Q_ARG(QString, problem));
     });
+}
+
+void MonitorBrightnessLink::onWriteDone(int wanted, bool done, qint64 took, const QString &problem)
+{
+    if (done) {
+        qInfo() << "galleond: main screen brightness written:" << wanted << "% in" << took << "ms";
+        trace(QStringLiteral("write: %1 %% accepted in %2 ms").arg(wanted).arg(took));
+    } else {
+        qWarning() << "galleond: the main screen refused the brightness" << wanted << "% (" << took << "ms)";
+        trace(QStringLiteral("write: %1 %% REFUSED in %2 ms (%3)").arg(wanted).arg(took).arg(problem.isEmpty() ? QStringLiteral("no reason given") : problem));
+    }
+    m_writing = false;
+    if (done) {
+        m_held = wanted;
+        schedule(); // the dial may have moved on meanwhile: the newest level goes next, after the interval
+    } // a refused write leaves what the screen holds as it was known, and is not repeated until the dial moves again
 }
 
 } // namespace galleond

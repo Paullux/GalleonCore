@@ -4,6 +4,7 @@
 #pragma once
 
 #include <QObject>
+#include <QString>
 #include <QElapsedTimer>
 #include <QThreadPool>
 #include <QTimer>
@@ -27,6 +28,9 @@ public:
     [[nodiscard]] virtual std::optional<int> readPercent() = 0;
     // Sets the level; false when the screen refused or did not answer.
     [[nodiscard]] virtual bool writePercent(int percent) = 0;
+    // Why the last call did not succeed, for the record of diagnostics only (the step that failed and the system's error code); empty when it did. Called right
+    // after the call, on the same thread.
+    [[nodiscard]] virtual QString lastProblem() const { return {}; }
 };
 
 // No platform backend: the screen never answers, so the box stays unavailable and nothing is ever written. What galleond uses where no backend is built.
@@ -65,6 +69,11 @@ public:
 
     // A line of record for the owner's diagnostics (levels and durations only, never a key press); main.cpp gives it where the file is. Called on the event loop.
     void setTrace(std::function<void(const QString &)> trace) { m_trace = std::move(trace); }
+
+private Q_SLOTS:
+    // The answers of the calls to the screen, brought back to the event loop (queued, from the thread of the link; dropped if the link is gone).
+    void onReadDone(int level, bool answered, qint64 took, const QString &problem);
+    void onWriteDone(int wanted, bool done, qint64 took, const QString &problem);
 
 private:
     void read();
