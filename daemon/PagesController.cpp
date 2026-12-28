@@ -918,6 +918,10 @@ void PagesController::turnBrightnessTargets(int steps)
     const BrightnessState before = m_brightness;
     m_brightness = turnBrightness(m_brightness, steps);
     const std::optional<int> shared = lowestLevel(m_brightness); // the targets that take part share one level once aligned
+    const LevelTarget &screen = m_brightness.targets.at(static_cast<std::size_t>(BrightnessTarget::MainMonitor));
+    Q_EMIT rightDialTurnDescribed(QStringLiteral("brightness mode, %1 notch(es): main screen ticked=%2 available=%3 asked=%4 known=%5, shared level=%6")
+        .arg(steps).arg(screen.selected).arg(screen.available).arg(m_monitorAsked).arg(m_monitorKnown)
+        .arg(shared ? QString::number(*shared) : QStringLiteral("none")));
     if (!shared) {
         qInfo() << "galleond: dial 1 step" << steps << "ignored: no brightness target takes part";
         return;
@@ -1148,6 +1152,8 @@ void PagesController::onDialRotated(int dial, int steps)
             turnBrightnessTargets(counted); // the brightness mode: the turn that would have been a seek is the brightness of the targets
             return;
         }
+        if (dial == RightDial)
+            Q_EMIT rightDialTurnDescribed(QStringLiteral("not in brightness mode (seek mode or the dial is set to something else), %1 notch(es) not used for the screen").arg(steps));
         qInfo() << "galleond: dial" << dial << "step" << steps << "ignored: this dial does something else in the mode that is chosen";
         return;
     }

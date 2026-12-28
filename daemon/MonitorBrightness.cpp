@@ -5,6 +5,8 @@
 
 #include "PagesController.h"
 
+#include <QDebug>
+#include <QElapsedTimer>
 #include <QMetaObject>
 #include <QPointer>
 
@@ -57,6 +59,7 @@ MonitorBrightnessLink::MonitorBrightnessLink(PagesController &pages, MonitorDevi
     m_next.setSingleShot(true);
     connect(&m_next, &QTimer::timeout, this, &MonitorBrightnessLink::write);
     connect(&m_pages, &PagesController::monitorLevelWanted, this, &MonitorBrightnessLink::read);
+    connect(&m_pages, &PagesController::rightDialTurnDescribed, this, [this](const QString &what) { trace(QStringLiteral("right dial: ") + what); });
     connect(&m_pages, &PagesController::monitorBrightnessChosen, this, &MonitorBrightnessLink::onChosen);
 }
 
@@ -67,13 +70,24 @@ MonitorBrightnessLink::~MonitorBrightnessLink()
 
 void MonitorBrightnessLink::read()
 {
+    trace(QStringLiteral("the dial asked for the level of the main screen: reading it"));
     m_pool.start([self = QPointer<MonitorBrightnessLink>(this), &device = m_device] {
+        QElapsedTimer clock;
+        clock.start();
         const std::optional<int> level = device.readPercent();
+        const qint64 took = clock.elapsed();
         if (!self)
             return;
-        QMetaObject::invokeMethod(self.data(), [self, level] {
+        QMetaObject::invokeMethod(self.data(), [self, level, took] {
             if (!self)
                 return;
+            if (level) {
+                qInfo() << "galleond: main screen brightness read:" << *level << "% in" << took << "ms";
+                self->trace(QStringLiteral("read: %1 %% in %2 ms").arg(*level).arg(took));
+            } else {
+                qInfo() << "galleond: the main screen does not give its brightness (no DDC/CI?): the box stays unavailable";
+                self->trace(QStringLiteral("read: no answer in %1 ms, the box stays unavailable").arg(took));
+            }
             if (level) {
                 self->m_held = *level;
                 self->m_pages.setMonitorLevel(*level);
@@ -87,6 +101,7 @@ void MonitorBrightnessLink::read()
 void MonitorBrightnessLink::onChosen(int percent)
 {
     m_chosen = percent;
+    trace(QStringLiteral("the dial chose %1 %%").arg(percent));
     schedule();
 }
 
@@ -107,12 +122,22 @@ void MonitorBrightnessLink::write()
     m_sinceWrite.start();
     const int wanted = m_chosen;
     m_pool.start([self = QPointer<MonitorBrightnessLink>(this), &device = m_device, wanted] {
+        QElapsedTimer clock;
+        clock.start();
         const bool done = device.writePercent(wanted);
+        const qint64 took = clock.elapsed();
         if (!self)
             return;
-        QMetaObject::invokeMethod(self.data(), [self, wanted, done] {
+        QMetaObject::invokeMethod(self.data(), [self, wanted, done, took] {
             if (!self)
                 return;
+            if (done) {
+                qInfo() << "galleond: main screen brightness written:" << wanted << "% in" << took << "ms";
+                self->trace(QStringLiteral("write: %1 %% accepted in %2 ms").arg(wanted).arg(took));
+            } else {
+                qWarning() << "galleond: the main screen refused the brightness" << wanted << "% (" << took << "ms)";
+                self->trace(QStringLiteral("write: %1 %% REFUSED in %2 ms").arg(wanted).arg(took));
+            }
             self->m_writing = false;
             if (done) {
                 self->m_held = wanted;

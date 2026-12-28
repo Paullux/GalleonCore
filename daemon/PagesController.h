@@ -196,6 +196,8 @@ Q_SIGNALS:
     void monitorBrightnessChosen(int percent);
     // The main screen is ticked in the brightness mode and its level is not known: main.cpp reads it (a read, never a write).
     void monitorLevelWanted();
+    // For the record of the main screen's link: what a turn of the right dial met (the mode, whether the screen is ticked and answers). A turn of a dial is not a key press.
+    void rightDialTurnDescribed(const QString &what);
 
 private:
     // The configuration of the key on the current page, or nullptr. Points

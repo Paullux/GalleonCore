@@ -8,6 +8,7 @@
 #include <QThreadPool>
 #include <QTimer>
 
+#include <functional>
 #include <memory>
 #include <optional>
 
@@ -62,8 +63,16 @@ public:
     MonitorBrightnessLink(PagesController &pages, MonitorDevice &device, int intervalMs = 120, QObject *parent = nullptr);
     ~MonitorBrightnessLink() override;
 
+    // A line of record for the owner's diagnostics (levels and durations only, never a key press); main.cpp gives it where the file is. Called on the event loop.
+    void setTrace(std::function<void(const QString &)> trace) { m_trace = std::move(trace); }
+
 private:
     void read();
+    void trace(const QString &line) const
+    {
+        if (m_trace)
+            m_trace(line);
+    }
     void onChosen(int percent);
     void schedule();
     void write();
@@ -77,6 +86,7 @@ private:
     bool m_hasWritten = false;
     int m_chosen = -1;
     int m_held = -1;
+    std::function<void(const QString &)> m_trace;
     bool m_writing = false; // a write is under way: the next one waits for it
 };
 
