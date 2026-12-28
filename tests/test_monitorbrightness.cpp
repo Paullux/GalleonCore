@@ -65,6 +65,7 @@ public:
         const std::scoped_lock lock(mutex);
         return written;
     }
+    [[nodiscard]] QString lastProblem() const override { return answers ? QString() : QStringLiteral("fake step failed, error 5"); }
     bool answers = true;
     std::atomic<int> held{70};
     std::atomic<int> reads{0};
@@ -275,6 +276,18 @@ private Q_SLOTS:
         QVERIFY(all.contains(QStringLiteral("read: 70 %")));
         QVERIFY(all.contains(QStringLiteral("the dial chose")));
         QVERIFY(all.contains(QStringLiteral("accepted in")));
+    }
+
+    void theRecordGivesTheReasonWhyTheScreenDidNotAnswer()
+    {
+        Rig rig;
+        rig.screen.answers = false;
+        QStringList lines;
+        rig.link->setTrace([&lines](const QString &line) { lines.append(line); });
+        rig.turn(-1);
+        QTRY_VERIFY_WITH_TIMEOUT(rig.screen.reads == 1, 2000);
+        QTRY_VERIFY_WITH_TIMEOUT(lines.join(QLatin1Char('\n')).contains(QStringLiteral("read: no answer")), 2000);
+        QVERIFY(lines.join(QLatin1Char('\n')).contains(QStringLiteral("fake step failed, error 5")));
     }
 
     void aScreenThatDoesNotAnswerStaysUnavailableAndIsNeverWritten()

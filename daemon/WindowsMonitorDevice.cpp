@@ -20,16 +20,30 @@ namespace {
 class PhysicalMonitor
 {
 public:
-    PhysicalMonitor()
+    // `problem` gets the step that failed and the system's error code (for the record of diagnostics), and is emptied first.
+    explicit PhysicalMonitor(QString &problem)
     {
+        problem.clear();
         const POINT origin{0, 0};
         const HMONITOR main = MonitorFromPoint(origin, MONITOR_DEFAULTTOPRIMARY);
         DWORD count = 0;
-        if (main == nullptr || GetNumberOfPhysicalMonitorsFromHMONITOR(main, &count) == FALSE || count == 0)
+        if (main == nullptr) {
+            problem = QStringLiteral("no main display (MonitorFromPoint)");
             return;
+        }
+        if (GetNumberOfPhysicalMonitorsFromHMONITOR(main, &count) == FALSE) {
+            problem = QStringLiteral("GetNumberOfPhysicalMonitorsFromHMONITOR failed, error %1").arg(GetLastError());
+            return;
+        }
+        if (count == 0) {
+            problem = QStringLiteral("the main display has no physical monitor");
+            return;
+        }
         m_monitors.resize(count);
-        if (GetPhysicalMonitorsFromHMONITOR(main, count, m_monitors.data()) == FALSE)
+        if (GetPhysicalMonitorsFromHMONITOR(main, count, m_monitors.data()) == FALSE) {
+            problem = QStringLiteral("GetPhysicalMonitorsFromHMONITOR failed, error %1").arg(GetLastError());
             m_monitors.clear();
+        }
     }
     PhysicalMonitor(const PhysicalMonitor &) = delete;
     PhysicalMonitor &operator=(const PhysicalMonitor &) = delete;
@@ -49,27 +63,51 @@ class WindowsMonitorDevice final : public MonitorDevice
 public:
     [[nodiscard]] std::optional<int> readPercent() override
     {
-        const PhysicalMonitor monitor;
+        const PhysicalMonitor monitor(m_problem);
         DWORD minimum = 0;
         DWORD current = 0;
         DWORD maximum = 0;
-        if (monitor.handle() == nullptr || GetMonitorBrightness(monitor.handle(), &minimum, &current, &maximum) == FALSE)
+        if (monitor.handle() == nullptr)
             return std::nullopt;
-        return percentOfRange(static_cast<int>(current), static_cast<int>(minimum), static_cast<int>(maximum));
+        if (GetMonitorBrightness(monitor.handle(), &minimum, &current, &maximum) == FALSE) {
+            m_problem = QStringLiteral("GetMonitorBrightness failed, error %1").arg(GetLastError());
+            return std::nullopt;
+        }
+        const std::optional<int> level = percentOfRange(static_cast<int>(current), static_cast<int>(minimum), static_cast<int>(maximum));
+        if (!level)
+            m_problem = QStringLiteral("the screen answered a range that is not usable (minimum %1, maximum %2)").arg(minimum).arg(maximum);
+        return level;
     }
 
     [[nodiscard]] bool writePercent(int percent) override
     {
-        const PhysicalMonitor monitor;
+        const PhysicalMonitor monitor(m_problem);
         DWORD minimum = 0;
         DWORD current = 0;
         DWORD maximum = 0;
-        // The range is asked for again before a write: the value written is in the screen's own units.
-        if (monitor.handle() == nullptr || GetMonitorBrightness(monitor.handle(), &minimum, &current, &maximum) == FALSE)
+        if (monitor.handle() == nullptr)
             return false;
+        // The range is asked for again before a write: the value written is in the screen's own units.
+        if (GetMonitorBrightness(monitor.handle(), &minimum, &current, &maximum) == FALSE) {
+            m_problem = QStringLiteral("GetMonitorBrightness failed, error %1").arg(GetLastError());
+            return false;
+        }
         const std::optional<int> raw = rawOfPercentInRange(percent, static_cast<int>(minimum), static_cast<int>(maximum));
-        return raw && SetMonitorBrightness(monitor.handle(), static_cast<DWORD>(*raw)) != FALSE;
+        if (!raw) {
+            m_problem = QStringLiteral("the screen answered a range that is not usable (minimum %1, maximum %2)").arg(minimum).arg(maximum);
+            return false;
+        }
+        if (SetMonitorBrightness(monitor.handle(), static_cast<DWORD>(*raw)) == FALSE) {
+            m_problem = QStringLiteral("SetMonitorBrightness failed, error %1").arg(GetLastError());
+            return false;
+        }
+        return true;
     }
+
+    [[nodiscard]] QString lastProblem() const override { return m_problem; }
+
+private:
+    QString m_problem; // written and read only on MonitorBrightnessLink's thread, one call at a time
 };
 
 } // namespace
