@@ -1061,6 +1061,14 @@
   "Change the brightness": "Helligkeit ändern",
   "The media is then no longer scrolled by this dial. Switch back here at any time.": "Das Medium wird dann nicht mehr mit diesem Drehregler vor- und zurückgespult. Du kannst jederzeit hier zurückwechseln.",
   "At the first notch, the chosen targets go to their lowest level. Then they change together by steps of 10 points, never below 10 %.": "Bei der ersten Raststufe gehen die gewählten Ziele auf ihren niedrigsten Wert. Danach ändern sie sich gemeinsam in Schritten von 10 Punkten, nie unter 10 %.",
-  "Your choices are saved. The volume, the mode of the right dial and the brightness of the module, of the RGB part and of the main screen apply now.": "Deine Auswahl wird gespeichert. Die Lautstärke, der Modus des rechten Rads und die Helligkeit des Moduls, des RGB-Teils und des Hauptbildschirms werden jetzt angewendet.",
-  "Your choices are saved. The volume, the mode of the right dial and the brightness of the module and of the RGB part apply now; the main screen is applied on Windows only for now.": "Deine Auswahl wird gespeichert. Die Lautstärke, der Modus des rechten Rads und die Helligkeit des Moduls und des RGB-Teils werden jetzt angewendet; der Hauptbildschirm wird vorerst nur unter Windows angewendet."
+  "Your choices are saved.": "Deine Auswahl wird gespeichert.",
+  "Left dial: volume.": "Linkes Rad: Lautstärke.",
+  "Left dial: no action.": "Linkes Rad: keine Aktion.",
+  "Right dial: moves forward and back in the media.": "Rechtes Rad: springt im Medium vor und zurück.",
+  "module": "Modul",
+  "RGB part": "RGB-Teil",
+  "main screen": "Hauptbildschirm",
+  "Right dial: brightness, but no target that applies is ticked: it does nothing.": "Rechtes Rad: Helligkeit, aber es ist kein anwendbares Ziel angekreuzt: es tut nichts.",
+  "Right dial: brightness of: %1.": "Rechtes Rad: Helligkeit von: %1.",
+  "The brightness of the main screen is applied on Windows only for now.": "Die Helligkeit des Hauptbildschirms wird vorerst nur unter Windows angewendet."
 }

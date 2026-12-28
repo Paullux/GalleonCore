@@ -1061,6 +1061,14 @@
   "Change the brightness": "Changer la luminosité",
   "The media is then no longer scrolled by this dial. Switch back here at any time.": "Le média n'est alors plus défilé par cette molette. Tu peux revenir ici à tout moment.",
   "At the first notch, the chosen targets go to their lowest level. Then they change together by steps of 10 points, never below 10 %.": "Au premier cran, les cibles choisies passent à leur niveau le plus bas. Puis elles changent ensemble par pas de 10 points, jamais sous 10 %.",
-  "Your choices are saved. The volume, the mode of the right dial and the brightness of the module, of the RGB part and of the main screen apply now.": "Tes choix sont enregistrés. Le volume, le mode de la molette droite et la luminosité du module, de la partie RGB et de l'écran principal s'appliquent maintenant.",
-  "Your choices are saved. The volume, the mode of the right dial and the brightness of the module and of the RGB part apply now; the main screen is applied on Windows only for now.": "Tes choix sont enregistrés. Le volume, le mode de la molette droite et la luminosité du module et de la partie RGB s'appliquent maintenant ; l'écran principal n'est appliqué que sous Windows pour l'instant."
+  "Your choices are saved.": "Tes choix sont enregistrés.",
+  "Left dial: volume.": "Molette gauche : volume.",
+  "Left dial: no action.": "Molette gauche : aucune action.",
+  "Right dial: moves forward and back in the media.": "Molette droite : avance et recule dans le média.",
+  "module": "module",
+  "RGB part": "partie RGB",
+  "main screen": "écran principal",
+  "Right dial: brightness, but no target that applies is ticked: it does nothing.": "Molette droite : luminosité, mais aucune cible utilisable n'est cochée : elle ne fait rien.",
+  "Right dial: brightness of: %1.": "Molette droite : luminosité de : %1.",
+  "The brightness of the main screen is applied on Windows only for now.": "La luminosité de l'écran principal ne s'applique que sous Windows pour l'instant."
 }
