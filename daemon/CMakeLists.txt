@@ -114,7 +114,8 @@ else()
     target_sources(galleond_core PRIVATE QuitOnSignals.h QuitOnSignals.cpp LogindPowerEvents.h LogindPowerEvents.cpp LinuxKeyInjector.h LinuxKeyInjector.cpp LinuxPlatformBackends.cpp
         KeySignalsBus.h KeySignalsBus.cpp
         HidrawKeyPressSource.h HidrawKeyPressSource.cpp
-        MprisController.h MprisController.cpp DesktopEntries.cpp)
+        MprisController.h MprisController.cpp DesktopEntries.cpp
+        KdeMonitorDevice.h KdeMonitorDevice.cpp)
     target_link_libraries(galleond_core PUBLIC Qt6::DBus)
 endif()
 set_target_properties(galleond_core PROPERTIES POSITION_INDEPENDENT_CODE ON)
