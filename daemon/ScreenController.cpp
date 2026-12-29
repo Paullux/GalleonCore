@@ -13,6 +13,7 @@
 
 #include <QColor>
 #include <QDateTime>
+#include <QDir>
 #include <QElapsedTimer>
 #include <QFileInfo>
 #include <QDebug>
@@ -605,6 +606,9 @@ void ScreenController::onNowPlayingChanged()
 
 bool ScreenController::sendScreen(const QImage &frame)
 {
+    // Diagnostics only, off unless asked: the first picture of a level popup is kept as a file to see what is sent to the module.
+    if (m_level >= 0 && m_lastPopupSend.isValid() && m_lastPopupSend.elapsed() < 50 && qEnvironmentVariableIsSet("GALLEON_SAVE_POPUP_FRAME"))
+        frame.save(QDir::tempPath() + QStringLiteral("/galleon-popup-frame.png"));
     QElapsedTimer took;
     took.start();
     const bool sent = m_deck->setScreenImage(frame, m_choosingWallpaper ? PreviewQuality : NormalQuality);
