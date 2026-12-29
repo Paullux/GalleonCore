@@ -70,7 +70,7 @@ private Q_SLOTS:
     {
         ScreenRenderer renderer(widgetFile());
         QVERIFY(renderer.isValid());
-        const QUrl wallpaper = QUrl::fromLocalFile(QStringLiteral("public/wallpaper/cinematic/cinematic-01.jpg"));
+        const QUrl wallpaper = QUrl::fromLocalFile(QStringLiteral(GALLEON_SOURCE_WALLPAPERS "/cinematic/cinematic-01.jpg"));
         const QVariantList layout{QVariantMap{{"id", "clock"}, {"enabled", true}, {"x", 30}, {"y", 108}, {"width", 400}, {"height", 170}},
                                   QVariantMap{{"id", "cpu"}, {"enabled", true}, {"x", 0}, {"y", 0}, {"width", 130}, {"height", 60}}};
         QVariantMap base{{"wallpaper", wallpaper}, {"widgetLayout", layout}, {"themeName", QStringLiteral("Pave")}, {"level", -1}, {"now", QDateTime::currentDateTime()}};
