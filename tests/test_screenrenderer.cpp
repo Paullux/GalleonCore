@@ -66,6 +66,30 @@ private Q_SLOTS:
         QVERIFY2(different > 1000, qPrintable(QString::number(different)));
     }
 
+    void the_level_popup_is_drawn_with_a_wallpaper_and_widgets_after_other_frames()
+    {
+        ScreenRenderer renderer(widgetFile());
+        QVERIFY(renderer.isValid());
+        const QUrl wallpaper = QUrl::fromLocalFile(QStringLiteral("public/wallpaper/cinematic/cinematic-01.jpg"));
+        const QVariantList layout{QVariantMap{{"id", "clock"}, {"enabled", true}, {"x", 30}, {"y", 108}, {"width", 400}, {"height", 170}},
+                                  QVariantMap{{"id", "cpu"}, {"enabled", true}, {"x", 0}, {"y", 0}, {"width", 130}, {"height", 60}}};
+        QVariantMap base{{"wallpaper", wallpaper}, {"widgetLayout", layout}, {"themeName", QStringLiteral("Pave")}, {"level", -1}, {"now", QDateTime::currentDateTime()}};
+        const QImage first = renderer.render(base, QSize(Width, Height));
+        QVERIFY(!first.isNull());
+        base.insert(QStringLiteral("now"), QDateTime::currentDateTime().addSecs(60)); // a later clock frame, as in the daemon
+        const QImage second = renderer.render(base, QSize(Width, Height));
+        base.insert(QStringLiteral("level"), 80);
+        base.insert(QStringLiteral("levelLabel"), QStringLiteral("Volume"));
+        const QImage with = renderer.render(base, QSize(Width, Height));
+        const QRect middle(150, 120, 420, 150);
+        int different = 0;
+        for (int y = middle.top(); y <= middle.bottom(); ++y)
+            for (int x = middle.left(); x <= middle.right(); ++x)
+                if (second.pixel(x, y) != with.pixel(x, y))
+                    ++different;
+        QVERIFY2(different > 1000, qPrintable(QString::number(different)));
+    }
+
     void framesHaveTheScreenSize()
     {
         ScreenRenderer renderer(widgetFile());
