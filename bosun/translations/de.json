@@ -1031,7 +1031,7 @@
   "Simulation: nothing is changed on your computer, the module or the keyboard.": "Simulation: Auf Ihrem Computer, dem Modul oder der Tastatur wird nichts geändert.",
   "Left dial: volume": "Linker Drehregler: Lautstärke",
   "Set the system volume": "Systemlautstärke einstellen",
-  "Default audio output, even with no media player open.": "Standard-Audioausgabe, auch ohne geöffneten Mediaplayer.",
+  "The default audio output. On Linux, the volume of the media player when one is open.": "Die Standard-Audioausgabe. Unter Linux die Lautstärke des Mediaplayers, wenn einer geöffnet ist.",
   "The volume level is shown on the LCD screen while you turn the dial.": "Die Lautstärke wird beim Drehen auf dem LCD-Bildschirm angezeigt.",
   "Right dial: brightness": "Rechter Drehregler: Helligkeit",
   "Set the brightness of the main screen": "Helligkeit des Hauptbildschirms einstellen",
@@ -1070,5 +1070,5 @@
   "main screen": "Hauptbildschirm",
   "Right dial: brightness, but no target that applies is ticked: it does nothing.": "Rechtes Rad: Helligkeit, aber es ist kein anwendbares Ziel angekreuzt: es tut nichts.",
   "Right dial: brightness of: %1.": "Rechtes Rad: Helligkeit von: %1.",
-  "The brightness of the main screen is applied on Windows only for now.": "Die Helligkeit des Hauptbildschirms wird vorerst nur unter Windows angewendet."
+  "The brightness of the main screen is applied only on Windows and KDE Plasma for now.": "Die Helligkeit des Hauptbildschirms wird vorerst nur unter Windows und KDE Plasma angewendet."
 }

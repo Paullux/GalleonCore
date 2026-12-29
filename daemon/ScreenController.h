@@ -17,7 +17,6 @@
 #include <functional>
 #include <optional>
 #include <QString>
-#include <QElapsedTimer>
 #include <QTimer>
 #include <QUrl>
 #include <QVariantList>
@@ -251,7 +250,6 @@ private:
     int m_level = -1;     // the level shown over the screen, -1 = none
     QString m_levelLabel; // what it is the level of, written in the daemon ("Volume")
     QTimer m_levelTimer;  // takes the level off the screen again
-    QElapsedTimer m_lastPopupSend; // since the last level was shown: only for the record of diagnostics
     int m_countdown = 0; // seconds left of the validation, shown over the wallpaper; 0 = none
     QTimer m_previewTimer; // groups the wallpaper steps of a turning dial into few pictures
     void showStepped();

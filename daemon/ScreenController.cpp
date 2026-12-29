@@ -13,7 +13,6 @@
 
 #include <QColor>
 #include <QDateTime>
-#include <QDir>
 #include <QElapsedTimer>
 #include <QFileInfo>
 #include <QDebug>
@@ -408,10 +407,8 @@ void ScreenController::showLevel(const QString &label, int percent)
     m_level = percent;
     m_levelLabel = label;
     m_levelTimer.start(); // every turn of the dial keeps it on the screen a little longer
-    m_lastPopupSend.start();
-    const bool drawn = changed && draw();
-    // For the record of diagnostics: the level and whether the picture was sent (never anything else).
-    qInfo() << "galleond: level popup" << percent << "% changed" << changed << "sent" << drawn;
+    if (changed)
+        draw();
 }
 
 void ScreenController::setCountdown(int secondsLeft)
@@ -606,15 +603,9 @@ void ScreenController::onNowPlayingChanged()
 
 bool ScreenController::sendScreen(const QImage &frame)
 {
-    // Diagnostics only, off unless asked: the first picture of a level popup is kept as a file to see what is sent to the module.
-    if (m_level >= 0 && m_lastPopupSend.isValid() && m_lastPopupSend.elapsed() < 50 && qEnvironmentVariableIsSet("GALLEON_SAVE_POPUP_FRAME"))
-        frame.save(QDir::tempPath() + QStringLiteral("/galleon-popup-frame.png"));
     QElapsedTimer took;
     took.start();
     const bool sent = m_deck->setScreenImage(frame, m_choosingWallpaper ? PreviewQuality : NormalQuality);
-    // For the record of diagnostics (levels and durations only): which pictures follow a level popup.
-    if (m_lastPopupSend.isValid() && m_lastPopupSend.elapsed() < 3000) // only around a popup: the record stays short
-        qInfo() << "galleond: screen picture" << (sent ? "sent" : "NOT sent") << "in" << took.elapsed() << "ms, popup level" << m_level << ", " << m_lastPopupSend.elapsed() << "ms after the last popup";
     if (took.elapsed() > 150) // for finding what makes the dials slow to answer
         qInfo() << "galleond: sending the screen picture took" << took.elapsed() << "ms";
     if (!sent && (m_failedSends++ % 20) == 0)

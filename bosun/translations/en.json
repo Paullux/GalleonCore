@@ -1031,7 +1031,7 @@
   "Simulation: nothing is changed on your computer, the module or the keyboard.": "Simulation: nothing is changed on your computer, the module or the keyboard.",
   "Left dial: volume": "Left dial: volume",
   "Set the system volume": "Set the system volume",
-  "Default audio output, even with no media player open.": "Default audio output, even with no media player open.",
+  "The default audio output. On Linux, the volume of the media player when one is open.": "The default audio output. On Linux, the volume of the media player when one is open.",
   "The volume level is shown on the LCD screen while you turn the dial.": "The volume level is shown on the LCD screen while you turn the dial.",
   "Right dial: brightness": "Right dial: brightness",
   "Set the brightness of the main screen": "Set the brightness of the main screen",
@@ -1070,5 +1070,5 @@
   "main screen": "main screen",
   "Right dial: brightness, but no target that applies is ticked: it does nothing.": "Right dial: brightness, but no target that applies is ticked: it does nothing.",
   "Right dial: brightness of: %1.": "Right dial: brightness of: %1.",
-  "The brightness of the main screen is applied on Windows only for now.": "The brightness of the main screen is applied on Windows only for now."
+  "The brightness of the main screen is applied only on Windows and KDE Plasma for now.": "The brightness of the main screen is applied only on Windows and KDE Plasma for now."
 }
