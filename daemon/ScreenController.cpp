@@ -407,8 +407,9 @@ void ScreenController::showLevel(const QString &label, int percent)
     m_level = percent;
     m_levelLabel = label;
     m_levelTimer.start(); // every turn of the dial keeps it on the screen a little longer
-    if (changed)
-        draw();
+    const bool drawn = changed && draw();
+    // For the record of diagnostics: the level and whether the picture was sent (never anything else).
+    qInfo() << "galleond: level popup" << percent << "% changed" << changed << "sent" << drawn;
 }
 
 void ScreenController::setCountdown(int secondsLeft)

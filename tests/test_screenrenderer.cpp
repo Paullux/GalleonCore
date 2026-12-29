@@ -50,6 +50,22 @@ class TestScreenRenderer : public QObject
     Q_OBJECT
 
 private Q_SLOTS:
+    void the_level_popup_is_drawn_over_the_wallpaper_screen()
+    {
+        ScreenRenderer renderer(widgetFile());
+        QVERIFY(renderer.isValid());
+        const QImage without = renderer.render({{QStringLiteral("level"), -1}}, QSize(Width, Height));
+        const QImage with = renderer.render({{QStringLiteral("level"), 50}, {QStringLiteral("levelLabel"), QStringLiteral("Brightness")}}, QSize(Width, Height));
+        // the popup is a dark rectangle in the middle with white text and a bar: the middle of the picture differs
+        const QRect middle(150, 120, 420, 150);
+        int different = 0;
+        for (int y = middle.top(); y <= middle.bottom(); ++y)
+            for (int x = middle.left(); x <= middle.right(); ++x)
+                if (without.pixel(x, y) != with.pixel(x, y))
+                    ++different;
+        QVERIFY2(different > 1000, qPrintable(QString::number(different)));
+    }
+
     void framesHaveTheScreenSize()
     {
         ScreenRenderer renderer(widgetFile());
