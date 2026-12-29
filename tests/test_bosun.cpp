@@ -4378,6 +4378,16 @@ QtObject {
         QVERIFY(bosun::dialActionsSummary(settings, true).contains(QStringLiteral("it does nothing.")));
     }
 
+    void theMainScreenBrightnessIsAppliedOnWindowsAndUnderKdePlasmaOnly()
+    {
+        QVERIFY(bosun::mainScreenBrightnessApplied(true, QString()));
+        QVERIFY(bosun::mainScreenBrightnessApplied(false, QStringLiteral("KDE")));
+        QVERIFY(bosun::mainScreenBrightnessApplied(false, QStringLiteral("plasma:kde"))); // a list, any case
+        QVERIFY(!bosun::mainScreenBrightnessApplied(false, QStringLiteral("GNOME")));
+        QVERIFY(!bosun::mainScreenBrightnessApplied(false, QStringLiteral("ubuntu:GNOME")));
+        QVERIFY(!bosun::mainScreenBrightnessApplied(false, QString()));
+    }
+
     void theSummaryLeavesTheMainScreenOutWhereItIsNotAppliedAndSaysSo()
     {
         galleond::DialActionSettings settings;
@@ -4386,11 +4396,11 @@ QtObject {
         settings.monitor = true;
         const QString text = bosun::dialActionsSummary(settings, false);
         QVERIFY(text.contains(QStringLiteral("Right dial: brightness of: module.")));
-        QVERIFY(text.contains(QStringLiteral("applied on Windows only for now")));
+        QVERIFY(text.contains(QStringLiteral("applied only on Windows and KDE Plasma for now")));
         settings.module = false; // the main screen alone, where it is not applied: no target that works
         QVERIFY(bosun::dialActionsSummary(settings, false).contains(QStringLiteral("it does nothing.")));
         settings.monitor = false; // not ticked: nothing to say about it
-        QVERIFY(!bosun::dialActionsSummary(settings, false).contains(QStringLiteral("Windows")));
+        QVERIFY(!bosun::dialActionsSummary(settings, false).contains(QStringLiteral("KDE Plasma")));
     }
 
     void theStoreGivesTheSummaryOfItsChoicesAndItFollowsThem()

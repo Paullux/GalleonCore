@@ -257,7 +257,7 @@ Column {
             Check {
                 objectName: "actionsVolume"
                 label: qsTr("Set the system volume")
-                hint: qsTr("Default audio output, even with no media player open.")
+                hint: qsTr("The default audio output. On Linux, the volume of the media player when one is open.")
                 ticked: panel.volumeOn
                 onToggled: panel.setVolume(!panel.volumeOn)
             }

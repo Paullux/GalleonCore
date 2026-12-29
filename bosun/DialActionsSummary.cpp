@@ -8,6 +8,11 @@
 
 namespace bosun {
 
+bool mainScreenBrightnessApplied(bool windows, const QString &desktops)
+{
+    return windows || desktops.split(QLatin1Char(':'), Qt::SkipEmptyParts).contains(QStringLiteral("KDE"), Qt::CaseInsensitive);
+}
+
 QString dialActionsSummary(const galleond::DialActionSettings &settings, bool mainScreenApplied)
 {
     const auto words = [](const char *text) { return QCoreApplication::translate("DialActionsSummary", text); };
@@ -28,7 +33,7 @@ QString dialActionsSummary(const galleond::DialActionSettings &settings, bool ma
     lines << (targets.isEmpty() ? words("Right dial: brightness, but no target that applies is ticked: it does nothing.")
                                 : words("Right dial: brightness of: %1.").arg(targets.join(QStringLiteral(", "))));
     if (settings.monitor && !mainScreenApplied)
-        lines << words("The brightness of the main screen is applied on Windows only for now.");
+        lines << words("The brightness of the main screen is applied only on Windows and KDE Plasma for now.");
     return lines.join(QLatin1Char('\n'));
 }
 

@@ -20,11 +20,11 @@ DialActionsStore::DialActionsStore(QString path, QObject *parent) : QObject(pare
 QString DialActionsStore::summary() const
 {
 #ifdef Q_OS_WIN
-    constexpr bool mainScreenApplied = true; // the Monitor Configuration API (daemon/WindowsMonitorDevice.cpp); no backend elsewhere yet
+    constexpr bool windows = true; // the Monitor Configuration API (daemon/WindowsMonitorDevice.cpp)
 #else
-    constexpr bool mainScreenApplied = false;
+    constexpr bool windows = false; // KDE Plasma's brightness service (daemon/KdeMonitorDevice.cpp); no backend elsewhere yet
 #endif
-    return dialActionsSummary(m_settings, mainScreenApplied);
+    return dialActionsSummary(m_settings, mainScreenBrightnessApplied(windows, qEnvironmentVariable("XDG_CURRENT_DESKTOP")));
 }
 
 QString DialActionsStore::commit(const galleond::DialActionSettings &next)

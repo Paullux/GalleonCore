@@ -45,13 +45,6 @@ std::optional<int> rawOfPercentInRange(int percent, int minimum, int maximum)
     return offset ? std::optional<int>(minimum + *offset) : std::nullopt;
 }
 
-#ifndef Q_OS_WIN
-std::unique_ptr<MonitorDevice> createMainMonitor()
-{
-    return std::make_unique<NoMonitor>();
-}
-#endif
-
 MonitorBrightnessLink::MonitorBrightnessLink(PagesController &pages, MonitorDevice &device, int intervalMs, QObject *parent)
     : QObject(parent), m_pages(pages), m_device(device), m_intervalMs(intervalMs)
 {

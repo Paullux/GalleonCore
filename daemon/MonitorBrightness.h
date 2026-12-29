@@ -52,8 +52,9 @@ public:
 [[nodiscard]] std::optional<int> percentOfRange(int raw, int minimum, int maximum);
 [[nodiscard]] std::optional<int> rawOfPercentInRange(int percent, int minimum, int maximum);
 
-// The screen of this system as a MonitorDevice: on Windows the first physical monitor of the main display (daemon/WindowsMonitorDevice.cpp), elsewhere NoMonitor
-// (no backend yet). Every call asks the system again, so a screen that is plugged or unplugged is not left behind in a cache.
+// The screen of this system as a MonitorDevice: on Windows the first physical monitor of the main display (daemon/WindowsMonitorDevice.cpp), on Linux the screen
+// brightness service of KDE Plasma (daemon/KdeMonitorDevice.cpp; without Plasma it never answers). Every call asks the system again, so a screen that is plugged or
+// unplugged is not left behind in a cache (on Linux, which screen is the main one is taken when the device is made).
 [[nodiscard]] std::unique_ptr<MonitorDevice> createMainMonitor();
 
 // The main screen as a target of the brightness dial of the module. The module side (the pages) and the screen never call each other: this object is where

@@ -1215,7 +1215,8 @@ int main(int argc, char *argv[])
     galleond::LightingLevelScheduler lightingLevel(lighting, galleond::lightingLevelCurvePath(), [] { return QTime::currentTime(); });
     // The keyboard lighting as a target of the brightness dial of the module: the pages and the keyboard meet only in this object (RgbBrightnessLink.h). Made after the
     // keyboard is paused by the lighting above, which is the order the signals fire in.
-    // The main screen: on Windows the first physical monitor of the main display; elsewhere no backend yet, so it never answers and the box stays unavailable.
+    // The main screen: on Windows the first physical monitor of the main display, on Linux the screen brightness service of KDE Plasma; without either it never answers
+    // and the box stays unavailable.
     const std::unique_ptr<galleond::MonitorDevice> mainMonitor = galleond::createMainMonitor();
     std::unique_ptr<galleond::MonitorBrightnessLink> monitorBrightness;
     if (pages)
