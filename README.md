@@ -34,6 +34,8 @@ The Galleon 100 SD is a full-size mechanical keyboard whose numpad is replaced b
 
 > Most of the code is written with AI coding agents under the maintainer's direction. The rules they follow are public and every change goes through public automated checks: see [How this project is made](#how-this-project-is-made).
 
+> **1.0.2:** the module's two dials do more (the left one sets the volume; the right one seeks in the media or changes a brightness shared by the module, the keyboard colours and the main screen, the last on Windows and KDE Plasma), the level is shown on the module's screen, the animated sky no longer restarts, and GOG GALAXY is a launcher, not a game. [Release notes](docs/RELEASE_1.0.2.md).
+
 > **1.0.1:** a Keyboard only switch (leave the Stream Deck module to another program), a slow "breathe" key-signal effect and one more product id for the module. [Release notes](docs/RELEASE_1.0.1.md).
 
 > **1.0.0:** live keyboard lighting (colour, rainbow, sky, lights off until morning), keyboard effects and an effect per game, the keys glow under your fingers, key signals for other programs (off by default), profiles, an online user guide with a Help button in Bosun. [Release notes](docs/RELEASE_1.0.0.md).

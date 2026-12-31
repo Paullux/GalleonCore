@@ -1,3 +1,13 @@
+galleoncore (1.0.2-1) unstable; urgency=medium
+
+  * Add the level shown on the module's screen when a dial changes it, and the left dial as the volume.
+  * Add the right dial as either the media seek or a brightness level shared by the module, the keyboard colours and the main screen.
+  * Change the main screen's brightness on Windows and on KDE Plasma 6.
+  * Fix the animated sky restarting when another file of the folder changes.
+  * Treat GOG GALAXY as a launcher, not as a game.
+
+ -- Paul Woisard <paulwoisard@gmail.com>  Tue, 05 Jan 2027 09:00:00 +0100
+
 galleoncore (1.0.1-1) unstable; urgency=medium
 
   * Add galleond --keyboard-only and a Keyboard only switch in Bosun, to leave the Stream Deck module to another program.
