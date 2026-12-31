@@ -34,6 +34,8 @@ Das Galleon 100 SD ist eine mechanische Tastatur in voller Größe, deren Ziffer
 
 > Der größte Teil des Codes wird mit KI-Coding-Agenten unter Anleitung des Maintainers geschrieben. Die Regeln, die sie befolgen, sind öffentlich, und jede Änderung durchläuft öffentliche automatische Prüfungen: siehe [Wie dieses Projekt entsteht](#wie-dieses-projekt-entsteht).
 
+> **1.0.2:** die beiden Drehregler des Moduls können mehr (der linke stellt die Lautstärke ein; der rechte spult im Medium oder ändert eine Helligkeit, die sich Modul, Tastaturfarben und Hauptbildschirm teilen, Letzteres unter Windows und KDE Plasma), der Pegel erscheint auf dem Bildschirm des Moduls, der animierte Himmel startet nicht mehr neu, und GOG GALAXY ist ein Launcher, kein Spiel. [Versionshinweise](docs/RELEASE_1.0.2.md).
+
 > **1.0.1:** ein Schalter „Nur Tastatur“ (das Stream-Deck-Modul einem anderen Programm überlassen), ein langsamer „breathe“-Effekt für Tastensignale und eine weitere Produkt-ID für das Modul. [Versionshinweise](docs/RELEASE_1.0.1.md).
 
 > **1.0.0:** Live-Tastaturbeleuchtung (Farbe, Regenbogen, Himmel, aus bis zum Morgen), Tastatureffekte und ein Effekt pro Spiel, Tasten, die unter den Fingern aufleuchten, Tastensignale für andere Programme (standardmäßig aus), Profile, eine Online-Anleitung mit Hilfe-Schaltfläche in Bosun. [Versionshinweise](docs/RELEASE_1.0.0.md).

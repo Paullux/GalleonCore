@@ -34,6 +34,8 @@ El Galleon 100 SD es un teclado mecánico de tamaño completo cuyo teclado numé
 
 > La mayor parte del código se escribe con agentes de programación con IA, bajo la dirección del mantenedor. Las reglas que siguen son públicas y cada cambio pasa por comprobaciones automáticas públicas: véase [Cómo se hace este proyecto](#cómo-se-hace-este-proyecto).
 
+> **1.0.2:** los dos diales del módulo hacen más (el izquierdo ajusta el volumen; el derecho avanza en el contenido o cambia un brillo común al módulo, a los colores del teclado y a la pantalla principal, esta última en Windows y KDE Plasma), el nivel se muestra en la pantalla del módulo, el cielo animado ya no se reinicia y GOG GALAXY es un lanzador, no un juego. [Notas de la versión](docs/RELEASE_1.0.2.md).
+
 > **1.0.1:** un interruptor «Solo teclado» (dejar el módulo Stream Deck a otro programa), un efecto lento «breathe» para las señales de teclas y un identificador de producto más para el módulo. [Notas de la versión](docs/RELEASE_1.0.1.md).
 
 > **1.0.0:** iluminación del teclado en directo (color, arcoíris, cielo, apagado hasta la mañana), efectos de teclado y un efecto por juego, teclas que se iluminan bajo los dedos, señales de teclas para otros programas (desactivadas por defecto), perfiles, una guía en línea con un botón de Ayuda en Bosun. [Notas de la versión](docs/RELEASE_1.0.0.md).

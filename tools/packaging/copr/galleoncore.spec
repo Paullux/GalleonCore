@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Paul Woisard
 # SPDX-License-Identifier: GPL-3.0-or-later
 Name:           galleoncore
-Version:        1.0.1
+Version:        1.0.2
 Release:        1%{?dist}
 Summary:        Corsair Galleon Stream Deck support and settings
 License:        GPL-3.0-or-later AND LGPL-3.0-or-later AND CC-BY-SA-4.0
@@ -73,6 +73,13 @@ if command -v udevadm >/dev/null 2>&1; then udevadm control --reload-rules || :;
 %{_docdir}/galleoncore/
 
 %changelog
+* Tue Jan 05 2027 Paul Woisard <paulwoisard@gmail.com> - 1.0.2-1
+- Add the level shown on the module's screen when a dial changes it, and the left dial as the volume
+- Add the right dial as either the media seek or a brightness level shared by the module, the keyboard colours and the main screen
+- Change the main screen's brightness on Windows and on KDE Plasma 6
+- Fix the animated sky restarting when another file of the folder changes
+- Treat GOG GALAXY as a launcher, not as a game
+
 * Mon Dec 21 2026 Paul Woisard <paulwoisard@gmail.com> - 1.0.1-1
 - Add galleond --keyboard-only and a Keyboard only switch in Bosun, to leave the Stream Deck module to another program
 - Add the slow "breathe" effect for key signals
