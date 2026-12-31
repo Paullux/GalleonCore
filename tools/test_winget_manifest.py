@@ -51,6 +51,12 @@ class WingetManifests(unittest.TestCase):
             self.assertEqual(values["InstallerType"], "nullsoft")
             self.assertEqual(values["Scope"], "user")
 
+    def test_the_installer_does_not_repeat_the_package_version_as_display_version(self):
+        # A reviewer of microsoft/winget-pkgs asked for it (PR #516439): the same value in both is not recommended, so DisplayVersion is left out.
+        for release in self.releases():
+            values = fields(release / "Paullux.GalleonCore.installer.yaml")
+            self.assertNotEqual(values.get("DisplayVersion"), values["PackageVersion"], release.name)
+
     def test_the_uninstall_entry_matches_what_the_setup_writes(self):
         nsi = (ROOT / "tools/packaging/windows/galleoncore.nsi").read_text(encoding="utf-8")
         for release in self.releases():
