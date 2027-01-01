@@ -33,7 +33,7 @@ release, SHA-256 of the published Setup, uninstall entry as written by `galleonc
 For each release: copy the previous folder to the new version, change `PackageVersion` in the three files, `ReleaseDate`,
 `InstallerUrl`, `InstallerSha256` (the value published in `Windows-Setup-SHA256SUMS`, in upper case),
 and `ReleaseNotesUrl`. Or `wingetcreate update Paullux.GalleonCore --version <version> --urls <Setup URL> --submit`.
-Do not keep `AppsAndFeaturesEntries/DisplayVersion`: it repeats `PackageVersion`, and a reviewer of `microsoft/winget-pkgs` asked for it to be
+Keep the manifests on schema `1.28.0` (the repository accepts `1.12` and newer; `wingetcreate` 1.28 writes it) and keep `PrivacyUrl: https://galleoncore.xyz/privacy` in the locale manifest, as the moderators asked (PR #516439). Do not keep `AppsAndFeaturesEntries/DisplayVersion`: it repeats `PackageVersion`, and a reviewer of `microsoft/winget-pkgs` asked for it to be
 removed (PR #516439), so check that `wingetcreate` did not add it. A silent upgrade keeps the choices of the first install (the Setup remembers the
 command-line PATH box; `/CLIPATH` asks for it in a silent install).
 
