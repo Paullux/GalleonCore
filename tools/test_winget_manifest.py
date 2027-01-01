@@ -37,7 +37,7 @@ class WingetManifests(unittest.TestCase):
                 values = fields(f)
                 self.assertEqual(values["PackageIdentifier"], "Paullux.GalleonCore", f.name)
                 self.assertEqual(values["PackageVersion"], release.name, f.name)
-                self.assertEqual(values["ManifestVersion"], "1.6.0", f.name)
+                self.assertEqual(values["ManifestVersion"], "1.28.0", f.name)  # the repository accepts 1.12 and newer (review of PR #516439)
 
     def test_the_installer_is_the_setup_of_that_release_with_a_checksum(self):
         for release in self.releases():
@@ -56,6 +56,14 @@ class WingetManifests(unittest.TestCase):
         for release in self.releases():
             values = fields(release / "Paullux.GalleonCore.installer.yaml")
             self.assertNotEqual(values.get("DisplayVersion"), values["PackageVersion"], release.name)
+
+    def test_the_locale_manifest_links_the_privacy_page_of_the_website(self):
+        # Policy 1.5.1 of the winget repository: the established privacy policy is surfaced as PrivacyUrl (review of PR #516439).
+        page = (ROOT / "site/privacy.html").is_file()
+        self.assertTrue(page)
+        for release in self.releases():
+            values = fields(release / "Paullux.GalleonCore.locale.en-US.yaml")
+            self.assertEqual(values["PrivacyUrl"], "https://galleoncore.xyz/privacy", release.name)
 
     def test_the_uninstall_entry_matches_what_the_setup_writes(self):
         nsi = (ROOT / "tools/packaging/windows/galleoncore.nsi").read_text(encoding="utf-8")
